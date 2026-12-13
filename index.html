@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude 3D Animación</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; font-family: system-ui, sans-serif; }
+    canvas { display: block; touch-action: none; }
+    #titulo {
+      position: fixed; top: 18px; left: 0; right: 0; text-align: center;
+      color: #fff; font-size: clamp(20px, 5vw, 34px); font-weight: 800; letter-spacing: 1px;
+      text-shadow: 0 3px 12px rgba(0,0,0,.45); pointer-events: none;
+    }
+    #ayuda {
+      position: fixed; bottom: 16px; left: 0; right: 0; text-align: center;
+      color: rgba(255,255,255,.8); font-size: 14px; pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="titulo">Claude 3D Animación</div>
+  <div id="ayuda">Arrastrá para girar · Pellizcá o usá la rueda para acercar</div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    // ---------- Escena, cámara y renderizador ----------
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 500);
+    camera.position.set(14, 9, 16);
+    if (innerWidth < innerHeight) camera.position.multiplyScalar(1.6); // celular vertical: más lejos
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0, 1.5, 0);
+    controls.minDistance = 8;
+    controls.maxDistance = 45;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.6;
+
+    // ---------- Luces ----------
+    const hemi = new THREE.HemisphereLight(0xbfe3ff, 0x5a4a3a, 0.9);
+    scene.add(hemi);
+    const sol = new THREE.DirectionalLight(0xffffff, 2.2);
+    sol.castShadow = true;
+    sol.shadow.mapSize.set(2048, 2048);
+    Object.assign(sol.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 80 });
+    scene.add(sol);
+
+    // ---------- Ayudas ----------
+    const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.85, ...extra });
+    const sombras = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
+
+    // Grupo de la isla (flota y se balancea)
+    const isla = new THREE.Group();
+    scene.add(isla);
+
+    // ---------- Isla flotante ----------
+    const pasto = sombras(new THREE.Mesh(new THREE.CylinderGeometry(7, 6.5, 1, 9), mat(0x6cc04a)));
+    isla.add(pasto);
+
+    const rocaGeo = new THREE.ConeGeometry(6.5, 7, 9, 3);
+    const pos = rocaGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {           // deforma la roca para que se vea natural
+      const y = pos.getY(i);
+      if (y < 3.4) {
+        pos.setX(i, pos.getX(i) * (0.85 + Math.random() * 0.3));
+        pos.setZ(i, pos.getZ(i) * (0.85 + Math.random() * 0.3));
+      }
+    }
+    rocaGeo.computeVertexNormals();
+    const roca = sombras(new THREE.Mesh(rocaGeo, mat(0x8a6a4f)));
+    roca.rotation.x = Math.PI;
+    roca.position.y = -4;
+    isla.add(roca);
+
+    // ---------- Casita ----------
+    const casa = new THREE.Group();
+    const paredes = sombras(new THREE.Mesh(new THREE.BoxGeometry(2.6, 2, 2.2), mat(0xf3e2c3)));
+    paredes.position.y = 1.5;
+    const techo = sombras(new THREE.Mesh(new THREE.ConeGeometry(2.2, 1.5, 4), mat(0xc4513a)));
+    techo.position.y = 3.25;
+    techo.rotation.y = Math.PI / 4;
+    const puerta = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.1, 0.05), mat(0x6b4226));
+    puerta.position.set(0, 1.05, 1.12);
+    const ventanaMat = mat(0xffd56b, { emissive: 0xffb030, emissiveIntensity: 0 });
+    const ventana = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.05), ventanaMat);
+    ventana.position.set(0.85, 1.7, 1.12);
+    const chimenea = sombras(new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.9, 0.35), mat(0x9c4a3a)));
+    chimenea.position.set(-0.7, 3.4, -0.4);
+    casa.add(paredes, techo, puerta, ventana, chimenea);
+    casa.position.set(-1.5, 0, -0.5);
+    isla.add(casa);
+
+    // ---------- Molino ----------
+    const molino = new THREE.Group();
+    const torre = sombras(new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.8, 4.5, 8), mat(0xe9e4da)));
+    torre.position.y = 2.75;
+    const capuchon = sombras(new THREE.Mesh(new THREE.ConeGeometry(0.7, 0.9, 8), mat(0x4f6d8f)));
+    capuchon.position.y = 5.4;
+    const aspas = new THREE.Group();
+    for (let i = 0; i < 4; i++) {
+      const aspa = sombras(new THREE.Mesh(new THREE.BoxGeometry(0.35, 2.4, 0.05), mat(0xffffff)));
+      aspa.position.y = 1.2;
+      const brazo = new THREE.Group();
+      brazo.add(aspa);
+      brazo.rotation.z = (i * Math.PI) / 2;
+      aspas.add(brazo);
+    }
+    aspas.position.set(0, 4.8, 0.75);
+    molino.add(torre, capuchon, aspas);
+    molino.position.set(3, 0, -2);
+    isla.add(molino);
+
+    // ---------- Árboles ----------
+    const arboles = [];
+    const puntosArbol = [[3.5, 2.5], [-4.5, 2], [-4, -3.5], [1, 4.5], [5, -0.5], [-1.5, 4.8]];
+    for (const [x, z] of puntosArbol) {
+      const arbol = new THREE.Group();
+      const tronco = sombras(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.22, 1.2, 6), mat(0x7a5230)));
+      tronco.position.y = 1.1;
+      const copa = sombras(new THREE.Mesh(new THREE.IcosahedronGeometry(0.9 + Math.random() * 0.4, 0), mat(0x2f8f46)));
+      copa.position.y = 2.2;
+      arbol.add(tronco, copa);
+      arbol.position.set(x, 0, z);
+      arbol.userData.fase = Math.random() * Math.PI * 2;
+      isla.add(arbol);
+      arboles.push(arbol);
+    }
+
+    // ---------- Laguito ----------
+    const agua = new THREE.Mesh(new THREE.CircleGeometry(1.3, 20), mat(0x3fa7d6, { roughness: 0.2, metalness: 0.1 }));
+    agua.rotation.x = -Math.PI / 2;
+    agua.position.set(1.5, 0.52, 1.5);
+    isla.add(agua);
+
+    // ---------- Cascada que cae de la isla ----------
+    const gotas = [];
+    const gotaGeo = new THREE.SphereGeometry(0.08, 6, 6);
+    const gotaMat = new THREE.MeshStandardMaterial({ color: 0x9fdcff, transparent: true, opacity: 0.85 });
+    for (let i = 0; i < 80; i++) {
+      const g = new THREE.Mesh(gotaGeo, gotaMat);
+      g.userData.vel = 0;
+      g.userData.reset = () => {
+        g.position.set(6.6 + Math.random() * 0.3, 0.4, 1.8 + (Math.random() - 0.5) * 0.8);
+        g.userData.vel = Math.random() * 0.02;
+      };
+      g.userData.reset();
+      g.position.y -= Math.random() * 8;
+      isla.add(g);
+      gotas.push(g);
+    }
+
+    // ---------- Humo de la chimenea ----------
+    const humo = [];
+    const humoMat = new THREE.MeshStandardMaterial({ color: 0xdddddd, transparent: true, opacity: 0.6, flatShading: true });
+    for (let i = 0; i < 6; i++) {
+      const h = new THREE.Mesh(new THREE.IcosahedronGeometry(0.25, 0), humoMat.clone());
+      h.userData.t = i / 6;
+      isla.add(h);
+      humo.push(h);
+    }
+
+    // ---------- Nubes ----------
+    const nubes = [];
+    for (let i = 0; i < 7; i++) {
+      const nube = new THREE.Group();
+      for (let j = 0; j < 4; j++) {
+        const bola = new THREE.Mesh(new THREE.IcosahedronGeometry(0.8 + Math.random() * 0.6, 0), mat(0xffffff));
+        bola.position.set(j * 0.9, Math.random() * 0.4, Math.random() * 0.5);
+        nube.add(bola);
+      }
+      nube.position.set((Math.random() - 0.5) * 50, 8 + Math.random() * 6, (Math.random() - 0.5) * 50);
+      nube.userData.vel = 0.01 + Math.random() * 0.02;
+      scene.add(nube);
+      nubes.push(nube);
+    }
+
+    // ---------- Pájaros ----------
+    const pajaros = [];
+    for (let i = 0; i < 5; i++) {
+      const p = new THREE.Group();
+      const alaGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, 0), new THREE.Vector3(-0.6, 0, -0.15), new THREE.Vector3(0, 0, 0.25),
+      ]);
+      alaGeo.computeVertexNormals();
+      const alaMat = new THREE.MeshBasicMaterial({ color: 0x222222, side: THREE.DoubleSide });
+      const izq = new THREE.Mesh(alaGeo, alaMat);
+      const der = new THREE.Mesh(alaGeo, alaMat);
+      der.scale.x = -1;
+      p.add(izq, der);
+      p.userData = { izq, der, radio: 10 + i * 1.5, alto: 7 + i * 0.6, fase: i * 1.3 };
+      scene.add(p);
+      pajaros.push(p);
+    }
+
+    // ---------- Estrellas (de noche) ----------
+    const estrellasGeo = new THREE.BufferGeometry();
+    const pts = [];
+    for (let i = 0; i < 1200; i++) {
+      const v = new THREE.Vector3().randomDirection().multiplyScalar(150);
+      if (v.y > -10) pts.push(v.x, Math.abs(v.y), v.z);
+    }
+    estrellasGeo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    const estrellasMat = new THREE.PointsMaterial({ color: 0xffffff, size: 2, sizeAttenuation: false, transparent: true, opacity: 0 });
+    scene.add(new THREE.Points(estrellasGeo, estrellasMat));
+
+    // ---------- Ciclo día / noche ----------
+    const cielo = {
+      dia: new THREE.Color(0x87ceeb),
+      atardecer: new THREE.Color(0xff9a5c),
+      noche: new THREE.Color(0x0b1030),
+    };
+    const colorCielo = new THREE.Color();
+    scene.fog = new THREE.Fog(0x87ceeb, 40, 120);
+    const DURACION_DIA = 40; // segundos que dura un día completo
+
+    // ---------- Animación ----------
+    const reloj = new THREE.Clock();
+    function animar() {
+      const t = reloj.getElapsedTime();
+      const ciclo = (t % DURACION_DIA) / DURACION_DIA;       // 0 → 1
+      const angulo = ciclo * Math.PI * 2;
+      const altura = Math.sin(angulo);                        // >0 día, <0 noche
+
+      // Sol que da vueltas
+      sol.position.set(Math.cos(angulo) * 30, altura * 30, 10);
+      sol.intensity = Math.max(0, altura) * 2.4;
+      hemi.intensity = 0.25 + Math.max(0, altura) * 0.7;
+
+      // Color del cielo
+      if (altura > 0.25) colorCielo.copy(cielo.dia);
+      else if (altura > -0.1) colorCielo.lerpColors(cielo.atardecer, cielo.dia, (altura + 0.1) / 0.35);
+      else colorCielo.lerpColors(cielo.noche, cielo.atardecer, Math.max(0, (altura + 0.4) / 0.3));
+      scene.background = colorCielo;
+      scene.fog.color.copy(colorCielo);
+
+      // Estrellas y ventana encendida de noche
+      const noche = THREE.MathUtils.clamp(-altura * 3, 0, 1);
+      estrellasMat.opacity = noche;
+      ventanaMat.emissiveIntensity = noche * 2;
+
+      // La isla flota
+      isla.position.y = Math.sin(t * 0.8) * 0.4;
+      isla.rotation.z = Math.sin(t * 0.5) * 0.02;
+
+      // Aspas del molino
+      aspas.rotation.z = t * 1.5;
+
+      // Árboles se mecen con el viento
+      for (const a of arboles) a.rotation.z = Math.sin(t * 1.6 + a.userData.fase) * 0.05;
+
+      // Cascada
+      for (const g of gotas) {
+        g.userData.vel += 0.006;
+        g.position.y -= g.userData.vel;
+        if (g.position.y < -9) g.userData.reset();
+      }
+
+      // Humo que sube y se desvanece
+      for (const h of humo) {
+        const k = (h.userData.t + t * 0.15) % 1;
+        h.position.set(-2.2 + k * 0.8, 4 + k * 3, -0.9);
+        h.scale.setScalar(0.6 + k * 1.6);
+        h.material.opacity = 0.6 * (1 - k);
+      }
+
+      // Nubes se desplazan
+      for (const n of nubes) {
+        n.position.x += n.userData.vel;
+        if (n.position.x > 30) n.position.x = -30;
+      }
+
+      // Pájaros vuelan en círculos y aletean
+      for (const p of pajaros) {
+        const { radio, alto, fase, izq, der } = p.userData;
+        const a = t * 0.4 + fase;
+        p.position.set(Math.cos(a) * radio, alto + Math.sin(t * 2 + fase) * 0.3, Math.sin(a) * radio);
+        p.rotation.y = -a;
+        const aleteo = Math.sin(t * 10 + fase) * 0.6;
+        izq.rotation.z = aleteo;
+        der.rotation.z = -aleteo;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+      requestAnimationFrame(animar);
+    }
+    animar();
+
+    // ---------- Ajuste al cambiar el tamaño de pantalla ----------
+    addEventListener("resize", () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+  </script>
+</body>
+</html>
