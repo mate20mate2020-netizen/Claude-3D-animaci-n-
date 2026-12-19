@@ -340,14 +340,18 @@ export function makeTrees(scene) {
   });
 }
 
-// ---------- Bombardero cuatrimotor (genérico, hecho de primitivas) ----------
+// ---------- Bombardero B-17G estilizado, a partir de fotos reales ----------
+// Referencias: motores Wright R-1820 Cyclone (radial de 9 cilindros, capota abierta adelante),
+// hélices Hamilton Standard de 3 palas tipo "paleta" (negras, punta amarilla, 3,53 m de diámetro),
+// aleta dorsal enorme con filete sobre el lomo, torreta de mentón, torreta dorsal, torreta ventral "bola",
+// ventanillas de los artilleros laterales y puesto de cola. Pintura: verde oliva arriba, gris neutro abajo.
 function panelTexture(base, seed) {
   const c = noiseCanvas(512, 512, base, 7000, seed, 0.07);
   const g = c.getContext('2d'); const r = rng(seed + 1);
-  for (let i = 0; i < 18; i++) { // parches de pintura retocada
-    g.fillStyle = r() < 0.5 ? 'rgba(255,255,220,0.06)' : 'rgba(40,50,10,0.07)'; g.fillRect(r() * 512, r() * 512, 40 + r() * 120, 30 + r() * 60);
+  for (let i = 0; i < 18; i++) { // parches de pintura retocada y desgaste
+    g.fillStyle = r() < 0.5 ? 'rgba(255,255,240,0.08)' : 'rgba(40,40,20,0.08)'; g.fillRect(r() * 512, r() * 512, 40 + r() * 120, 30 + r() * 60);
   }
-  g.strokeStyle = 'rgba(25,30,15,0.45)'; g.lineWidth = 2.5;
+  g.strokeStyle = 'rgba(25,30,15,0.5)'; g.lineWidth = 2.5;
   for (let x = 0; x < 512; x += 64 + Math.floor(r() * 3) * 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke(); }
   for (let y = 0; y < 512; y += 96) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
   g.fillStyle = 'rgba(20,20,10,0.35)';
@@ -370,18 +374,37 @@ function tailMark(letter) {
   g.fillStyle = '#1b1510'; g.font = '900 110px Montserrat, sans-serif'; g.textAlign = 'center'; g.fillText(letter, 128, 205);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
+function finTexture() { // aletas de refrigeración de los cilindros
+  const [c, g] = canvas2d(64, 128); g.fillStyle = '#3d4044'; g.fillRect(0, 0, 64, 128);
+  for (let y = 0; y < 128; y += 8) { g.fillStyle = '#8a8f94'; g.fillRect(0, y, 64, 3); g.fillStyle = '#23262a'; g.fillRect(0, y + 3, 64, 2); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+
+// verde oliva arriba, gris neutro abajo, con una transición suave según hacia dónde mira cada vértice
+const OD = new THREE.Color('#6f7d3c'), NG = new THREE.Color('#9da3a2');
+function twoTone(geo, top = OD, bot = NG, a = -0.55, b = -0.15) {
+  if (!geo.attributes.normal) geo.computeVertexNormals();
+  const n = geo.attributes.normal, col = new Float32Array(n.count * 3), c = new THREE.Color();
+  for (let i = 0; i < n.count; i++) {
+    const t = Math.min(1, Math.max(0, (n.getY(i) - a) / (b - a))); c.copy(bot).lerp(top, t * t * (3 - 2 * t));
+    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); return geo;
+}
 
 const SHARED = {};
 function shared() {
   if (SHARED.ok) return SHARED;
   SHARED.olive = std({ map: panelTexture('#76843f', 51), roughness: 0.55, metalness: 0.1 });
   SHARED.oliveDark = std({ map: panelTexture('#5f6d34', 61), roughness: 0.5, metalness: 0.12 });
-  SHARED.belly = std({ map: panelTexture('#a9b2b4', 71), roughness: 0.5, metalness: 0.1 });
+  SHARED.skin = std({ map: panelTexture('#e8e8de', 52), vertexColors: true, roughness: 0.55, metalness: 0.08 });
   SHARED.metal = std({ color: '#5b5f63', roughness: 0.35, metalness: 0.4 });
-  SHARED.glass = std({ color: '#bfe4ff', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.75, emissive: '#3a6a90', emissiveIntensity: 0.4 });
+  SHARED.engine = std({ map: finTexture(), roughness: 0.45, metalness: 0.35 });
+  SHARED.case = std({ color: '#55595e', roughness: 0.4, metalness: 0.35 });
+  SHARED.dark = std({ color: '#1e2023', roughness: 0.6 });
+  SHARED.glass = std({ color: '#cfeaff', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.55, emissive: '#3a6a90', emissiveIntensity: 0.35 });
   SHARED.tire = std({ color: '#262626', roughness: 0.9 });
-  SHARED.prop = std({ color: '#2b2b2b', roughness: 0.45, metalness: 0.3 });
-  SHARED.tip = std({ color: '#f2c230', roughness: 0.5 });
+  SHARED.blade = std({ vertexColors: true, roughness: 0.42, metalness: 0.15 });
   SHARED.red = std({ color: '#c8372d', roughness: 0.6 });
   SHARED.star = starInsignia(); SHARED.tail = tailMark('K');
   SHARED.ok = true; return SHARED;
@@ -391,73 +414,180 @@ function wingGeom(rootChord, tipChord, span, thick) {
   const s = new THREE.Shape();
   s.moveTo(0, 0); s.quadraticCurveTo(rootChord * 0.25, thick, rootChord, thick * 0.15); s.lineTo(rootChord, -thick * 0.05);
   s.quadraticCurveTo(rootChord * 0.3, -thick * 0.45, 0, 0);
-  const g = new THREE.ExtrudeGeometry(s, { depth: span, bevelEnabled: false, steps: 1 });
+  const g = new THREE.ExtrudeGeometry(s, { depth: span, bevelEnabled: false, steps: 6, curveSegments: 10 });
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const z = p.getZ(i) / span, k = 1 - z * (1 - tipChord / rootChord);
     p.setX(i, rootChord - (rootChord - p.getX(i)) * k - z * 0.6); p.setY(i, p.getY(i) * (1 - z * 0.45) + z * 0.35);
   }
-  g.computeVertexNormals(); return g;
+  g.computeVertexNormals(); return twoTone(g);
 }
 
+// pala Hamilton Standard: planta tipo paleta, perfil delgado, torsión de 55° en la raíz a 16° en la punta
+let BLADE;
+function bladeGeom() {
+  if (BLADE) return BLADE;
+  const R0 = 0.16, R1 = 1.76, ST = 22, SEG = 10; const pos = [], col = [], idx = [];
+  const black = new THREE.Color('#1c1d20'), yellow = new THREE.Color('#f2c230');
+  const width = (u) => { // u: 0 raíz .. 1 punta
+    if (u < 0.12) return 0.09 + u / 0.12 * 0.06;
+    const tip = u > 0.86 ? Math.sqrt(Math.max(0, 1 - ((u - 0.86) / 0.14) ** 2)) : 1;
+    return (0.15 + 0.15 * Math.sin(Math.min(1, (u - 0.12) / 0.5) * Math.PI / 2)) * tip + 0.004;
+  };
+  for (let i = 0; i <= ST; i++) {
+    const u = i / ST, r = R0 + (R1 - R0) * u, w = width(u), th = u < 0.12 ? 0.08 : lerpN(0.05, 0.018, u);
+    const pitch = THREE.MathUtils.degToRad(lerpN(55, 16, u));
+    const c = r > 1.6 ? yellow : black;
+    for (let j = 0; j < SEG; j++) {
+      const a = (j / SEG) * Math.PI * 2; let ax = Math.cos(a) * th / 2, tz = Math.sin(a) * w / 2;
+      if (Math.cos(a) < 0) ax *= 0.35; // perfil aerodinámico: cara trasera casi plana
+      const x = ax * Math.cos(pitch) - tz * Math.sin(pitch), z = ax * Math.sin(pitch) + tz * Math.cos(pitch);
+      pos.push(x, r, z); col.push(c.r, c.g, c.b);
+    }
+  }
+  for (let i = 0; i < ST; i++) for (let j = 0; j < SEG; j++) {
+    const a = i * SEG + j, b = i * SEG + (j + 1) % SEG, c2 = a + SEG, d = b + SEG; idx.push(a, c2, b, b, c2, d);
+  }
+  const tipI = pos.length / 3; pos.push(0, R1 + 0.005, 0); col.push(yellow.r, yellow.g, yellow.b);
+  for (let j = 0; j < SEG; j++) idx.push(ST * SEG + j, tipI, ST * SEG + (j + 1) % SEG);
+  BLADE = new THREE.BufferGeometry(); BLADE.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  BLADE.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); BLADE.setIndex(idx); BLADE.computeVertexNormals();
+  return BLADE;
+}
+const lerpN = (a, b, t) => a + (b - a) * t;
+const lathe = (pts, seg = 28) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
+
+// motor completo (capota abierta, radial de 9 cilindros, buje y hélice) mirando hacia +x, con la boca de la capota en x=0
+let ENG;
+function engineParts() {
+  if (ENG) return ENG;
+  const toX = (g) => g.rotateZ(-Math.PI / 2);
+  ENG = {
+    cowl: twoTone(toX(lathe([[0.57, -0.55], [0.56, -0.06], [0.6, 0.02], [0.67, 0.02], [0.72, -0.07], [0.74, -0.35], [0.72, -0.9]], 32))),
+    nacelle: twoTone(toX(lathe([[0.72, -0.9], [0.66, -0.98], [0.66, -1.7], [0.62, -2.4], [0.5, -3.2], [0.3, -3.9], [0.04, -4.2]], 28))),
+    crank: toX(new THREE.CylinderGeometry(0.27, 0.27, 0.22, 18)),
+    dome: toX(new THREE.SphereGeometry(0.25, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2)),
+    cyl: new THREE.CylinderGeometry(0.075, 0.095, 0.3, 10, 1, false),
+    head: new THREE.BoxGeometry(0.11, 0.07, 0.16),
+    rod: new THREE.CylinderGeometry(0.012, 0.012, 0.3, 4),
+    hub: toX(new THREE.SphereGeometry(0.19, 16, 10)),
+    barrel: toX(new THREE.CylinderGeometry(0.13, 0.17, 0.22, 14)),
+    cuff: new THREE.CylinderGeometry(0.06, 0.07, 0.18, 10),
+    turbo: new THREE.CylinderGeometry(0.24, 0.24, 0.1, 16),
+  };
+  return ENG;
+}
+function makeEngine(S, scale = 1, propAngle = 0) {
+  const E = engineParts(); const g = new THREE.Group();
+  g.add(shadowy(new THREE.Mesh(E.cowl, S.skin)), shadowy(new THREE.Mesh(E.nacelle, S.skin)));
+  const eng = new THREE.Group(); eng.position.x = -0.28; g.add(eng);
+  const crank = new THREE.Mesh(E.crank, S.case); eng.add(crank);
+  for (let i = 0; i < 9; i++) { // nueve cilindros con aletas, alrededor del cárter
+    const a = (i / 9) * Math.PI * 2; const arm = new THREE.Group(); arm.rotation.x = a; eng.add(arm);
+    const c = new THREE.Mesh(E.cyl, S.engine); c.position.y = 0.38; arm.add(c);
+    const h = new THREE.Mesh(E.head, S.case); h.position.y = 0.54; arm.add(h);
+    const rod = new THREE.Mesh(E.rod, S.metal); rod.position.set(0.09, 0.38, 0.05); arm.add(rod);
+  }
+  const dome = new THREE.Mesh(E.dome, S.case); dome.position.x = -0.05; g.add(dome);
+  const prop = new THREE.Group(); prop.position.x = 0.36; prop.rotation.x = propAngle;
+  prop.add(new THREE.Mesh(E.hub, S.dark)); const barrel = new THREE.Mesh(E.barrel, S.dark); barrel.position.x = -0.12; prop.add(barrel);
+  for (let b = 0; b < 3; b++) {
+    const arm = new THREE.Group(); arm.rotation.x = (b * Math.PI * 2) / 3; prop.add(arm);
+    const blade = shadowy(new THREE.Mesh(bladeGeom(), S.blade)); arm.add(blade);
+    const cuff = new THREE.Mesh(E.cuff, S.dark); cuff.position.y = 0.2; arm.add(cuff);
+  }
+  prop.userData.isProp = true; g.add(prop);
+  const turbo = new THREE.Mesh(E.turbo, S.metal); turbo.position.set(-2.6, -0.52, 0); g.add(turbo); // turbocompresor bajo la góndola
+  g.scale.setScalar(scale);
+  return { g, prop };
+}
+
+function outlineShape(pts) { const s = new THREE.Shape(); s.moveTo(...pts[0]); for (const p of pts.slice(1)) Array.isArray(p[0]) ? s.quadraticCurveTo(p[0][0], p[0][1], p[1][0], p[1][1]) : s.lineTo(...p); return s; }
+// aleta dorsal del B-17: filete largo sobre el lomo y timón redondeado (coordenadas locales, origen en x=-11, y=2.6)
+const FIN = outlineShape([[-0.4, -0.4], [7.9, -0.4], [7.9, 0.62], [[5.4, 0.8], [3.0, 1.9]], [[1.8, 3.0], [1.35, 3.9]], [[0.9, 4.35], [0.2, 4.2]], [[-0.3, 4.0], [-0.45, 3.2]], [-0.5, -0.4]]);
+// estabilizador horizontal con puntas redondeadas (x, z)
+const HSTAB = outlineShape([[-8.3, 0], [-8.9, 4.3], [[-9.2, 5.45], [-10.2, 5.4]], [[-10.95, 5.2], [-10.95, 4.4]], [-10.95, -4.4], [[-10.95, -5.2], [-10.2, -5.4]], [[-9.2, -5.45], [-8.9, -4.3]], [-8.3, 0]]);
+const inside = (shape, x, y) => { const p = shape.getPoints(8); let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { if ((p[i].y > y) !== (p[j].y > y) && x < (p[j].x - p[i].x) * (y - p[i].y) / (p[j].y - p[i].y) + p[i].x) c = !c; } return c; };
+
 export function makeBomber(opts = {}) {
-  const S = shared();
+  const S = shared(); const r0 = rng((opts.seed || 3) + 101);
   const root = new THREE.Group(); const plane = new THREE.Group(); root.add(plane);
   const holes = { wing: [], tail: [], fuselage: [], engine: [] };
-  const pts = [[-11, 0.05], [-10, 0.45], [-7, 0.95], [-3, 1.25], [3, 1.3], [7, 1.2], [9.5, 0.95], [10.8, 0.6], [11.2, 0.05]];
-  const fg = new THREE.LatheGeometry(pts.map(([x, r]) => new THREE.Vector2(r, x)), 28);
-  const fus = shadowy(new THREE.Mesh(fg, S.olive)); fus.rotation.z = -Math.PI / 2; fus.position.y = 2.0; plane.add(fus);
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.62, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), S.glass);
-  nose.rotation.z = -Math.PI / 2; nose.position.set(10.75, 2.0, 0); plane.add(nose);
+  // fuselaje
+  const pts = [[-11.2, 0.05], [-10.9, 0.32], [-10, 0.5], [-7, 0.95], [-3, 1.25], [3, 1.3], [7, 1.2], [9.5, 0.95], [10.8, 0.6], [11.2, 0.05]];
+  const fg = twoTone(lathe(pts.map(([x, r]) => [r, x]), 32).rotateZ(-Math.PI / 2));
+  const fus = shadowy(new THREE.Mesh(fg, S.skin)); fus.position.y = 2.0; plane.add(fus);
+  // morro de plexiglás con marcos
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.64, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), S.glass);
+  nose.rotation.z = -Math.PI / 2; nose.scale.set(1, 1.25, 1); nose.position.set(10.72, 2.0, 0); plane.add(nose);
+  for (const [x, rr] of [[10.75, 0.62], [11.15, 0.45]]) { const f = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.025, 6, 24), S.dark); f.rotation.y = Math.PI / 2; f.position.set(x, 2.0, 0); plane.add(f); }
+  // torreta de mentón (B-17G) con dos ametralladoras
+  const chin = shadowy(new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 10), S.case)); chin.scale.set(1, 0.8, 1); chin.position.set(10.15, 1.28, 0); plane.add(chin);
+  const gun = new THREE.CylinderGeometry(0.03, 0.035, 1.0, 6);
+  const guns = (x, y, z, rz, ry = 0, sep = 0.14) => { for (const s of [-1, 1]) { const m = new THREE.Mesh(gun, S.dark); m.rotation.set(0, ry, rz); m.position.set(x, y, z + s * sep / 2); plane.add(m); } };
+  guns(10.75, 1.2, 0, -Math.PI / 2 - 0.06);
+  // cabina con parabrisas enmarcado
   const cock = new THREE.Mesh(new THREE.SphereGeometry(0.9, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), S.glass);
   cock.scale.set(1.6, 0.6, 0.9); cock.position.set(7.2, 3.05, 0); plane.add(cock);
-  const frame = shadowy(new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.05, 6, 24, Math.PI), S.metal)); frame.scale.set(1.6, 0.6, 1); frame.position.set(7.2, 3.05, 0); frame.rotation.x = 0; plane.add(frame);
-  const turret = shadowy(new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), S.glass)); turret.position.set(5.2, 3.25, 0); plane.add(turret);
+  const frame = shadowy(new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.05, 6, 24, Math.PI), S.dark)); frame.scale.set(1.6, 0.6, 1); frame.position.set(7.2, 3.05, 0); plane.add(frame);
+  const mid = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.55, 0.05), S.dark); mid.position.set(8.1, 3.25, 0); mid.rotation.z = -0.9; plane.add(mid);
+  // torreta dorsal
+  const ring = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.62, 0.16, 20), S.case)); ring.position.set(5.2, 3.3, 0); plane.add(ring);
+  const tur = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), S.glass); tur.position.set(5.2, 3.36, 0); plane.add(tur);
+  guns(5.75, 3.55, 0, -Math.PI / 2 + 0.15, 0, 0.2);
+  // torreta ventral "bola"
+  const ball = shadowy(new THREE.Mesh(new THREE.SphereGeometry(0.46, 16, 12), S.case)); ball.position.set(-1.2, 0.86, 0); plane.add(ball);
+  const bwin = new THREE.Mesh(new THREE.CircleGeometry(0.2, 16), S.glass); bwin.position.set(-0.75, 0.9, 0); bwin.rotation.y = Math.PI / 2; plane.add(bwin);
+  guns(-0.75, 0.75, 0, -Math.PI / 2 - 0.3, 0, 0.22);
+  // puesto de cola con dos ametralladoras
+  const tail = shadowy(new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.55, 0.5), S.skin)); twoTone(tail.geometry); tail.position.set(-11.05, 2.05, 0); plane.add(tail);
+  const tg = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 0.46), S.glass); tg.position.set(-11.3, 2.25, 0); plane.add(tg);
+  guns(-11.85, 2.0, 0, Math.PI / 2, 0, 0.16);
+  // ventanillas laterales de los artilleros, con su ametralladora
+  for (const side of [1, -1]) {
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.55), S.dark); w.position.set(-2.4, 2.35, side * 1.252); w.rotation.y = side > 0 ? 0 : Math.PI; plane.add(w);
+    const wg = new THREE.Mesh(gun, S.dark); wg.rotation.set(Math.PI / 2, 0, 0); wg.position.set(-2.4, 2.35, side * 1.6); plane.add(wg);
+    for (const x of [8.6, 3.2]) { const cw = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.32), S.glass); cw.position.set(x, 2.55, side * (x > 5 ? 1.12 : 1.31)); cw.rotation.y = side > 0 ? 0 : Math.PI; plane.add(cw); }
+  }
+  // insignias y marca de cola
   for (const side of [1, -1]) {
     const ins = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.3), std({ map: S.star, transparent: true, roughness: 0.7 }));
-    ins.position.set(-4.5, 2.1, side * 1.245); ins.rotation.y = side > 0 ? 0 : Math.PI; plane.add(ins);
+    ins.position.set(-4.6, 2.1, side * 1.185); ins.rotation.y = side > 0 ? 0 : Math.PI; plane.add(ins);
     const tm = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.35), std({ map: S.tail, transparent: true, roughness: 0.7 }));
     tm.position.set(-9.75, 4.15, side * 0.1); tm.rotation.y = side > 0 ? 0 : Math.PI; plane.add(tm);
   }
+  // alas con puntas redondeadas y botas descongeladoras negras en el borde de ataque
   for (const side of [1, -1]) {
-    const w = shadowy(new THREE.Mesh(wingGeom(5.2, 2.2, 14.5, 0.55), S.olive));
+    const w = shadowy(new THREE.Mesh(wingGeom(5.2, 2.2, 14.5, 0.55), S.skin));
     w.position.set(-2.2, 1.55, side > 0 ? 0.6 : -0.6); if (side < 0) w.scale.z = -1;
     plane.add(w);
+    const tip = shadowy(new THREE.Mesh(twoTone(new THREE.SphereGeometry(1, 18, 10)), S.skin)); tip.scale.set(1.1, 0.13, 0.55); tip.position.set(1.25, 1.55 + 0.38, side * 15.05); plane.add(tip);
+    const a = new THREE.Vector3(3.0, 1.6, side * 0.9), b = new THREE.Vector3(2.4, 1.94, side * 15.0);
+    const boot = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.05, a.distanceTo(b), 8), S.dark);
+    boot.position.copy(a).add(b).multiplyScalar(0.5); boot.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); plane.add(boot);
     for (const zz of [4.3, 8.6]) {
       const z = side * zz; const yOff = 1.62 + (zz / 14.5) * 0.35;
-      const nac = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.45, 3.8, 20), S.oliveDark));
-      nac.rotation.z = Math.PI / 2; nac.position.set(1.9, yOff, z); plane.add(nac);
-      const cowl = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.68, 0.7, 24, 1, false), S.oliveDark));
-      cowl.rotation.z = Math.PI / 2; cowl.position.set(3.95, yOff, z); plane.add(cowl);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.05, 6, 24), S.red); ring.rotation.y = Math.PI / 2; ring.position.set(4.3, yOff, z); plane.add(ring);
-      const hub = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 8), S.metal); hub.position.set(4.4, yOff, z); plane.add(hub);
-      const prop = new THREE.Group(); prop.position.set(4.45, yOff, z);
-      for (let b = 0; b < 3; b++) {
-        const blade = new THREE.Group(); blade.rotation.x = (b * Math.PI * 2) / 3;
-        const bm = shadowy(new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.75, 0.17), S.prop)); bm.position.y = 0.95; bm.rotation.y = 0.35;
-        const tp = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.2, 0.25), S.tip); tp.position.y = 1.75; tp.rotation.y = 0.35;
-        blade.add(bm, tp); prop.add(blade);
-      }
-      prop.userData.isProp = true; plane.add(prop);
+      const { g, prop } = makeEngine(S, zz < 5 ? 1.0 : 0.95, opts.props === 'random' ? r0() * 6.28 : 0.3 + zz * 0.4);
+      g.position.set(4.05, yOff, z); plane.add(g);
       root.userData.props = root.userData.props || []; root.userData.props.push(prop);
       holes.engine.push({ pos: new THREE.Vector3(1.9, yOff, z), r: 0.6 });
     }
   }
-  const hs = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.16, 10.5), S.olive); hs.position.set(-9.6, 2.4, 0); shadowy(hs); plane.add(hs);
-  const fin = new THREE.Shape(); fin.moveTo(0, 0); fin.lineTo(3.4, 0); fin.lineTo(1.6, 3.4); fin.lineTo(0.3, 3.5); fin.lineTo(-0.3, 0.2);
-  const fm = shadowy(new THREE.Mesh(new THREE.ExtrudeGeometry(fin, { depth: 0.18, bevelEnabled: false }), S.olive));
-  fm.position.set(-11, 2.6, -0.09); plane.add(fm);
+  // cola: estabilizador redondeado + aleta dorsal grande
+  const hsg = new THREE.ExtrudeGeometry(HSTAB, { depth: 0.14, bevelEnabled: false, curveSegments: 10 }); hsg.rotateX(Math.PI / 2); twoTone(hsg);
+  const hs = shadowy(new THREE.Mesh(hsg, S.skin)); hs.position.y = 2.54; plane.add(hs);
+  const fig = new THREE.ExtrudeGeometry(FIN, { depth: 0.18, bevelEnabled: false, curveSegments: 12 }); twoTone(fig, OD, OD);
+  const fm = shadowy(new THREE.Mesh(fig, S.skin)); fm.position.set(-11, 2.6, -0.09); plane.add(fm);
+  const rudder = new THREE.Mesh(new THREE.BoxGeometry(0.03, 3.6, 0.2), S.dark); rudder.position.set(-10.55, 4.5, 0); plane.add(rudder);
+  // tren de aterrizaje bajo las góndolas interiores
   for (const side of [1, -1]) {
-    const wheel = shadowy(new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.2, 10, 20), S.tire)); wheel.position.set(3.0, 0.62, side * 4.3); plane.add(wheel);
+    const wheel = shadowy(new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.2, 12, 24), S.tire)); wheel.position.set(3.0, 0.62, side * 4.3); plane.add(wheel);
     const hubw = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.3, 14), S.metal); hubw.rotation.x = Math.PI / 2; hubw.position.copy(wheel.position); plane.add(hubw);
-    const strut = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.1, 8), S.metal)); strut.position.set(3.0, 1.15, side * 4.3); plane.add(strut);
+    for (const dz of [-0.33, 0.33]) { const strut = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.2, 8), S.metal)); strut.position.set(3.0, 1.2, side * 4.3 + dz); plane.add(strut); }
   }
   const tw = shadowy(new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.1, 8, 14), S.tire)); tw.position.set(-9.2, 0.55, 0); plane.add(tw);
   const tws = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.1, 6), S.metal); tws.position.set(-9.2, 1.1, 0); plane.add(tws);
-  for (const [x, y, z] of [[6.0, 3.0, 0], [-1, 3.25, 0], [10.9, 1.7, 0]]) {
-    const gun = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.2, 6), S.metal); gun.rotation.z = Math.PI / 2; gun.position.set(x + 0.6, y, z); plane.add(gun);
-  }
-  ink(plane, 0.022);
+  ink(plane, 0.02);
   if (opts.holes !== false) addHoles(plane, holes, opts.seed || 7);
   root.userData.holes = holes;
   return root;
@@ -493,22 +623,30 @@ function addHoles(plane, holes, seed) {
   };
   for (let i = 0; i < 70; i++) {
     const side = r() < 0.5 ? 1 : -1; const zAbs = 1.5 + r() * 12.5;
-    if (Math.abs(zAbs - 4.3) < 0.9 || Math.abs(zAbs - 8.6) < 0.9) continue;
+    if (Math.abs(zAbs - 4.3) < 0.95 || Math.abs(zAbs - 8.6) < 0.95) continue;
     const zt = zAbs / 14.5; const chord = 5.2 - zt * 3.0; const xLead = 3.0 - zt * 0.6;
     const x = xLead - 0.3 - r() * (chord - 0.6); const y = 1.55 + 0.22 * (1 - zt * 0.45) + zt * 0.35 + 0.1;
     put('wing', new THREE.Vector3(x, y, side * zAbs), new THREE.Vector3(0, 1, 0), 0.13 + r() * 0.08);
   }
   for (let i = 0; i < 70; i++) {
     const x = -8 + r() * 13, side = r() < 0.75 ? 1 : -1; const a = (r() - 0.5) * 1.6;
+    if (Math.abs(x + 2.4) < 0.7 && Math.abs(a) < 0.4) continue; // no sobre la ventanilla
     const rad = x > 3 ? 1.28 : x > -3 ? 1.25 : 1.25 - ((-3 - x) / 4) * 0.3 - 0.02;
     const n = new THREE.Vector3(0, Math.sin(a), Math.cos(a) * side);
     put('fuselage', new THREE.Vector3(x, 2.0 + n.y * rad, n.z * rad), n, 0.14 + r() * 0.08);
   }
-  for (let i = 0; i < 28; i++) {
-    if (r() < 0.55) { const side = r() < 0.5 ? 1 : -1; put('tail', new THREE.Vector3(-10.5 + r() * 2.4, 2.9 + r() * 2.4, side * 0.1), new THREE.Vector3(0, 0, side), 0.13 + r() * 0.06); }
-    else { put('tail', new THREE.Vector3(-10.4 + r() * 1.6, 2.49, (r() - 0.5) * 9.5), new THREE.Vector3(0, 1, 0), 0.13 + r() * 0.06); }
+  let nt = 0, guard = 0;
+  while (nt < 30 && guard++ < 2000) {
+    if (r() < 0.55) { // aleta dorsal, dentro de su silueta
+      const lx = -0.3 + r() * 3.2, ly = 0.35 + r() * 3.6; if (!inside(FIN, lx, ly)) continue;
+      const side = r() < 0.5 ? 1 : -1; put('tail', new THREE.Vector3(-11 + lx, 2.6 + ly, side * 0.1), new THREE.Vector3(0, 0, side), 0.13 + r() * 0.06);
+    } else { // estabilizador horizontal
+      const x = -10.9 + r() * 2.5, z = (r() - 0.5) * 10.6; if (!inside(HSTAB, x, z) || Math.abs(z) < 0.5) continue;
+      put('tail', new THREE.Vector3(x, 2.55, z), new THREE.Vector3(0, 1, 0), 0.13 + r() * 0.06);
+    }
+    nt++;
   }
-  put('engine', new THREE.Vector3(1.2, 2.3, -8.6), new THREE.Vector3(0, 1, 0), 0.1);
+  put('engine', new THREE.Vector3(1.4, 1.62 + 0.207 + 0.58, -8.6), new THREE.Vector3(0, 1, 0), 0.1);
 }
 
 // ---------- Edificios ----------
