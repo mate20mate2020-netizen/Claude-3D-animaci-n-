@@ -1,5 +1,6 @@
 """Sintetiza la narración línea a línea con Piper y obtiene tiempos por palabra con faster-whisper.
-Uso: python make_voice.py <voz.onnx> <dir_salida>"""
+Uso: python make_voice.py <voz.onnx> <dir_salida>
+     SRC=<carpeta con id.wav> python make_voice.py - <dir_salida>   (usa audios ya generados)"""
 import json, sys, subprocess, wave, os, re
 from pathlib import Path
 from faster_whisper import WhisperModel
@@ -9,6 +10,7 @@ root = Path(__file__).resolve().parent.parent
 lines = json.load(open(root / "script.json"))
 out.mkdir(parents=True, exist_ok=True)
 LEN = os.environ.get("LENGTH_SCALE", "0.92")
+SRC = os.environ.get("SRC")  # carpeta con <id>.wav: reemplaza a Piper
 model = WhisperModel("small", device="cpu", compute_type="int8")
 
 def norm(w): return re.sub(r"[^\wáéíóúñü]", "", w.lower())
@@ -17,9 +19,12 @@ t = 0.4  # silencio inicial
 timeline, parts = [], []
 for ln in lines:
     wav = out / f"{ln['id']}.wav"
-    subprocess.run([sys.executable, "-m", "piper", "-m", voice, "-f", str(wav),
-                    "--length-scale", LEN, "--sentence-silence", "0.15"],
-                   input=ln.get("say", ln["text"]).encode(), check=True, capture_output=True)
+    if SRC:  # audios ya sintetizados por otro motor (p. ej. voz "Nacho"), uno por línea
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(Path(SRC) / f"{ln['id']}.wav"), str(wav)], check=True)
+    else:
+        subprocess.run([sys.executable, "-m", "piper", "-m", voice, "-f", str(wav),
+                        "--length-scale", LEN, "--sentence-silence", "0.15"],
+                       input=ln.get("say", ln["text"]).encode(), check=True, capture_output=True)
     with wave.open(str(wav)) as w:
         dur = w.getnframes() / w.getframerate()
     pcm = subprocess.run(["ffmpeg","-loglevel","error","-i",str(wav),"-f","s16le","-ac","1","-ar","16000","-"],capture_output=True,check=True).stdout

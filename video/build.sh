@@ -2,7 +2,7 @@
 # Pipeline completo. Requisitos: node, ffmpeg, python3 (+ venv con piper-tts y faster-whisper para la voz)
 set -euo pipefail
 cd "$(dirname "$0")"
-# 1) voz (opcional si audio/voice.wav ya existe):  python tools/make_voice.py <es_AR-daniela-high.onnx> audio
+# 1) voz (opcional si audio/voice.wav ya existe):  SRC=<carpeta con <id>.wav> python tools/make_voice.py - audio   (la versión actual usa la voz "Nacho" de Inworld vía Speko; con Piper: python tools/make_voice.py <voz.onnx> audio)
 python3 tools/envelope.py audio/voice.wav audio/env.json
 python3 tools/sound.py audio/timeline.json audio/bed.wav
 WORKERS=${WORKERS:-4} node tools/render.mjs
