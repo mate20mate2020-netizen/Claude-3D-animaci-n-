@@ -1,0 +1,946 @@
+{
+ "duration": 50.729,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "México pudo evitar una invasión de Estados Unidos sin gastar un solo peso.",
+   "start": 0.25,
+   "end": 3.564,
+   "words": [
+    {
+     "w": "México",
+     "s": 0.25,
+     "e": 0.537
+    },
+    {
+     "w": "pudo",
+     "s": 0.537,
+     "e": 0.752
+    },
+    {
+     "w": "evitar",
+     "s": 0.752,
+     "e": 1.039
+    },
+    {
+     "w": "una",
+     "s": 1.039,
+     "e": 1.218
+    },
+    {
+     "w": "invasión",
+     "s": 1.218,
+     "e": 1.577
+    },
+    {
+     "w": "de",
+     "s": 1.577,
+     "e": 1.72
+    },
+    {
+     "w": "Estados",
+     "s": 1.72,
+     "e": 2.043
+    },
+    {
+     "w": "Unidos",
+     "s": 2.043,
+     "e": 2.33
+    },
+    {
+     "w": "sin",
+     "s": 2.33,
+     "e": 2.509
+    },
+    {
+     "w": "gastar",
+     "s": 2.509,
+     "e": 2.796
+    },
+    {
+     "w": "un",
+     "s": 2.796,
+     "e": 2.94
+    },
+    {
+     "w": "solo",
+     "s": 2.94,
+     "e": 3.155
+    },
+    {
+     "w": "peso.",
+     "s": 3.155,
+     "e": 3.37
+    }
+   ],
+   "asr": "México pudo evitar una invasión de Estados Unidos sin gastar un solo peso."
+  },
+  {
+   "id": "l02",
+   "text": "Y no lo hizo.",
+   "start": 3.714,
+   "end": 4.343,
+   "words": [
+    {
+     "w": "Y",
+     "s": 3.714,
+     "e": 3.799
+    },
+    {
+     "w": "no",
+     "s": 3.799,
+     "e": 3.912
+    },
+    {
+     "w": "lo",
+     "s": 3.912,
+     "e": 4.025
+    },
+    {
+     "w": "hizo.",
+     "s": 4.025,
+     "e": 4.194
+    }
+   ],
+   "asr": "y no lo hizo."
+  },
+  {
+   "id": "l03",
+   "text": "Abril de mil novecientos catorce, Tampico.",
+   "start": 4.793,
+   "end": 6.969,
+   "words": [
+    {
+     "w": "Abril",
+     "s": 4.794,
+     "e": 5.094
+    },
+    {
+     "w": "de",
+     "s": 5.094,
+     "e": 5.266
+    },
+    {
+     "w": "mil",
+     "s": 5.266,
+     "e": 5.481
+    },
+    {
+     "w": "novecientos",
+     "s": 5.481,
+     "e": 6.04
+    },
+    {
+     "w": "catorce,",
+     "s": 6.04,
+     "e": 6.427
+    },
+    {
+     "w": "Tampico.",
+     "s": 6.427,
+     "e": 6.813
+    }
+   ],
+   "asr": "Abril de 1914, Tánpico."
+  },
+  {
+   "id": "l04",
+   "text": "Nueve marineros estadounidenses entran sin permiso a una zona militar a cargar gasolina.",
+   "start": 7.169,
+   "end": 11.44,
+   "words": [
+    {
+     "w": "Nueve",
+     "s": 7.169,
+     "e": 7.455
+    },
+    {
+     "w": "marineros",
+     "s": 7.455,
+     "e": 7.903
+    },
+    {
+     "w": "estadounidenses",
+     "s": 7.903,
+     "e": 8.597
+    },
+    {
+     "w": "entran",
+     "s": 8.597,
+     "e": 8.923
+    },
+    {
+     "w": "sin",
+     "s": 8.923,
+     "e": 9.127
+    },
+    {
+     "w": "permiso",
+     "s": 9.127,
+     "e": 9.494
+    },
+    {
+     "w": "a",
+     "s": 9.494,
+     "e": 9.617
+    },
+    {
+     "w": "una",
+     "s": 9.617,
+     "e": 9.82
+    },
+    {
+     "w": "zona",
+     "s": 9.82,
+     "e": 10.065
+    },
+    {
+     "w": "militar",
+     "s": 10.065,
+     "e": 10.432
+    },
+    {
+     "w": "a",
+     "s": 10.432,
+     "e": 10.555
+    },
+    {
+     "w": "cargar",
+     "s": 10.555,
+     "e": 10.881
+    },
+    {
+     "w": "gasolina.",
+     "s": 10.881,
+     "e": 11.289
+    }
+   ],
+   "asr": "Nueve marineros estadounidenses entran sin permiso a una zona militar a cargar gasolina."
+  },
+  {
+   "id": "l05",
+   "text": "Los arrestan.",
+   "start": 11.59,
+   "end": 12.276,
+   "words": [
+    {
+     "w": "Los",
+     "s": 11.59,
+     "e": 11.776
+    },
+    {
+     "w": "arrestan.",
+     "s": 11.776,
+     "e": 12.15
+    }
+   ],
+   "asr": "los arrestan."
+  },
+  {
+   "id": "l06",
+   "text": "Minutos después los sueltan, con disculpa incluida.",
+   "start": 12.576,
+   "end": 15.123,
+   "words": [
+    {
+     "w": "Minutos",
+     "s": 12.576,
+     "e": 12.961
+    },
+    {
+     "w": "después",
+     "s": 12.961,
+     "e": 13.346
+    },
+    {
+     "w": "los",
+     "s": 13.346,
+     "e": 13.56
+    },
+    {
+     "w": "sueltan,",
+     "s": 13.56,
+     "e": 13.945
+    },
+    {
+     "w": "con",
+     "s": 13.945,
+     "e": 14.159
+    },
+    {
+     "w": "disculpa",
+     "s": 14.159,
+     "e": 14.587
+    },
+    {
+     "w": "incluida.",
+     "s": 14.587,
+     "e": 15.016
+    }
+   ],
+   "asr": "Minutos después lo sueltan, con disculpa incluida."
+  },
+  {
+   "id": "l07",
+   "text": "Problema resuelto, ¿no? No.",
+   "start": 15.323,
+   "end": 16.858,
+   "words": [
+    {
+     "w": "Problema",
+     "s": 15.323,
+     "e": 15.823
+    },
+    {
+     "w": "resuelto,",
+     "s": 15.823,
+     "e": 16.323
+    },
+    {
+     "w": "¿no?",
+     "s": 16.323,
+     "e": 16.523
+    },
+    {
+     "w": "No.",
+     "s": 16.523,
+     "e": 16.723
+    }
+   ],
+   "asr": "¿Problema resuelto, ¿no? No."
+  },
+  {
+   "id": "l08",
+   "text": "El almirante Mayo quería algo más. Una sola cosa.",
+   "start": 17.158,
+   "end": 19.785,
+   "words": [
+    {
+     "w": "El",
+     "s": 17.158,
+     "e": 17.327
+    },
+    {
+     "w": "almirante",
+     "s": 17.327,
+     "e": 17.79
+    },
+    {
+     "w": "Mayo",
+     "s": 17.79,
+     "e": 18.042
+    },
+    {
+     "w": "quería",
+     "s": 18.042,
+     "e": 18.379
+    },
+    {
+     "w": "algo",
+     "s": 18.379,
+     "e": 18.632
+    },
+    {
+     "w": "más.",
+     "s": 18.632,
+     "e": 18.842
+    },
+    {
+     "w": "Una",
+     "s": 18.842,
+     "e": 19.053
+    },
+    {
+     "w": "sola",
+     "s": 19.053,
+     "e": 19.306
+    },
+    {
+     "w": "cosa.",
+     "s": 19.306,
+     "e": 19.558
+    }
+   ],
+   "asr": "El almirante Mayo quería algo más, una sola cosa."
+  },
+  {
+   "id": "l09",
+   "text": "Victoriano Huerta dijo que sí, pero con una condición.",
+   "start": 20.085,
+   "end": 22.648,
+   "words": [
+    {
+     "w": "Victoriano",
+     "s": 20.086,
+     "e": 20.55
+    },
+    {
+     "w": "Huerta",
+     "s": 20.55,
+     "e": 20.86
+    },
+    {
+     "w": "dijo",
+     "s": 20.86,
+     "e": 21.092
+    },
+    {
+     "w": "que",
+     "s": 21.092,
+     "e": 21.286
+    },
+    {
+     "w": "sí,",
+     "s": 21.286,
+     "e": 21.44
+    },
+    {
+     "w": "pero",
+     "s": 21.44,
+     "e": 21.673
+    },
+    {
+     "w": "con",
+     "s": 21.673,
+     "e": 21.866
+    },
+    {
+     "w": "una",
+     "s": 21.866,
+     "e": 22.06
+    },
+    {
+     "w": "condición.",
+     "s": 22.06,
+     "e": 22.486
+    }
+   ],
+   "asr": "Victoriano Huerta dijo que sí, pero con una condición."
+  },
+  {
+   "id": "l10",
+   "text": "Y el presidente Wilson dijo que no.",
+   "start": 22.848,
+   "end": 24.47,
+   "words": [
+    {
+     "w": "Y",
+     "s": 22.848,
+     "e": 22.957
+    },
+    {
+     "w": "el",
+     "s": 22.957,
+     "e": 23.101
+    },
+    {
+     "w": "presidente",
+     "s": 23.101,
+     "e": 23.536
+    },
+    {
+     "w": "Wilson",
+     "s": 23.536,
+     "e": 23.825
+    },
+    {
+     "w": "dijo",
+     "s": 23.825,
+     "e": 24.042
+    },
+    {
+     "w": "que",
+     "s": 24.042,
+     "e": 24.223
+    },
+    {
+     "w": "no.",
+     "s": 24.223,
+     "e": 24.368
+    }
+   ],
+   "asr": "Y el presidente Wilson dijo que no."
+  },
+  {
+   "id": "l11",
+   "text": "Mientras discutían, se acerca a Veracruz un barco alemán cargado de armas para Huerta.",
+   "start": 24.82,
+   "end": 28.809,
+   "words": [
+    {
+     "w": "Mientras",
+     "s": 24.82,
+     "e": 25.208
+    },
+    {
+     "w": "discutían,",
+     "s": 25.208,
+     "e": 25.635
+    },
+    {
+     "w": "se",
+     "s": 25.635,
+     "e": 25.79
+    },
+    {
+     "w": "acerca",
+     "s": 25.79,
+     "e": 26.1
+    },
+    {
+     "w": "a",
+     "s": 26.1,
+     "e": 26.217
+    },
+    {
+     "w": "Veracruz",
+     "s": 26.217,
+     "e": 26.605
+    },
+    {
+     "w": "un",
+     "s": 26.605,
+     "e": 26.76
+    },
+    {
+     "w": "barco",
+     "s": 26.76,
+     "e": 27.031
+    },
+    {
+     "w": "alemán",
+     "s": 27.031,
+     "e": 27.342
+    },
+    {
+     "w": "cargado",
+     "s": 27.342,
+     "e": 27.691
+    },
+    {
+     "w": "de",
+     "s": 27.691,
+     "e": 27.846
+    },
+    {
+     "w": "armas",
+     "s": 27.846,
+     "e": 28.117
+    },
+    {
+     "w": "para",
+     "s": 28.117,
+     "e": 28.35
+    },
+    {
+     "w": "Huerta.",
+     "s": 28.35,
+     "e": 28.66
+    }
+   ],
+   "asr": "Mientras discutían, se acerca a Veracruz un barco alemán cargado de armas para huerta."
+  },
+  {
+   "id": "l12",
+   "text": "Wilson da la orden: tomen Veracruz.",
+   "start": 29.009,
+   "end": 30.911,
+   "words": [
+    {
+     "w": "Wilson",
+     "s": 29.009,
+     "e": 29.385
+    },
+    {
+     "w": "da",
+     "s": 29.385,
+     "e": 29.573
+    },
+    {
+     "w": "la",
+     "s": 29.573,
+     "e": 29.761
+    },
+    {
+     "w": "orden:",
+     "s": 29.761,
+     "e": 30.09
+    },
+    {
+     "w": "tomen",
+     "s": 30.09,
+     "e": 30.419
+    },
+    {
+     "w": "Veracruz.",
+     "s": 30.419,
+     "e": 30.889
+    }
+   ],
+   "asr": "Wilson da la orden. Tomen Veracruz."
+  },
+  {
+   "id": "l13",
+   "text": "El veintiuno de abril desembarcan los marines.",
+   "start": 31.211,
+   "end": 33.294,
+   "words": [
+    {
+     "w": "El",
+     "s": 31.211,
+     "e": 31.354
+    },
+    {
+     "w": "veintiuno",
+     "s": 31.354,
+     "e": 31.749
+    },
+    {
+     "w": "de",
+     "s": 31.749,
+     "e": 31.892
+    },
+    {
+     "w": "abril",
+     "s": 31.892,
+     "e": 32.143
+    },
+    {
+     "w": "desembarcan",
+     "s": 32.143,
+     "e": 32.609
+    },
+    {
+     "w": "los",
+     "s": 32.609,
+     "e": 32.788
+    },
+    {
+     "w": "marines.",
+     "s": 32.788,
+     "e": 33.111
+    }
+   ],
+   "asr": "El 21 de abril desembarca los marines."
+  },
+  {
+   "id": "l14",
+   "text": "Los cadetes de la Escuela Naval salen a defender el puerto.",
+   "start": 33.444,
+   "end": 35.965,
+   "words": [
+    {
+     "w": "Los",
+     "s": 33.444,
+     "e": 33.614
+    },
+    {
+     "w": "cadetes",
+     "s": 33.614,
+     "e": 33.92
+    },
+    {
+     "w": "de",
+     "s": 33.92,
+     "e": 34.056
+    },
+    {
+     "w": "la",
+     "s": 34.056,
+     "e": 34.192
+    },
+    {
+     "w": "Escuela",
+     "s": 34.192,
+     "e": 34.498
+    },
+    {
+     "w": "Naval",
+     "s": 34.498,
+     "e": 34.736
+    },
+    {
+     "w": "salen",
+     "s": 34.736,
+     "e": 34.974
+    },
+    {
+     "w": "a",
+     "s": 34.974,
+     "e": 35.076
+    },
+    {
+     "w": "defender",
+     "s": 35.076,
+     "e": 35.416
+    },
+    {
+     "w": "el",
+     "s": 35.416,
+     "e": 35.552
+    },
+    {
+     "w": "puerto.",
+     "s": 35.552,
+     "e": 35.824
+    }
+   ],
+   "asr": "Los cadetes de la escuela naval salen a defender el puerto."
+  },
+  {
+   "id": "l15",
+   "text": "Estados Unidos se queda siete meses.",
+   "start": 36.165,
+   "end": 37.931,
+   "words": [
+    {
+     "w": "Estados",
+     "s": 36.165,
+     "e": 36.477
+    },
+    {
+     "w": "Unidos",
+     "s": 36.477,
+     "e": 36.755
+    },
+    {
+     "w": "se",
+     "s": 36.755,
+     "e": 36.894
+    },
+    {
+     "w": "queda",
+     "s": 36.894,
+     "e": 37.138
+    },
+    {
+     "w": "siete",
+     "s": 37.138,
+     "e": 37.381
+    },
+    {
+     "w": "meses.",
+     "s": 37.381,
+     "e": 37.625
+    }
+   ],
+   "asr": "Estados Unidos se queda siete meses."
+  },
+  {
+   "id": "l16",
+   "text": "¿Y qué era lo que pedía el almirante?",
+   "start": 38.431,
+   "end": 39.917,
+   "words": [
+    {
+     "w": "¿Y",
+     "s": 38.431,
+     "e": 38.523
+    },
+    {
+     "w": "qué",
+     "s": 38.523,
+     "e": 38.675
+    },
+    {
+     "w": "era",
+     "s": 38.675,
+     "e": 38.827
+    },
+    {
+     "w": "lo",
+     "s": 38.827,
+     "e": 38.949
+    },
+    {
+     "w": "que",
+     "s": 38.949,
+     "e": 39.101
+    },
+    {
+     "w": "pedía",
+     "s": 39.101,
+     "e": 39.314
+    },
+    {
+     "w": "el",
+     "s": 39.314,
+     "e": 39.436
+    },
+    {
+     "w": "almirante?",
+     "s": 39.436,
+     "e": 39.771
+    }
+   ],
+   "asr": "y qué era lo que pedía el almirante."
+  },
+  {
+   "id": "l17",
+   "text": "Veintiún cañonazos de saludo a su bandera.",
+   "start": 40.217,
+   "end": 42.207,
+   "words": [
+    {
+     "w": "Veintiún",
+     "s": 40.217,
+     "e": 40.605
+    },
+    {
+     "w": "cañonazos",
+     "s": 40.605,
+     "e": 41.031
+    },
+    {
+     "w": "de",
+     "s": 41.031,
+     "e": 41.187
+    },
+    {
+     "w": "saludo",
+     "s": 41.187,
+     "e": 41.497
+    },
+    {
+     "w": "a",
+     "s": 41.497,
+     "e": 41.613
+    },
+    {
+     "w": "su",
+     "s": 41.613,
+     "e": 41.768
+    },
+    {
+     "w": "bandera.",
+     "s": 41.768,
+     "e": 42.117
+    }
+   ],
+   "asr": "21 Cañonazos de Saludo a Subandera"
+  },
+  {
+   "id": "l18",
+   "text": "México aceptó dispararlos. Solo pidió que Estados Unidos disparara los suyos al mismo tiempo.",
+   "start": 42.507,
+   "end": 47.134,
+   "words": [
+    {
+     "w": "México",
+     "s": 42.507,
+     "e": 42.842
+    },
+    {
+     "w": "aceptó",
+     "s": 42.842,
+     "e": 43.177
+    },
+    {
+     "w": "dispararlos.",
+     "s": 43.177,
+     "e": 43.721
+    },
+    {
+     "w": "Solo",
+     "s": 43.721,
+     "e": 43.973
+    },
+    {
+     "w": "pidió",
+     "s": 43.973,
+     "e": 44.266
+    },
+    {
+     "w": "que",
+     "s": 44.266,
+     "e": 44.475
+    },
+    {
+     "w": "Estados",
+     "s": 44.475,
+     "e": 44.852
+    },
+    {
+     "w": "Unidos",
+     "s": 44.852,
+     "e": 45.187
+    },
+    {
+     "w": "disparara",
+     "s": 45.187,
+     "e": 45.648
+    },
+    {
+     "w": "los",
+     "s": 45.648,
+     "e": 45.858
+    },
+    {
+     "w": "suyos",
+     "s": 45.858,
+     "e": 46.151
+    },
+    {
+     "w": "al",
+     "s": 46.151,
+     "e": 46.318
+    },
+    {
+     "w": "mismo",
+     "s": 46.318,
+     "e": 46.612
+    },
+    {
+     "w": "tiempo.",
+     "s": 46.612,
+     "e": 46.947
+    }
+   ],
+   "asr": "México aceptó dispararlos, solo pidió que Estados Unidos disparara a los suyos al mismo tiempo."
+  },
+  {
+   "id": "l19",
+   "text": "Todo empezó por ver quién saludaba primero.",
+   "start": 47.484,
+   "end": 49.329,
+   "words": [
+    {
+     "w": "Todo",
+     "s": 47.484,
+     "e": 47.678
+    },
+    {
+     "w": "empezó",
+     "s": 47.678,
+     "e": 47.938
+    },
+    {
+     "w": "por",
+     "s": 47.938,
+     "e": 48.1
+    },
+    {
+     "w": "ver",
+     "s": 48.1,
+     "e": 48.262
+    },
+    {
+     "w": "quién",
+     "s": 48.262,
+     "e": 48.488
+    },
+    {
+     "w": "saludaba",
+     "s": 48.488,
+     "e": 48.812
+    },
+    {
+     "w": "primero.",
+     "s": 48.812,
+     "e": 49.104
+    }
+   ],
+   "asr": "Todo empezó por ver quién saludaba primero."
+  }
+ ]
+}

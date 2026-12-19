@@ -4,3 +4,4 @@ audio/*.wav
 !audio/voice.wav
 frames10/
 frames_pisa/
+frames_tamp/

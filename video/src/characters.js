@@ -71,11 +71,11 @@ export class Character {
     // sombra en el suelo: larga y en sentido contrario al sol
     const elev = Math.max(0.06, Math.asin(clamp(sun.y, -1, 1)));
     const len = clamp(1 / Math.tan(elev), 0.6, 4.5);
-    this.shadow.position.set(pos.x, 0.035, pos.z);
+    this.shadow.position.set(pos.x, pos.y + 0.035, pos.z);
     this.shadow.rotation.set(-Math.PI / 2, 0, Math.atan2(-sunH.x, sunH.z) + Math.PI);
     this.shadow.scale.set(1, len * 0.9, 1);
     this.shadow.material.opacity = 0.34 * st.shadowK;
-    this.blob.position.set(pos.x, 0.04, pos.z);
+    this.blob.position.set(pos.x, pos.y + 0.04, pos.z);
     // dibujar con las articulaciones resueltas
     const camLocal = (w) => w ? this.local(w, camRight) : null;
     this.draw(st, facing, lightSide, back, camLocal);
@@ -135,6 +135,16 @@ export class Character {
         case 'lap': hand = [hip[0] + s * 0.1 + dirX * 0.2, hipY + 0.06]; bend = -s * 0.5; break;
         case 'up': hand = [sh[0] + s * 0.18, sh[1] + 0.38]; bend = s * 0.5; break;
         case 'chin': hand = [shoulderC[0] + 0.03 + facing * 0.08, shoulderY + 0.12]; bend = -s * 1.2; break;
+        case 'salute': { // mano a la frente (amt 0..1)
+          const k = a.amt ?? 1, rest = [sh[0] + s * 0.06, hipY - 0.02], brow = [shoulderC[0] + s * 0.13 + facing * 0.09, shoulderY + 0.36];
+          hand = [lerp(rest[0], brow[0], k), lerp(rest[1], brow[1], k)]; bend = s * lerp(0.5, 2.0, k); break;
+        }
+        case 'aim': { // apuntando el fusil hacia donde mira
+          const d = Math.abs(facing) > 0.1 ? Math.sign(facing) : 1;
+          hand = side === 'R' ? [shoulderC[0] + d * 0.16, shoulderY - 0.02] : [shoulderC[0] + d * 0.42, shoulderY - 0.06]; bend = -d * 0.6; break;
+        }
+        case 'carry': hand = [sh[0] + s * 0.07, hipY + 0.02]; bend = -s * 0.2; break;
+        case 'row': { const k = Math.sin(a.ph || 0); hand = [shoulderC[0] + (st.sitDir || 1) * (0.25 + k * 0.15), shoulderY - 0.2 - k * 0.04]; bend = -s * 0.6; break; }
         default: hand = [sh[0] + s * 0.06 + Math.sin(ph) * 0.06 * walk * s, hipY - 0.02 + (a.lift || 0)];
       }
       const r = ik(sh, hand, 0.27, 0.26, bend);
@@ -195,6 +205,24 @@ export class Character {
       g.fillStyle = '#777'; g.fillRect(-14, -60, 28, 12); g.restore();
       this.hand(arms.L, facing);
     }
+    // ---- accesorios: fusil y bidón de gasolina
+    if (st.rifle) {
+      const d = Math.abs(facing) > 0.1 ? Math.sign(facing) : 1; let a0, a1;
+      if (st.rifle === 'aim') { const R = arms.R.hand; a0 = [R[0] - d * 0.18, R[1] + 0.02]; a1 = [R[0] + d * 0.95, R[1] - 0.04]; }
+      else if (st.rifle === 'port') { const R = arms.R.hand; a0 = [R[0] + 0.05, R[1] - 0.12]; a1 = [R[0] - 0.35, R[1] + 0.75]; }
+      else { const R = arms.R.hand; a0 = [R[0] + 0.02, R[1] - 0.15]; a1 = [R[0] + 0.08, R[1] + 0.85]; }
+      g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 22; g.beginPath(); g.moveTo(cx(a0[0]), cy(a0[1])); g.lineTo(cx(a1[0]), cy(a1[1])); g.stroke();
+      g.strokeStyle = '#7a4b25'; g.lineWidth = 12; g.beginPath(); g.moveTo(cx(a0[0]), cy(a0[1])); g.lineTo(cx(lerp(a0[0], a1[0], 0.6)), cy(lerp(a0[1], a1[1], 0.6))); g.stroke();
+      g.strokeStyle = '#4a4a50'; g.lineWidth = 7; g.beginPath(); g.moveTo(cx(lerp(a0[0], a1[0], 0.55)), cy(lerp(a0[1], a1[1], 0.55))); g.lineTo(cx(a1[0]), cy(a1[1])); g.stroke();
+      if (st.rifle === 'aim') { this.hand(arms.L, facing); this.hand(arms.R, facing); }
+      else this.hand(arms.R, facing);
+    }
+    if (st.carry === 'can') {
+      const R = arms.R.hand; g.save(); g.translate(cx(R[0]), cy(R[1] - 0.17)); g.fillStyle = '#c8322b'; g.strokeStyle = INK; g.lineWidth = 5;
+      g.beginPath(); g.roundRect(-0.11 * PPM, -0.15 * PPM, 0.22 * PPM, 0.3 * PPM, 8); g.fill(); g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-0.07 * PPM, -0.1 * PPM); g.lineTo(0.07 * PPM, 0.1 * PPM); g.moveTo(0.07 * PPM, -0.1 * PPM); g.lineTo(-0.07 * PPM, 0.1 * PPM); g.stroke();
+      g.restore(); this.hand(arms.R, facing);
+    }
     // ---- cabeza
     this.head(st, facing, lightSide, back, shoulderC, shoulderY);
   }
@@ -241,7 +269,9 @@ export class Character {
     g.arc(0, 0, R - 5, lightSide > 0 ? -1.1 : Math.PI + 0.2, lightSide > 0 ? -0.2 : Math.PI + 1.1); g.stroke();
     // pelo
     const fx = facing * R * 0.38;
-    if (S.hairStyle !== 'none' && !S.cap) {
+    if (S.hairStyle === 'bald') { // calvo con mechones a los lados
+      g.fillStyle = S.hair; for (const k of [-1, 1]) { g.beginPath(); g.ellipse(k * R * 0.88 + fx * 0.2, -R * 0.1, R * 0.2, R * 0.38, k * 0.2, 0, 7); g.fill(); }
+    } else if (S.hairStyle !== 'none' && !S.cap) {
       g.fillStyle = S.hair; g.beginPath();
       g.moveTo(-R, -R * 0.05); g.quadraticCurveTo(-R * 0.95, -R * 1.1, fx + R * 0.1, -R * 1.02); g.quadraticCurveTo(R * 1.05, -R * 0.95, R, -R * 0.05);
       g.quadraticCurveTo(R * 0.8, -R * 0.55, fx + R * 0.25, -R * 0.62); g.quadraticCurveTo(fx - R * 0.15, -R * 0.35, fx - R * 0.45, -R * 0.62);
@@ -282,6 +312,21 @@ export class Character {
       g.fillStyle = '#2a2518'; g.fillRect(-R * 0.92, -R * 0.82, R * 1.84, R * 0.22); g.strokeRect(-R * 0.92, -R * 0.82, R * 1.84, R * 0.22);
       g.fillStyle = '#16120c'; g.beginPath(); g.ellipse(fx * 0.6, -R * 0.56, R * 0.75, R * 0.16, 0, 0, Math.PI); g.fill(); g.stroke();
       g.fillStyle = '#d6ad3a'; g.beginPath(); g.arc(fx * 0.45, -R * 0.9, 10, 0, 7); g.fill(); g.stroke();
+    }
+    if (S.hat === 'sailor') { // gorro blanco de marinero
+      g.fillStyle = '#ffffff'; g.strokeStyle = INK; g.lineWidth = 6;
+      g.beginPath(); g.moveTo(-R * 0.62 + fx * 0.2, -R * 0.72); g.quadraticCurveTo(fx * 0.25, -R * 1.45, R * 0.62 + fx * 0.2, -R * 0.72); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.ellipse(fx * 0.2, -R * 0.72, R * 0.8, R * 0.17, 0, 0, 7); g.fill(); g.stroke();
+    } else if (S.hat === 'kepi') { // quepí federal
+      g.fillStyle = S.capColor || '#38465e'; g.strokeStyle = INK; g.lineWidth = 6;
+      g.beginPath(); g.moveTo(-R * 0.78, -R * 0.62); g.lineTo(-R * 0.66, -R * 1.28); g.lineTo(R * 0.66, -R * 1.28); g.lineTo(R * 0.78, -R * 0.62); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#b8262a'; g.fillRect(-R * 0.75, -R * 0.82, R * 1.5, R * 0.14);
+      g.fillStyle = '#16120c'; g.beginPath(); g.ellipse(fx * 0.6, -R * 0.6, R * 0.7, R * 0.15, 0, 0, Math.PI); g.fill(); g.stroke();
+    } else if (S.hat === 'campaign') { // sombrero de campaña de los marines
+      g.fillStyle = S.capColor || '#a88a55'; g.strokeStyle = INK; g.lineWidth = 6;
+      g.beginPath(); g.ellipse(fx * 0.15, -R * 0.72, R * 1.45, R * 0.22, 0, 0, 7); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(-R * 0.7, -R * 0.74); g.lineTo(-R * 0.25, -R * 1.42); g.lineTo(0, -R * 1.25); g.lineTo(R * 0.25, -R * 1.42); g.lineTo(R * 0.7, -R * 0.74); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#4a3a22'; g.fillRect(-R * 0.7, -R * 0.86, R * 1.4, R * 0.1);
     }
     // mejillas al reír
     if ((E.happy || 0) > 0.5) { g.fillStyle = 'rgba(240,120,120,0.35)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(fx + s * ex * 1.25, ey + 34, 14, 8, 0, 0, 7); g.fill(); } }
