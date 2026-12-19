@@ -1,0 +1,943 @@
+{
+ "duration": 44.523,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "El hombre que perdió medio México se fue a Nueva York con un plan para volver al poder.",
+   "start": 0.25,
+   "end": 3.825,
+   "words": [
+    {
+     "w": "El",
+     "s": 0.25,
+     "e": 0.382
+    },
+    {
+     "w": "hombre",
+     "s": 0.382,
+     "e": 0.645
+    },
+    {
+     "w": "que",
+     "s": 0.645,
+     "e": 0.81
+    },
+    {
+     "w": "perdió",
+     "s": 0.81,
+     "e": 1.074
+    },
+    {
+     "w": "medio",
+     "s": 1.074,
+     "e": 1.304
+    },
+    {
+     "w": "México",
+     "s": 1.304,
+     "e": 1.568
+    },
+    {
+     "w": "se",
+     "s": 1.568,
+     "e": 1.7
+    },
+    {
+     "w": "fue",
+     "s": 1.7,
+     "e": 1.865
+    },
+    {
+     "w": "a",
+     "s": 1.865,
+     "e": 1.964
+    },
+    {
+     "w": "Nueva",
+     "s": 1.964,
+     "e": 2.194
+    },
+    {
+     "w": "York",
+     "s": 2.194,
+     "e": 2.392
+    },
+    {
+     "w": "con",
+     "s": 2.392,
+     "e": 2.557
+    },
+    {
+     "w": "un",
+     "s": 2.557,
+     "e": 2.688
+    },
+    {
+     "w": "plan",
+     "s": 2.688,
+     "e": 2.886
+    },
+    {
+     "w": "para",
+     "s": 2.886,
+     "e": 3.084
+    },
+    {
+     "w": "volver",
+     "s": 3.084,
+     "e": 3.348
+    },
+    {
+     "w": "al",
+     "s": 3.348,
+     "e": 3.479
+    },
+    {
+     "w": "poder.",
+     "s": 3.479,
+     "e": 3.71
+    }
+   ],
+   "asr": "El hombre que perdió medio México, se fue a Nueva York con un plan para volver al poder."
+  },
+  {
+   "id": "l02",
+   "text": "Y el plan era una resina pegajosa de la selva.",
+   "start": 4.025,
+   "end": 6.046,
+   "words": [
+    {
+     "w": "Y",
+     "s": 4.025,
+     "e": 4.132
+    },
+    {
+     "w": "el",
+     "s": 4.132,
+     "e": 4.275
+    },
+    {
+     "w": "plan",
+     "s": 4.275,
+     "e": 4.49
+    },
+    {
+     "w": "era",
+     "s": 4.49,
+     "e": 4.668
+    },
+    {
+     "w": "una",
+     "s": 4.668,
+     "e": 4.847
+    },
+    {
+     "w": "resina",
+     "s": 4.847,
+     "e": 5.132
+    },
+    {
+     "w": "pegajosa",
+     "s": 5.132,
+     "e": 5.49
+    },
+    {
+     "w": "de",
+     "s": 5.49,
+     "e": 5.632
+    },
+    {
+     "w": "la",
+     "s": 5.632,
+     "e": 5.775
+    },
+    {
+     "w": "selva.",
+     "s": 5.775,
+     "e": 6.025
+    }
+   ],
+   "asr": "y el plan era una resina pegajosa de la selva."
+  },
+  {
+   "id": "l03",
+   "text": "Antonio López de Santa Anna. Once veces presidente.",
+   "start": 6.396,
+   "end": 9.186,
+   "words": [
+    {
+     "w": "Antonio",
+     "s": 6.396,
+     "e": 6.787
+    },
+    {
+     "w": "López",
+     "s": 6.787,
+     "e": 7.091
+    },
+    {
+     "w": "de",
+     "s": 7.091,
+     "e": 7.265
+    },
+    {
+     "w": "Santa",
+     "s": 7.265,
+     "e": 7.569
+    },
+    {
+     "w": "Anna.",
+     "s": 7.569,
+     "e": 7.83
+    },
+    {
+     "w": "Once",
+     "s": 7.83,
+     "e": 8.091
+    },
+    {
+     "w": "veces",
+     "s": 8.091,
+     "e": 8.395
+    },
+    {
+     "w": "presidente.",
+     "s": 8.395,
+     "e": 8.916
+    }
+   ],
+   "asr": "Antonio López de Santa Ana, once veces presidente."
+  },
+  {
+   "id": "l04",
+   "text": "Exiliado y sin dinero.",
+   "start": 9.336,
+   "end": 10.419,
+   "words": [
+    {
+     "w": "Exiliado",
+     "s": 9.336,
+     "e": 9.675
+    },
+    {
+     "w": "y",
+     "s": 9.675,
+     "e": 9.776
+    },
+    {
+     "w": "sin",
+     "s": 9.776,
+     "e": 9.946
+    },
+    {
+     "w": "dinero.",
+     "s": 9.946,
+     "e": 10.216
+    }
+   ],
+   "asr": "Exiliado y sin dinero."
+  },
+  {
+   "id": "l05",
+   "text": "Su idea: venderle a Estados Unidos un sustituto barato del caucho.",
+   "start": 10.72,
+   "end": 14.073,
+   "words": [
+    {
+     "w": "Su",
+     "s": 10.72,
+     "e": 10.894
+    },
+    {
+     "w": "idea:",
+     "s": 10.894,
+     "e": 11.156
+    },
+    {
+     "w": "venderle",
+     "s": 11.156,
+     "e": 11.593
+    },
+    {
+     "w": "a",
+     "s": 11.593,
+     "e": 11.724
+    },
+    {
+     "w": "Estados",
+     "s": 11.724,
+     "e": 12.117
+    },
+    {
+     "w": "Unidos",
+     "s": 12.117,
+     "e": 12.467
+    },
+    {
+     "w": "un",
+     "s": 12.467,
+     "e": 12.642
+    },
+    {
+     "w": "sustituto",
+     "s": 12.642,
+     "e": 13.122
+    },
+    {
+     "w": "barato",
+     "s": 13.122,
+     "e": 13.472
+    },
+    {
+     "w": "del",
+     "s": 13.472,
+     "e": 13.69
+    },
+    {
+     "w": "caucho.",
+     "s": 13.69,
+     "e": 14.04
+    }
+   ],
+   "asr": "Su idea, venderle a Estados Unidos un sustituto barato del caucho."
+  },
+  {
+   "id": "l06",
+   "text": "Con las ganancias, armar un ejército y regresar a México.",
+   "start": 14.223,
+   "end": 16.796,
+   "words": [
+    {
+     "w": "Con",
+     "s": 14.223,
+     "e": 14.401
+    },
+    {
+     "w": "las",
+     "s": 14.401,
+     "e": 14.58
+    },
+    {
+     "w": "ganancias,",
+     "s": 14.58,
+     "e": 14.974
+    },
+    {
+     "w": "armar",
+     "s": 14.974,
+     "e": 15.224
+    },
+    {
+     "w": "un",
+     "s": 15.224,
+     "e": 15.367
+    },
+    {
+     "w": "ejército",
+     "s": 15.367,
+     "e": 15.724
+    },
+    {
+     "w": "y",
+     "s": 15.724,
+     "e": 15.832
+    },
+    {
+     "w": "regresar",
+     "s": 15.832,
+     "e": 16.189
+    },
+    {
+     "w": "a",
+     "s": 16.189,
+     "e": 16.297
+    },
+    {
+     "w": "México.",
+     "s": 16.297,
+     "e": 16.583
+    }
+   ],
+   "asr": "Con las ganancias, armar un ejército y regresar a México."
+  },
+  {
+   "id": "l07",
+   "text": "Le pasa la resina a un inventor de Nueva York, Thomas Adams.",
+   "start": 17.096,
+   "end": 19.873,
+   "words": [
+    {
+     "w": "Le",
+     "s": 17.096,
+     "e": 17.239
+    },
+    {
+     "w": "pasa",
+     "s": 17.239,
+     "e": 17.454
+    },
+    {
+     "w": "la",
+     "s": 17.454,
+     "e": 17.597
+    },
+    {
+     "w": "resina",
+     "s": 17.597,
+     "e": 17.883
+    },
+    {
+     "w": "a",
+     "s": 17.883,
+     "e": 17.99
+    },
+    {
+     "w": "un",
+     "s": 17.99,
+     "e": 18.134
+    },
+    {
+     "w": "inventor",
+     "s": 18.134,
+     "e": 18.491
+    },
+    {
+     "w": "de",
+     "s": 18.491,
+     "e": 18.634
+    },
+    {
+     "w": "Nueva",
+     "s": 18.634,
+     "e": 18.885
+    },
+    {
+     "w": "York,",
+     "s": 18.885,
+     "e": 19.099
+    },
+    {
+     "w": "Thomas",
+     "s": 19.099,
+     "e": 19.386
+    },
+    {
+     "w": "Adams.",
+     "s": 19.386,
+     "e": 19.636
+    }
+   ],
+   "asr": "le pasa la resina a un inventor de Nueva York, Thomas Adams."
+  },
+  {
+   "id": "l08",
+   "text": "Adams la hierve, la mezcla, la prueba en llantas, en botas, en juguetes.",
+   "start": 20.073,
+   "end": 23.921,
+   "words": [
+    {
+     "w": "Adams",
+     "s": 20.073,
+     "e": 20.396
+    },
+    {
+     "w": "la",
+     "s": 20.396,
+     "e": 20.581
+    },
+    {
+     "w": "hierve,",
+     "s": 20.581,
+     "e": 20.951
+    },
+    {
+     "w": "la",
+     "s": 20.951,
+     "e": 21.135
+    },
+    {
+     "w": "mezcla,",
+     "s": 21.135,
+     "e": 21.505
+    },
+    {
+     "w": "la",
+     "s": 21.505,
+     "e": 21.689
+    },
+    {
+     "w": "prueba",
+     "s": 21.689,
+     "e": 22.059
+    },
+    {
+     "w": "en",
+     "s": 22.059,
+     "e": 22.243
+    },
+    {
+     "w": "llantas,",
+     "s": 22.243,
+     "e": 22.659
+    },
+    {
+     "w": "en",
+     "s": 22.659,
+     "e": 22.844
+    },
+    {
+     "w": "botas,",
+     "s": 22.844,
+     "e": 23.167
+    },
+    {
+     "w": "en",
+     "s": 23.167,
+     "e": 23.352
+    },
+    {
+     "w": "juguetes.",
+     "s": 23.352,
+     "e": 23.813
+    }
+   ],
+   "asr": "Adams la hierbe, la mezcla, la prueba en llantas, en botas, en juguetes."
+  },
+  {
+   "id": "l09",
+   "text": "Nada sirve.",
+   "start": 24.121,
+   "end": 24.659,
+   "words": [
+    {
+     "w": "Nada",
+     "s": 24.121,
+     "e": 24.352
+    },
+    {
+     "w": "sirve.",
+     "s": 24.352,
+     "e": 24.621
+    }
+   ],
+   "asr": "Nada sirve."
+  },
+  {
+   "id": "l10",
+   "text": "Santa Anna se va sin un centavo.",
+   "start": 25.009,
+   "end": 26.468,
+   "words": [
+    {
+     "w": "Santa",
+     "s": 25.009,
+     "e": 25.257
+    },
+    {
+     "w": "Anna",
+     "s": 25.257,
+     "e": 25.469
+    },
+    {
+     "w": "se",
+     "s": 25.469,
+     "e": 25.611
+    },
+    {
+     "w": "va",
+     "s": 25.611,
+     "e": 25.752
+    },
+    {
+     "w": "sin",
+     "s": 25.752,
+     "e": 25.929
+    },
+    {
+     "w": "un",
+     "s": 25.929,
+     "e": 26.071
+    },
+    {
+     "w": "centavo.",
+     "s": 26.071,
+     "e": 26.389
+    }
+   ],
+   "asr": "Santa Anna se va sin un centavo."
+  },
+  {
+   "id": "l11",
+   "text": "Adams se queda con un almacén lleno de resina inútil.",
+   "start": 26.668,
+   "end": 28.948,
+   "words": [
+    {
+     "w": "Adams",
+     "s": 26.668,
+     "e": 26.913
+    },
+    {
+     "w": "se",
+     "s": 26.913,
+     "e": 27.052
+    },
+    {
+     "w": "queda",
+     "s": 27.052,
+     "e": 27.297
+    },
+    {
+     "w": "con",
+     "s": 27.297,
+     "e": 27.471
+    },
+    {
+     "w": "un",
+     "s": 27.471,
+     "e": 27.611
+    },
+    {
+     "w": "almacén",
+     "s": 27.611,
+     "e": 27.925
+    },
+    {
+     "w": "lleno",
+     "s": 27.925,
+     "e": 28.17
+    },
+    {
+     "w": "de",
+     "s": 28.17,
+     "e": 28.309
+    },
+    {
+     "w": "resina",
+     "s": 28.309,
+     "e": 28.589
+    },
+    {
+     "w": "inútil.",
+     "s": 28.589,
+     "e": 28.868
+    }
+   ],
+   "asr": "Adam se queda con un almacén lleno de resina inútil."
+  },
+  {
+   "id": "l12",
+   "text": "Hasta que un día, en una farmacia, ve a una niña comprar algo por un centavo.",
+   "start": 29.298,
+   "end": 32.992,
+   "words": [
+    {
+     "w": "Hasta",
+     "s": 29.298,
+     "e": 29.579
+    },
+    {
+     "w": "que",
+     "s": 29.579,
+     "e": 29.78
+    },
+    {
+     "w": "un",
+     "s": 29.78,
+     "e": 29.941
+    },
+    {
+     "w": "día,",
+     "s": 29.941,
+     "e": 30.142
+    },
+    {
+     "w": "en",
+     "s": 30.142,
+     "e": 30.303
+    },
+    {
+     "w": "una",
+     "s": 30.303,
+     "e": 30.504
+    },
+    {
+     "w": "farmacia,",
+     "s": 30.504,
+     "e": 30.906
+    },
+    {
+     "w": "ve",
+     "s": 30.906,
+     "e": 31.067
+    },
+    {
+     "w": "a",
+     "s": 31.067,
+     "e": 31.188
+    },
+    {
+     "w": "una",
+     "s": 31.188,
+     "e": 31.389
+    },
+    {
+     "w": "niña",
+     "s": 31.389,
+     "e": 31.63
+    },
+    {
+     "w": "comprar",
+     "s": 31.63,
+     "e": 31.992
+    },
+    {
+     "w": "algo",
+     "s": 31.992,
+     "e": 32.234
+    },
+    {
+     "w": "por",
+     "s": 32.234,
+     "e": 32.435
+    },
+    {
+     "w": "un",
+     "s": 32.435,
+     "e": 32.596
+    },
+    {
+     "w": "centavo.",
+     "s": 32.596,
+     "e": 32.958
+    }
+   ],
+   "asr": "Hasta que un día, en una farmacia, ve a una niña comprar algo por un centavo."
+  },
+  {
+   "id": "l13",
+   "text": "Y entiende qué hacer con todo eso.",
+   "start": 33.142,
+   "end": 34.512,
+   "words": [
+    {
+     "w": "Y",
+     "s": 33.142,
+     "e": 33.234
+    },
+    {
+     "w": "entiende",
+     "s": 33.234,
+     "e": 33.542
+    },
+    {
+     "w": "qué",
+     "s": 33.542,
+     "e": 33.695
+    },
+    {
+     "w": "hacer",
+     "s": 33.695,
+     "e": 33.911
+    },
+    {
+     "w": "con",
+     "s": 33.911,
+     "e": 34.064
+    },
+    {
+     "w": "todo",
+     "s": 34.064,
+     "e": 34.249
+    },
+    {
+     "w": "eso.",
+     "s": 34.249,
+     "e": 34.402
+    }
+   ],
+   "asr": "y entiende que hacer con todo eso."
+  },
+  {
+   "id": "l14",
+   "text": "Santa Anna nunca volvió a gobernar.",
+   "start": 34.912,
+   "end": 36.416,
+   "words": [
+    {
+     "w": "Santa",
+     "s": 34.912,
+     "e": 35.155
+    },
+    {
+     "w": "Anna",
+     "s": 35.155,
+     "e": 35.362
+    },
+    {
+     "w": "nunca",
+     "s": 35.362,
+     "e": 35.605
+    },
+    {
+     "w": "volvió",
+     "s": 35.605,
+     "e": 35.882
+    },
+    {
+     "w": "a",
+     "s": 35.882,
+     "e": 35.986
+    },
+    {
+     "w": "gobernar.",
+     "s": 35.986,
+     "e": 36.332
+    }
+   ],
+   "asr": "Santa Ana nunca volvió a gobernar."
+  },
+  {
+   "id": "l15",
+   "text": "Adams se hizo rico.",
+   "start": 36.616,
+   "end": 37.515,
+   "words": [
+    {
+     "w": "Adams",
+     "s": 36.616,
+     "e": 36.847
+    },
+    {
+     "w": "se",
+     "s": 36.847,
+     "e": 36.979
+    },
+    {
+     "w": "hizo",
+     "s": 36.979,
+     "e": 37.177
+    },
+    {
+     "w": "rico.",
+     "s": 37.177,
+     "e": 37.376
+    }
+   ],
+   "asr": "Adam Saferico."
+  },
+  {
+   "id": "l16",
+   "text": "La resina se llamaba chicle.",
+   "start": 37.815,
+   "end": 39.051,
+   "words": [
+    {
+     "w": "La",
+     "s": 37.815,
+     "e": 37.951
+    },
+    {
+     "w": "resina",
+     "s": 37.951,
+     "e": 38.222
+    },
+    {
+     "w": "se",
+     "s": 38.222,
+     "e": 38.358
+    },
+    {
+     "w": "llamaba",
+     "s": 38.358,
+     "e": 38.663
+    },
+    {
+     "w": "chicle.",
+     "s": 38.663,
+     "e": 38.935
+    }
+   ],
+   "asr": "La resina se llamaba Chicle."
+  },
+  {
+   "id": "l17",
+   "text": "Y por eso, hasta hoy, los Chiclets de la tiendita llevan su apellido: Adams.",
+   "start": 39.351,
+   "end": 43.223,
+   "words": [
+    {
+     "w": "Y",
+     "s": 39.351,
+     "e": 39.477
+    },
+    {
+     "w": "por",
+     "s": 39.477,
+     "e": 39.686
+    },
+    {
+     "w": "eso,",
+     "s": 39.686,
+     "e": 39.895
+    },
+    {
+     "w": "hasta",
+     "s": 39.895,
+     "e": 40.188
+    },
+    {
+     "w": "hoy,",
+     "s": 40.188,
+     "e": 40.397
+    },
+    {
+     "w": "los",
+     "s": 40.397,
+     "e": 40.606
+    },
+    {
+     "w": "Chiclets",
+     "s": 40.606,
+     "e": 41.025
+    },
+    {
+     "w": "de",
+     "s": 41.025,
+     "e": 41.192
+    },
+    {
+     "w": "la",
+     "s": 41.192,
+     "e": 41.359
+    },
+    {
+     "w": "tiendita",
+     "s": 41.359,
+     "e": 41.778
+    },
+    {
+     "w": "llevan",
+     "s": 41.778,
+     "e": 42.113
+    },
+    {
+     "w": "su",
+     "s": 42.113,
+     "e": 42.28
+    },
+    {
+     "w": "apellido:",
+     "s": 42.28,
+     "e": 42.698
+    },
+    {
+     "w": "Adams.",
+     "s": 42.698,
+     "e": 42.991
+    }
+   ],
+   "asr": "Y por eso, hasta hoy, los chicles de la tiendita llevan su apellido, Adams."
+  }
+ ]
+}

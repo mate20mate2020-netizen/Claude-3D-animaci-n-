@@ -9,3 +9,11 @@
 - Los cabos y las jarcias cruzan el cuadro en planos cerrados: quitarlos o reencuadrar.
 - YouTube con yt-dlp pide login; las transcripciones salen por Firecrawl/Alexandria (youtube-com).
 - Personajes v2 (medidos sobre la referencia): cabeza ancha (alto/ancho 0.94) con coronilla en punta y mentón angosto; contorno ciruela #241726 más grueso del lado en sombra; brazos y piernas de un solo trazo fino; manos = puntos de tinta; ojos de párpado caído por defecto y ojos blancos grandes en el susto; sin rubor ni brillo en los ojos.
+
+## Video "El chicle de Santa Anna" (44.5 s, 27 planos, 8 sets)
+- Guion largo (17 líneas): un set por "lugar" separado en X (mapa, NY, selva, cuarto, taller, almacén, farmacia, tiendita) y un `LOOK` por set; los planos solo eligen set + cámara.
+- Mapa histórico: canvas con territorio perdido cuya opacidad sigue la palabra "perdió"; el personaje gigante (scale 7) encima del mapa lee mucho mejor que un mapa solo.
+- Selva/bosques: nunca dejar vegetación a menos de ~9 m de la cámara, si no el plano queda todo verde.
+- Objetos oscuros (ollas) cerca de cámara se ven como manchas: aclarar el color (#7a7a84) y alejar la cámara.
+- Personajes v2 ampliados: pata de palo, falda, delantal, banda tricolor, charreteras, barba, trenzas, sombrero de copa, brazos shrug/hold, escala para niños.
+- Sonido: monedas en "ganancias/rico", trombón triste en "Nada sirve", clink de centavo, brillo ascendente en la idea, golpe final en "Adams". Al sumar campanas con distinta duración, igualar largos (error de broadcast en numpy).

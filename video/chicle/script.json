@@ -1,0 +1,19 @@
+[
+ {"id": "l01", "text": "El hombre que perdió medio México se fue a Nueva York con un plan para volver al poder.", "gap": 0.2},
+ {"id": "l02", "text": "Y el plan era una resina pegajosa de la selva.", "gap": 0.35},
+ {"id": "l03", "text": "Antonio López de Santa Anna. Once veces presidente.", "gap": 0.15},
+ {"id": "l04", "text": "Exiliado y sin dinero.", "gap": 0.3},
+ {"id": "l05", "text": "Su idea: venderle a Estados Unidos un sustituto barato del caucho.", "gap": 0.15},
+ {"id": "l06", "text": "Con las ganancias, armar un ejército y regresar a México.", "gap": 0.3},
+ {"id": "l07", "text": "Le pasa la resina a un inventor de Nueva York, Thomas Adams.", "gap": 0.2},
+ {"id": "l08", "text": "Adams la hierve, la mezcla, la prueba en llantas, en botas, en juguetes.", "gap": 0.2},
+ {"id": "l09", "text": "Nada sirve.", "gap": 0.35},
+ {"id": "l10", "text": "Santa Anna se va sin un centavo.", "gap": 0.2},
+ {"id": "l11", "text": "Adams se queda con un almacén lleno de resina inútil.", "gap": 0.35},
+ {"id": "l12", "text": "Hasta que un día, en una farmacia, ve a una niña comprar algo por un centavo.", "gap": 0.15},
+ {"id": "l13", "text": "Y entiende qué hacer con todo eso.", "gap": 0.4},
+ {"id": "l14", "text": "Santa Anna nunca volvió a gobernar.", "gap": 0.2},
+ {"id": "l15", "text": "Adams se hizo rico.", "gap": 0.3},
+ {"id": "l16", "text": "La resina se llamaba chicle.", "gap": 0.3},
+ {"id": "l17", "text": "Y por eso, hasta hoy, los Chiclets de la tiendita llevan su apellido: Adams.", "gap": 0.1}
+]
