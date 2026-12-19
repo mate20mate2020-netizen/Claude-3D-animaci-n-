@@ -328,6 +328,20 @@ export class Character {
       g.beginPath(); g.moveTo(-R * 0.7, -R * 0.74); g.lineTo(-R * 0.25, -R * 1.42); g.lineTo(0, -R * 1.25); g.lineTo(R * 0.25, -R * 1.42); g.lineTo(R * 0.7, -R * 0.74); g.closePath(); g.fill(); g.stroke();
       g.fillStyle = '#4a3a22'; g.fillRect(-R * 0.7, -R * 0.86, R * 1.4, R * 0.1);
     }
+    else if (S.hat === 'visor') { // visera verde translúcida de telegrafista, con cinta
+      g.fillStyle = '#1f1a16'; g.fillRect(-R * 0.98, -R * 0.66, R * 1.96, R * 0.12);
+      g.fillStyle = 'rgba(46,150,90,0.82)'; g.strokeStyle = INK; g.lineWidth = 6;
+      g.beginPath(); g.moveTo(-R * 0.95, -R * 0.58); g.quadraticCurveTo(fx * 0.4, -R * 0.2, R * 0.95, -R * 0.58); g.lineTo(R * 0.8 + fx * 0.3, -R * 0.12); g.quadraticCurveTo(fx * 0.5, R * 0.08, -R * 0.8 + fx * 0.3, -R * 0.12); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = 'rgba(255,255,255,0.25)'; g.beginPath(); g.ellipse(fx * 0.4 - R * 0.3, -R * 0.36, R * 0.25, R * 0.06, -0.15, 0, 7); g.fill();
+    } else if (S.hat === 'straw') { // sombrero de palma
+      g.fillStyle = S.capColor || '#d9c27a'; g.strokeStyle = INK; g.lineWidth = 6;
+      g.beginPath(); g.ellipse(fx * 0.15, -R * 0.7, R * 1.55, R * 0.24, 0, 0, 7); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(-R * 0.62, -R * 0.74); g.quadraticCurveTo(-R * 0.6, -R * 1.4, 0, -R * 1.38); g.quadraticCurveTo(R * 0.6, -R * 1.4, R * 0.62, -R * 0.74); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#7a3a22'; g.fillRect(-R * 0.62, -R * 0.9, R * 1.24, R * 0.13);
+    }
+    // gotas de sudor por miedo
+    if ((E.sweat || 0) > 0.05) { const k = E.sweat; g.fillStyle = 'rgba(150,210,255,0.95)'; g.strokeStyle = INK; g.lineWidth = 4;
+      for (const [sx, sy, sz] of [[0.95, -0.35, 1], [-0.9, -0.15, 0.75]]) { const x = sx * R + fx * 0.3, y = sy * R + (1 - k) * -10, r = 13 * sz * k; g.beginPath(); g.moveTo(x, y - r * 2); g.quadraticCurveTo(x + r * 1.1, y - r * 0.2, x, y + r); g.quadraticCurveTo(x - r * 1.1, y - r * 0.2, x, y - r * 2); g.fill(); g.stroke(); } }
     // mejillas al reír
     if ((E.happy || 0) > 0.5) { g.fillStyle = 'rgba(240,120,120,0.35)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(fx + s * ex * 1.25, ey + 34, 14, 8, 0, 0, 7); g.fill(); } }
     g.restore();
