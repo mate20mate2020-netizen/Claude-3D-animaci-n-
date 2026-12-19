@@ -6,9 +6,9 @@ la cámara, la música y los efectos de sonido.
 
 - `out/wald_short.mp4` — video final
 - `script.json` — guion (6 tiempos: gancho, contexto, burlón, 3 escaladas, "Mirá", revelación)
-- `src/world.js` — aeródromo, bombardero, agujeros de bala, carpa médica, estacionamientos
+- `src/world.js` — aeródromo inglés pintado a mano: colinas con parcelas, pasto 3D que se mece, árboles caricaturescos, contorno de tinta en todos los objetos, bombardero, agujeros de bala, hospital de campaña, utilería (tambores, cajas, jeep, bolsas de arena, chozas Nissen)
 - `src/characters.js` — personajes 2D con esqueleto + IK, sombreado cel según el sol y sombra proyectada
-- `src/main.js` — dirección: cámara en una sola toma, acciones, atardecer, subtítulos de 1–2 palabras
+- `src/main.js` — dirección: cámara gran angular en una sola toma, tripulación de fondo, día soleado que termina en hora dorada, subtítulos blancos de 1–2 palabras
 - `tools/make_voice.py` — voz con Piper (`es_AR-daniela-high`) + tiempos por palabra con faster-whisper
 - `tools/sound.py` — música y efectos sintetizados; `tools/render.mjs` — render en paralelo con Playwright
 
