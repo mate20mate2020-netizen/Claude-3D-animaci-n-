@@ -119,7 +119,7 @@ export function makeClouds(scene) {
 }
 
 // ---------- Texturas pintadas ----------
-function grassTile() {
+export function grassTile() {
   const [c, g] = canvas2d(512, 512); const r = rng(77);
   g.fillStyle = '#5fb236'; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 40; i++) { // manchas grandes de variación
@@ -288,12 +288,12 @@ export function makeGrass(scene, count = 36000) {
 
 // ---------- Árboles caricaturescos ----------
 let TOON;
-function toonGradient() {
+export function toonGradient() {
   if (TOON) return TOON;
   const d = new Uint8Array([90, 170, 255]); TOON = new THREE.DataTexture(d, 3, 1, THREE.RedFormat);
   TOON.minFilter = TOON.magFilter = THREE.NearestFilter; TOON.needsUpdate = true; return TOON;
 }
-function crownGeo(kind, seed) {
+export function crownGeo(kind, seed) {
   const r = rng(seed); const parts = [];
   const n = kind === 'poplar' ? 4 : 6;
   for (let i = 0; i < n; i++) {

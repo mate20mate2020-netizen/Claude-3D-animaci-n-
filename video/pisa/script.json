@@ -1,0 +1,7 @@
+[
+ {"id": "n1", "text": "La Torre de Pisa se empezó a torcer cuando tenía solo tres pisos.", "gap": 0.1},
+ {"id": "b1", "text": "¡Maestro! ¡Se nos cae!", "gap": 0.2},
+ {"id": "n2", "text": "Pero una guerra frenó la obra casi cien años...", "gap": 0.05},
+ {"id": "n3", "text": "y eso la salvó: el suelo tuvo tiempo de asentarse.", "gap": 0.25},
+ {"id": "n4", "text": "Si la terminaban de una, se venía abajo.", "gap": 0}
+]

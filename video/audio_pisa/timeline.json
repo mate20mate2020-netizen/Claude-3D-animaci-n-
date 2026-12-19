@@ -1,0 +1,270 @@
+{
+ "duration": 12.656,
+ "lines": [
+  {
+   "id": "n1",
+   "text": "La Torre de Pisa se empezó a torcer cuando tenía solo tres pisos.",
+   "start": 0.2,
+   "end": 3.084,
+   "words": [
+    {
+     "w": "La",
+     "s": 0.2,
+     "e": 0.343
+    },
+    {
+     "w": "Torre",
+     "s": 0.343,
+     "e": 0.592
+    },
+    {
+     "w": "de",
+     "s": 0.592,
+     "e": 0.735
+    },
+    {
+     "w": "Pisa",
+     "s": 0.735,
+     "e": 0.948
+    },
+    {
+     "w": "se",
+     "s": 0.948,
+     "e": 1.091
+    },
+    {
+     "w": "empezó",
+     "s": 1.091,
+     "e": 1.376
+    },
+    {
+     "w": "a",
+     "s": 1.376,
+     "e": 1.483
+    },
+    {
+     "w": "torcer",
+     "s": 1.483,
+     "e": 1.768
+    },
+    {
+     "w": "cuando",
+     "s": 1.768,
+     "e": 2.053
+    },
+    {
+     "w": "tenía",
+     "s": 2.053,
+     "e": 2.303
+    },
+    {
+     "w": "solo",
+     "s": 2.303,
+     "e": 2.517
+    },
+    {
+     "w": "tres",
+     "s": 2.517,
+     "e": 2.731
+    },
+    {
+     "w": "pisos.",
+     "s": 2.731,
+     "e": 2.98
+    }
+   ],
+   "asr": "La Torre de Pisa se empezó a torcer cuando tenía sólo tres pisos."
+  },
+  {
+   "id": "b1",
+   "text": "¡Maestro! ¡Se nos cae!",
+   "start": 3.184,
+   "end": 4.594,
+   "words": [
+    {
+     "w": "¡Maestro!",
+     "s": 3.184,
+     "e": 3.724
+    },
+    {
+     "w": "¡Se",
+     "s": 3.724,
+     "e": 3.964
+    },
+    {
+     "w": "nos",
+     "s": 3.964,
+     "e": 4.264
+    },
+    {
+     "w": "cae!",
+     "s": 4.264,
+     "e": 4.564
+    }
+   ],
+   "asr": "Maestro, se nos cae."
+  },
+  {
+   "id": "n2",
+   "text": "Pero una guerra frenó la obra casi cien años...",
+   "start": 4.794,
+   "end": 6.769,
+   "words": [
+    {
+     "w": "Pero",
+     "s": 4.794,
+     "e": 4.992
+    },
+    {
+     "w": "una",
+     "s": 4.992,
+     "e": 5.157
+    },
+    {
+     "w": "guerra",
+     "s": 5.157,
+     "e": 5.421
+    },
+    {
+     "w": "frenó",
+     "s": 5.421,
+     "e": 5.651
+    },
+    {
+     "w": "la",
+     "s": 5.651,
+     "e": 5.783
+    },
+    {
+     "w": "obra",
+     "s": 5.783,
+     "e": 5.981
+    },
+    {
+     "w": "casi",
+     "s": 5.981,
+     "e": 6.179
+    },
+    {
+     "w": "cien",
+     "s": 6.179,
+     "e": 6.377
+    },
+    {
+     "w": "años...",
+     "s": 6.377,
+     "e": 6.574
+    }
+   ],
+   "asr": "pero una guerra frenó la obra casi 100 años."
+  },
+  {
+   "id": "n3",
+   "text": "y eso la salvó: el suelo tuvo tiempo de asentarse.",
+   "start": 6.819,
+   "end": 9.302,
+   "words": [
+    {
+     "w": "y",
+     "s": 6.819,
+     "e": 6.938
+    },
+    {
+     "w": "eso",
+     "s": 6.938,
+     "e": 7.136
+    },
+    {
+     "w": "la",
+     "s": 7.136,
+     "e": 7.295
+    },
+    {
+     "w": "salvó:",
+     "s": 7.295,
+     "e": 7.572
+    },
+    {
+     "w": "el",
+     "s": 7.572,
+     "e": 7.731
+    },
+    {
+     "w": "suelo",
+     "s": 7.731,
+     "e": 8.009
+    },
+    {
+     "w": "tuvo",
+     "s": 8.009,
+     "e": 8.247
+    },
+    {
+     "w": "tiempo",
+     "s": 8.247,
+     "e": 8.564
+    },
+    {
+     "w": "de",
+     "s": 8.564,
+     "e": 8.723
+    },
+    {
+     "w": "asentarse.",
+     "s": 8.723,
+     "e": 9.159
+    }
+   ],
+   "asr": "Y eso la salvó. El suelo tuvo tiempo de asentarse."
+  },
+  {
+   "id": "n4",
+   "text": "Si la terminaban de una, se venía abajo.",
+   "start": 9.552,
+   "end": 11.356,
+   "words": [
+    {
+     "w": "Si",
+     "s": 9.552,
+     "e": 9.695
+    },
+    {
+     "w": "la",
+     "s": 9.695,
+     "e": 9.838
+    },
+    {
+     "w": "terminaban",
+     "s": 9.838,
+     "e": 10.267
+    },
+    {
+     "w": "de",
+     "s": 10.267,
+     "e": 10.41
+    },
+    {
+     "w": "una,",
+     "s": 10.41,
+     "e": 10.588
+    },
+    {
+     "w": "se",
+     "s": 10.588,
+     "e": 10.731
+    },
+    {
+     "w": "venía",
+     "s": 10.731,
+     "e": 10.982
+    },
+    {
+     "w": "abajo.",
+     "s": 10.982,
+     "e": 11.232
+    }
+   ],
+   "asr": "Si la terminaban de una, se venía abajo."
+  }
+ ]
+}
