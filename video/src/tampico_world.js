@@ -7,12 +7,13 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng, noiseCanvas } from './util.js';
 import { ink, grassTile, toonGradient, crownGeo } from './world.js';
 
-const canvas2d = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
-const tex = (c, rx = 1, ry = 1) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-const sh = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
-const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.75 }, o));
+export const canvas2d = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+export const tex = (c, rx = 1, ry = 1) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+export const sh = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
+export const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.75 }, o));
 const toon = (color) => new THREE.MeshToonMaterial({ color, gradientMap: toonGradient() });
 export const LAND_Y = 1.6;
+export { makeGunboat, makeBattleship, makeSteamer, makeBoat, makeBuilding, makePalace, makeWhiteHouse, makeNavalSchool, makeFort, loftHull } from './tampico_models.js';
 
 // ---------- agua del Golfo ----------
 function waveNormalCanvas(N = 256) {
@@ -39,7 +40,7 @@ export function makeSea(scene) {
 }
 
 // ---------- tierra firme ----------
-function pavingCanvas() {
+export function pavingCanvas() {
   const [c, g] = canvas2d(512, 512); const r = rng(31);
   g.fillStyle = '#d7c39a'; g.fillRect(0, 0, 512, 512);
   for (let y = 0; y < 512; y += 32) for (let x = (y / 32) % 2 * 24; x < 512; x += 48) {
@@ -48,7 +49,7 @@ function pavingCanvas() {
   for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(90,70,40,${r() * 0.12})`; g.fillRect(r() * 512, r() * 512, 2, 2); }
   return c;
 }
-function stoneCanvas(base = '#b9ab8e', seed = 3) {
+export function stoneCanvas(base = '#b9ab8e', seed = 3) {
   const [c, g] = canvas2d(512, 512); const r = rng(seed);
   g.fillStyle = base; g.fillRect(0, 0, 512, 512);
   for (let y = 0; y < 512; y += 42) for (let x = (y / 42) % 2 * 40; x < 512; x += 80) {
@@ -78,7 +79,7 @@ export function makeLand(scene) {
 }
 
 // ---------- muelle de madera ----------
-function woodCanvas() { const c = noiseCanvas(256, 256, '#9a6c3e', 3000, 7, 0.16); const g = c.getContext('2d'); for (let y = 0; y < 256; y += 32) { g.fillStyle = 'rgba(50,30,12,0.55)'; g.fillRect(0, y, 256, 2.5); } return c; }
+export function woodCanvas() { const c = noiseCanvas(256, 256, '#9a6c3e', 3000, 7, 0.16); const g = c.getContext('2d'); for (let y = 0; y < 256; y += 32) { g.fillStyle = 'rgba(50,30,12,0.55)'; g.fillRect(0, y, 256, 2.5); } return c; }
 export function makePier(len = 18, wid = 4.5) {
   const g = new THREE.Group(); const wood = std({ map: tex(woodCanvas(), 1, len / 4) });
   const deck = sh(new THREE.Mesh(new THREE.BoxGeometry(wid, 0.35, len), wood)); deck.position.set(0, LAND_Y - 0.1, len / 2); g.add(deck);
@@ -122,184 +123,13 @@ export function makeFlag(kind, w = 3, h = 1.8, pole = 8) {
   grp.userData.cloth = cloth; return grp;
 }
 
-// ---------- cascos de barco ----------
-function hullGeom(L, B, H, bow = 0.28, stern = 0.12) {
-  const s = new THREE.Shape(); const hb = B / 2, xb = L / 2 - L * bow, xs = -L / 2 + L * stern;
-  s.moveTo(-L / 2, -hb * 0.7); s.quadraticCurveTo(-L / 2, -hb, xs, -hb); s.lineTo(xb, -hb); s.quadraticCurveTo(L / 2 - L * bow * 0.25, -hb * 0.85, L / 2, 0);
-  s.quadraticCurveTo(L / 2 - L * bow * 0.25, hb * 0.85, xb, hb); s.lineTo(xs, hb); s.quadraticCurveTo(-L / 2, hb, -L / 2, hb * 0.7); s.closePath();
-  const g = new THREE.ExtrudeGeometry(s, { depth: H, bevelEnabled: false, curveSegments: 10 }); g.rotateX(-Math.PI / 2); return g;
-}
-function hullCanvas(top, bottom, stripe, portholes = 0) {
-  const [c, g] = canvas2d(1024, 128); g.fillStyle = top; g.fillRect(0, 0, 1024, 128);
-  g.fillStyle = bottom; g.fillRect(0, 96, 1024, 32); if (stripe) { g.fillStyle = stripe; g.fillRect(0, 10, 1024, 6); }
-  for (let i = 0; i < portholes; i++) { g.fillStyle = '#20242a'; g.beginPath(); g.arc(30 + i * (980 / portholes), 46, 4.5, 0, 7); g.fill(); }
-  g.fillStyle = 'rgba(0,0,0,0.08)'; for (let i = 0; i < 40; i++) g.fillRect(i * 26, 0, 1.5, 96);
-  return c;
-}
-function makeHull(L, B, H, draft, colors) {
-  const geo = hullGeom(L, B, H, colors.bow, colors.stern);
-  const side = std({ map: tex(hullCanvas(colors.hull, colors.boot || '#8a2a1f', colors.stripe, colors.ports || 0), 1, 1), roughness: 0.55 });
-  // el UV lateral de ExtrudeGeometry va por longitud recorrida: se reasigna para pintar por altura
-  const pos = geo.attributes.position, uv = geo.attributes.uv;
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, (pos.getX(i) / L + 0.5) * 3, pos.getY(i) / H);
-  const deck = std({ color: colors.deck || '#b48a58', roughness: 0.9 });
-  const m = sh(new THREE.Mesh(geo, [deck, side])); m.position.y = -draft; return m;
-}
 const boxM = (w, h, d, mat, x, y, z) => { const m = sh(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat)); m.position.set(x, y, z); return m; };
 const cylM = (rt, rb, h, mat, x, y, z, seg = 14) => { const m = sh(new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat)); m.position.set(x, y, z); return m; };
-function windowsCanvas(base, rows = 1, cols = 8, win = '#2b3440') {
+export function windowsCanvas(base, rows = 1, cols = 8, win = '#2b3440') {
   const [c, g] = canvas2d(512, 128 * rows); g.fillStyle = base; g.fillRect(0, 0, 512, 128 * rows);
   for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { g.fillStyle = win; g.fillRect(14 + k * (512 / cols), 30 + r * 128, 512 / cols - 28, 52); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(14 + k * (512 / cols), 30 + r * 128, 512 / cols - 28, 6); }
   return c;
 }
-function funnel(r, h, col, topCol, x, y, z) {
-  const g = new THREE.Group(); g.add(cylM(r, r * 1.05, h, std({ color: col, roughness: 0.6 }), 0, h / 2, 0, 18));
-  g.add(cylM(r * 1.02, r * 1.02, h * 0.18, std({ color: topCol, roughness: 0.6 }), 0, h * 0.91, 0, 18));
-  g.position.set(x, y, z); g.userData.top = new THREE.Vector3(x, y + h, z); return g;
-}
-function mast(h, x, y, z, col = '#c9b48a') {
-  const g = new THREE.Group(); g.add(cylM(0.18, 0.3, h, std({ color: col }), 0, h / 2, 0, 8));
-  { const yard = cylM(0.08, 0.08, h * 0.35, std({ color: col }), 0, h * 0.78, 0, 6); yard.rotation.x = Math.PI / 2; g.add(yard); } g.position.set(x, y, z); return g;
-}
-
-// USS Dolphin: casco blanco, superestructura color ante, una chimenea y dos palos
-export function makeGunboat() {
-  const g = new THREE.Group(); const L = 64, B = 10, H = 7.5, draft = 3.2; const deckY = H - draft;
-  g.add(makeHull(L, B, H, draft, { hull: '#f4f1e8', boot: '#8a2a1f', stripe: '#c9a43a', ports: 14, deck: '#c49a66', bow: 0.25, stern: 0.1 }));
-  const buff = std({ color: '#d9bd83' }), white = std({ color: '#f4f1e8' });
-  const cabin = boxM(20, 2.6, 7, std({ map: tex(windowsCanvas('#f4f1e8', 1, 10), 1, 1) }), -4, deckY + 1.3, 0); g.add(cabin);
-  g.add(boxM(8, 2.4, 5.6, std({ map: tex(windowsCanvas('#f4f1e8', 1, 5), 1, 1) }), 6, deckY + 3.8, 0));
-  g.add(boxM(9.5, 0.25, 7, white, 6, deckY + 5.1, 0)); // puente
-  const f = funnel(1.5, 9, '#d9bd83', '#1d1d1f', -2, deckY + 2.6, 0); g.add(f);
-  g.add(mast(22, 14, deckY, 0)); g.add(mast(18, -20, deckY, 0));
-  // cañones de cubierta
-  for (const [x, z] of [[22, 0], [-26, 0], [2, 4.2], [2, -4.2]]) { const gun = new THREE.Group(); gun.add(cylM(0.9, 1.1, 0.9, std({ color: '#8c8f93', metalness: 0.4, roughness: 0.4 }), 0, 0.45, 0)); const b = cylM(0.18, 0.24, 4, std({ color: '#3b3f44', metalness: 0.5, roughness: 0.4 }), 1.8, 1.0, 0, 10); b.rotation.z = Math.PI / 2; gun.add(b); gun.position.set(x, deckY, z); if (x < 0) gun.rotation.y = Math.PI; g.add(gun); }
-  // barandas
-  const rail = std({ color: '#f4f1e8' });
-  for (const z of [-B / 2 + 0.25, B / 2 - 0.25]) g.add(boxM(L * 0.7, 0.9, 0.12, rail, -2, deckY + 0.45, z));
-  ink(g, 0.035);
-  const flag = makeFlag('us', 4.2, 2.6, 7); flag.position.set(-L / 2 + 2, deckY, 0); g.add(flag);
-  g.userData = { deckY, funnels: [f.userData.top], flag, L };
-  return g;
-}
-
-// acorazado de 1914: gris, dos mástiles de jaula, dos chimeneas y torres dobles
-function cageCanvas() { const [c, g] = canvas2d(256, 512); g.strokeStyle = '#7d8890'; g.lineWidth = 7; for (let i = -16; i < 32; i++) { g.beginPath(); g.moveTo(i * 24, 0); g.lineTo(i * 24 + 256, 512); g.stroke(); g.beginPath(); g.moveTo(i * 24 + 256, 0); g.lineTo(i * 24, 512); g.stroke(); } for (let y = 0; y < 512; y += 64) { g.fillRect(0, y, 256, 6); } return c; }
-let CAGE;
-function cageMast(h, x, y, z) {
-  if (!CAGE) CAGE = new THREE.MeshStandardMaterial({ map: tex(cageCanvas()), alphaMap: null, transparent: false, alphaTest: 0.5, side: THREE.DoubleSide, color: '#ffffff' });
-  const c = cageCanvas(); const t = tex(c); const mat = new THREE.MeshStandardMaterial({ color: '#8b959c', alphaMap: t, alphaTest: 0.4, side: THREE.DoubleSide, transparent: false });
-  t.colorSpace = THREE.NoColorSpace;
-  const pts = []; for (let i = 0; i <= 10; i++) { const u = i / 10; pts.push(new THREE.Vector2(2.2 - Math.sin(u * Math.PI) * 0.9 - u * 0.4, u * h)); }
-  const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 20), mat); m.castShadow = true; m.userData.noInk = true;
-  const g = new THREE.Group(); g.add(m); g.add(cylM(2.4, 2.4, 1.8, std({ color: '#8b959c' }), 0, h + 0.9, 0)); g.position.set(x, y, z); return g;
-}
-function turret(x, y, z, rot = 0) {
-  const g = new THREE.Group(); const gray = std({ color: '#8b959c', roughness: 0.6 });
-  g.add(cylM(4.2, 4.6, 3, gray, 0, 1.5, 0, 20)); g.add(boxM(6, 2.6, 6.5, gray, 0, 2.2, 0));
-  for (const s of [-1, 1]) { const b = cylM(0.42, 0.55, 12, std({ color: '#5d656b', roughness: 0.5 }), 8, 2.3, s * 1.4, 12); b.rotation.z = Math.PI / 2; g.add(b); }
-  g.position.set(x, y, z); g.rotation.y = rot; return g;
-}
-export function makeBattleship(seed = 1) {
-  const g = new THREE.Group(); const L = 150, B = 26, H = 13, draft = 7.5, deckY = H - draft; const gray = std({ color: '#8b959c', roughness: 0.6 });
-  g.add(makeHull(L, B, H, draft, { hull: '#8b959c', boot: '#5a2a24', ports: 26, deck: '#a7926e', bow: 0.24, stern: 0.12 }));
-  g.add(boxM(46, 5, 15, std({ map: tex(windowsCanvas('#8b959c', 1, 12, '#3a4046'), 1, 1) }), -4, deckY + 2.5, 0));
-  g.add(boxM(12, 4, 10, gray, 16, deckY + 7, 0));
-  const f1 = funnel(2.6, 13, '#8b959c', '#2b2e33', 2, deckY + 5, 0); const f2 = funnel(2.6, 13, '#8b959c', '#2b2e33', -12, deckY + 5, 0); g.add(f1, f2);
-  g.add(cageMast(30, 22, deckY + 5, 0)); g.add(cageMast(28, -24, deckY + 5, 0));
-  for (const [x, r] of [[48, 0], [34, 0], [-40, Math.PI], [-54, Math.PI]]) g.add(turret(x, deckY + (Math.abs(x) < 40 ? 2.2 : 0), 0, r));
-  ink(g, 0.05);
-  const flag = makeFlag('us', 5, 3, 8); flag.position.set(-L / 2 + 3, deckY, 0); g.add(flag);
-  g.userData = { deckY, funnels: [f1.userData.top, f2.userData.top], flag, L };
-  return g;
-}
-
-// vapor alemán Ypiranga (Hamburg-Amerika): casco negro, superestructura blanca, chimenea ante con tope negro
-function crateCanvas() { const [c, g] = canvas2d(256, 256); g.fillStyle = '#b48a52'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#6b4a24'; g.lineWidth = 14; g.strokeRect(7, 7, 242, 242); g.beginPath(); g.moveTo(7, 7); g.lineTo(249, 249); g.stroke(); g.fillStyle = '#1c1a16'; g.font = '900 54px Montserrat, sans-serif'; g.textAlign = 'center'; g.fillText('ARMAS', 128, 150); return c; }
-export function makeSteamer() {
-  const g = new THREE.Group(); const L = 110, B = 15, H = 10, draft = 5, deckY = H - draft;
-  g.add(makeHull(L, B, H, draft, { hull: '#17181b', boot: '#8a2a1f', stripe: '#d9c38a', ports: 20, deck: '#b48a58', bow: 0.22, stern: 0.1 }));
-  g.add(boxM(30, 4, 12, std({ map: tex(windowsCanvas('#f2efe6', 1, 12), 1, 1) }), 0, deckY + 2, 0));
-  g.add(boxM(18, 3, 10, std({ map: tex(windowsCanvas('#f2efe6', 1, 7), 1, 1) }), 3, deckY + 5.5, 0));
-  const f = funnel(2.4, 11, '#d9b979', '#111111', -2, deckY + 7, 0); g.add(f);
-  g.add(mast(26, 32, deckY, 0, '#d9c38a')); g.add(mast(24, -34, deckY, 0, '#d9c38a'));
-  const crate = std({ map: tex(crateCanvas()) }); const cg = new THREE.BoxGeometry(2.4, 2.4, 2.4); const r = rng(9);
-  for (let i = 0; i < 26; i++) { const m = sh(new THREE.Mesh(cg, crate)); const fwd = i < 14; const k = fwd ? i : i - 14;
-    m.position.set((fwd ? 24 : -26) + (k % 4) * 2.6 - 4, deckY + 1.2 + Math.floor(k / 8) * 2.4, ((Math.floor(k / 4) % 2) ? 1.4 : -1.4) + (r() - 0.5) * 0.3); m.rotation.y = (r() - 0.5) * 0.2; g.add(m); }
-  ink(g, 0.04);
-  const flag = makeFlag('de', 4.5, 2.7, 7); flag.position.set(-L / 2 + 2, deckY, 0); g.add(flag);
-  g.userData = { deckY, funnels: [f.userData.top], flag, L };
-  return g;
-}
-
-// bote ballenero (los marineros) y lancha de desembarco
-export function makeBoat(color = '#f4f1e8', L = 8.5) {
-  const g = new THREE.Group(); const B = 2.3, H = 1.2, draft = 0.45;
-  g.add(makeHull(L, B, H, draft, { hull: color, boot: '#3b3f44', deck: '#9a6c3e', bow: 0.35, stern: 0.25 }));
-  const wood = std({ color: '#9a6c3e' });
-  for (let i = -2; i <= 2; i++) g.add(boxM(0.35, 0.12, B - 0.3, wood, i * 1.3, H - draft - 0.35, 0));
-  const oars = new THREE.Group();
-  for (let i = -1; i <= 1; i++) for (const s of [-1, 1]) { const o = new THREE.Group(); const sh2 = cylM(0.05, 0.05, 4.2, wood, 0, 0, 0, 6); sh2.rotation.x = Math.PI / 2; o.add(sh2); const bl = boxM(0.5, 0.05, 0.9, wood, 0, 0, 2.2); o.add(bl); o.position.set(i * 1.3, H - draft - 0.1, s * (B / 2)); o.userData.side = s; if (s < 0) o.rotation.y = Math.PI; oars.add(o); }
-  g.add(oars); ink(g, 0.018);
-  g.userData = { deckY: H - draft - 0.3, oars, L };
-  g.userData.row = (t, amt = 1) => oars.children.forEach((o) => { const p = t * 5; o.rotation.z = Math.sin(p) * 0.35 * amt * o.userData.side; o.rotation.x = (Math.cos(p) * 0.25 - 0.25) * amt * o.userData.side; });
-  return g;
-}
-
-// ---------- edificios ----------
-function facadeCanvas(base, opts = {}) {
-  const [c, g] = canvas2d(512, 512); const r = rng(opts.seed || 1);
-  g.fillStyle = base; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 30; i++) { const x = r() * 512, y = r() * 512, s = 30 + r() * 100; const gr = g.createRadialGradient(x, y, 0, x, y, s); gr.addColorStop(0, `rgba(${r() < 0.5 ? '255,255,240' : '90,70,50'},0.08)`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); }
-  const floors = opts.floors || 2, cols = opts.cols || 4, fh = 512 / floors;
-  g.fillStyle = opts.trim || '#f4efe2'; g.fillRect(0, 0, 512, 22); for (let f = 1; f < floors; f++) g.fillRect(0, f * fh - 6, 512, 10);
-  for (let f = 0; f < floors; f++) for (let k = 0; k < cols; k++) {
-    const w = 512 / cols * 0.42, x = (k + 0.5) * 512 / cols - w / 2, y = f * fh + fh * 0.22, h = fh * 0.6;
-    g.fillStyle = opts.trim || '#f4efe2'; g.fillRect(x - 8, y - 8, w + 16, h + 12);
-    g.fillStyle = '#2a2622'; g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, y + w / 2); g.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); g.lineTo(x + w, y + h); g.fill();
-    g.fillStyle = opts.shutter || '#2f6f6a'; g.fillRect(x + 3, y + w / 2, w / 2 - 4, h - w / 2); g.fillRect(x + w / 2 + 1, y + w / 2, w / 2 - 4, h - w / 2);
-    g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 2; for (let yy = y + w / 2 + 8; yy < y + h; yy += 9) { g.beginPath(); g.moveTo(x + 3, yy); g.lineTo(x + w - 3, yy); g.stroke(); }
-    if (f < floors - 1 && opts.balcony !== false) { g.fillStyle = '#2b2622'; g.fillRect(x - 14, y + h + 2, w + 28, 7); for (let b = x - 12; b < x + w + 14; b += 9) g.fillRect(b, y + h - 26, 3, 28); g.fillRect(x - 14, y + h - 28, w + 28, 4); }
-  }
-  if (opts.sign) { g.fillStyle = '#f4efe2'; g.fillRect(40, 30, 432, 70); g.strokeStyle = '#2a2622'; g.lineWidth = 5; g.strokeRect(40, 30, 432, 70); g.fillStyle = '#1d1a16'; g.font = `900 ${opts.signSize || 44}px Montserrat, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(opts.sign, 256, 67); }
-  return c;
-}
-export function makeBuilding(w, h, d, base, opts = {}) {
-  const g = new THREE.Group(); const front = std({ map: tex(facadeCanvas(base, opts), opts.rx || Math.max(1, Math.round(w / 12)), 1) });
-  const side = std({ map: tex(facadeCanvas(base, { ...opts, sign: null, seed: (opts.seed || 1) + 7 }), Math.max(1, Math.round(d / 12)), 1) });
-  const roof = std({ color: opts.roof || '#cdbf9f' });
-  const b = sh(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [side, side, roof, roof, front, side])); b.position.y = h / 2; g.add(b);
-  g.add(boxM(w + 0.6, 0.6, d + 0.6, std({ color: opts.trim || '#f4efe2' }), 0, h + 0.3, 0));
-  if (opts.tower) { const tw = opts.tower; const t = sh(new THREE.Mesh(new THREE.BoxGeometry(tw, tw * 1.6, tw), [side, side, roof, roof, front, side])); t.position.set(0, h + tw * 0.8, d / 2 - tw / 2); g.add(t);
-    const dome = sh(new THREE.Mesh(new THREE.SphereGeometry(tw * 0.55, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), std({ color: opts.domeColor || '#d9a441' }))); dome.position.set(0, h + tw * 1.6, d / 2 - tw / 2); g.add(dome); }
-  ink(g, 0.03); return g;
-}
-// Palacio Nacional: fachada larga de tezontle rojo con ventanas de cantera
-export function makePalace() {
-  const g = makeBuilding(130, 18, 24, '#9e3b2b', { floors: 3, cols: 5, trim: '#e8dcc0', shutter: '#5c3a22', seed: 4, rx: 10, roof: '#8b7e66', tower: 10, domeColor: '#e8dcc0' });
-  const flag = makeFlag('mx', 7, 4.2, 14); flag.position.set(0, 18 + 16, 7); g.add(flag); g.userData.flag = flag; return g;
-}
-// Casa Blanca: pórtico de columnas con frontón
-export function makeWhiteHouse() {
-  const g = makeBuilding(56, 16, 26, '#f6f4ee', { floors: 2, cols: 4, trim: '#ffffff', shutter: '#3a4450', seed: 9, rx: 4, roof: '#c9c6bd', balcony: false });
-  const white = std({ color: '#fbfaf6' });
-  for (let i = 0; i < 6; i++) g.add(cylM(0.8, 0.9, 14, white, -11 + i * 4.4, 7, 17, 16));
-  g.add(boxM(26, 1.4, 8, white, 0, 14.7, 15));
-  const tri = new THREE.Shape(); tri.moveTo(-13.5, 0); tri.lineTo(13.5, 0); tri.lineTo(0, 5); tri.closePath();
-  const ped = sh(new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: 7.5, bevelEnabled: false }), white)); ped.position.set(0, 15.4, 11.2); g.add(ped);
-  g.add(boxM(30, 0.6, 12, std({ color: '#e5e1d6' }), 0, 0.3, 17));
-  ink(g, 0.03);
-  const flag = makeFlag('us', 6, 3.6, 10); flag.position.set(0, 16.6, 0); g.add(flag); g.userData.flag = flag; return g;
-}
-// Escuela Naval de Veracruz con letrero
-export function makeNavalSchool() {
-  const g = makeBuilding(46, 13, 22, '#efe2c4', { floors: 2, cols: 4, trim: '#ffffff', shutter: '#2c4a6e', seed: 12, rx: 4, tower: 8, domeColor: '#d6ad3a' });
-  const [c, x] = canvas2d(1024, 160); x.fillStyle = '#1f3552'; x.fillRect(0, 0, 1024, 160); x.strokeStyle = '#d6ad3a'; x.lineWidth = 10; x.strokeRect(6, 6, 1012, 148);
-  x.fillStyle = '#ffffff'; x.font = '900 84px Montserrat, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ESCUELA NAVAL', 512, 86);
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(22, 3.4), new THREE.MeshStandardMaterial({ map: tex(c), roughness: 0.6 })); sign.position.set(0, 9.2, 11.06); g.add(sign);
-  const flag = makeFlag('mx', 5, 3, 9); flag.position.set(18, 13.6, 6); g.add(flag); g.userData.flag = flag; return g;
-}
-// tanques de petróleo de Tampico
 function tankCanvas() { const [c, g] = canvas2d(512, 256); g.fillStyle = '#e9e6df'; g.fillRect(0, 0, 512, 256); for (let y = 0; y < 256; y += 42) { g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(0, y, 512, 3); } for (let i = 0; i < 300; i++) { g.fillStyle = 'rgba(110,80,50,0.07)'; g.fillRect(Math.random() * 512, 0, 3, 256 * Math.random()); } g.strokeStyle = '#3b3f44'; g.lineWidth = 5; g.beginPath(); for (let k = 0; k < 6; k++) { g.moveTo(k * 90, 256); g.lineTo(k * 90 + 70, 0); } g.stroke(); return c; }
 export function makeOilTank(r = 9, h = 11) {
   const g = new THREE.Group(); const m = std({ map: tex(tankCanvas(), 2, 1), roughness: 0.6 });
@@ -333,26 +163,6 @@ export function makeFence(len = 30) {
   for (let x = 0; x <= len; x += 3) g.add(cylM(0.07, 0.08, 1.6, pm, x, 0.8, 0, 6));
   for (const y of [0.5, 0.95, 1.4]) { const w = cylM(0.015, 0.015, len, std({ color: '#55585c' }), len / 2, y, 0, 4); w.rotation.z = Math.PI / 2; g.add(w); }
   ink(g, 0.01); return g;
-}
-// fuerte de San Juan de Ulúa: muros de piedra coralina sobre su islote, con baterías hacia el mar
-export function makeFort() {
-  const g = new THREE.Group(); const stone = std({ map: tex(stoneCanvas('#a39a86', 11), 10, 1.4) }); const stoneS = std({ map: tex(stoneCanvas('#a39a86', 12), 3, 1.4) });
-  const islet = sh(new THREE.Mesh(new THREE.CylinderGeometry(70, 76, 3, 36), std({ color: '#c9b98f' }))); islet.position.y = 0.6; g.add(islet);
-  const W = 80, D = 60, H = 9;
-  g.add(boxM(W, H, 3, stone, 0, H / 2, D / 2)); g.add(boxM(W, H, 3, stone, 0, H / 2, -D / 2)); g.add(boxM(3, H, D, stoneS, W / 2, H / 2, 0)); g.add(boxM(3, H, D, stoneS, -W / 2, H / 2, 0));
-  for (const [x, z] of [[W / 2, D / 2], [-W / 2, D / 2], [W / 2, -D / 2], [-W / 2, -D / 2]]) { const b = boxM(12, H + 1, 12, stoneS, x, (H + 1) / 2, z); b.rotation.y = Math.PI / 4; g.add(b); }
-  const yard = sh(new THREE.Mesh(new THREE.BoxGeometry(W, 0.4, D), std({ map: tex(pavingCanvas(), 12, 9) }))); yard.position.y = H - 1.2; g.add(yard);
-  // almenas en el muro del frente
-  const gunX = [0, 1, 2, 3, 4, 5].map((i) => -32.5 + i * 13);
-  g.add(boxM(W, 0.55, 0.8, stone, 0, H + 0.27, D / 2 + 1.1)); // parapeto bajo: los cañones asoman por encima
-  const tower = makeBuilding(10, 8, 10, '#c9bda3', { floors: 1, cols: 2, trim: '#e8dcc0', shutter: '#4a3a2a', seed: 15, balcony: false }); tower.position.set(-18, H - 1, -10); g.add(tower);
-  ink(g, 0.04);
-  // cañones asomados entre las almenas
-  const cannons = [];
-  for (let i = 0; i < 6; i++) { const c = makeCannon(); c.position.set(gunX[i], H, D / 2 - 0.7); g.add(c); cannons.push(c); }
-  const flag = makeFlag('mx', 6, 3.6, 12); flag.position.set(W / 2 - 6, H - 1, D / 2 - 6); g.add(flag);
-  g.userData = { cannons, flag, topY: H - 1, front: D / 2 };
-  return g;
 }
 export function makeCannon() {
   const g = new THREE.Group(); const iron = std({ color: '#2f3236', metalness: 0.5, roughness: 0.45 }), wood = std({ color: '#6b4a2b' });

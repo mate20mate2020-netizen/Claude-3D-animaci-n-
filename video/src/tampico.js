@@ -60,7 +60,7 @@ export async function setup({ timeline, env, scale = 1 }) {
   const lb1 = add(W.makeBoat('#8b959c', 9), VX + 4.4, 0, 15, Math.PI / 2), lb2 = add(W.makeBoat('#8b959c', 9), VX - 4.4, 0, 13, Math.PI / 2 + 0.1);
   const cols = ['#e9b8a0', '#9fc7c0', '#f0d58c', '#c7a7d1', '#f2e6cf', '#a8c48a', '#e7a56b'];
   let bx = VX - 110, k = 0;
-  while (bx < VX + 140) { const w = 14 + (k * 7) % 10, h = 9 + (k * 5) % 6; if (bx + w / 2 < VX + 22 || bx - w / 2 > VX + 74) add(W.makeBuilding(w, h, 16, cols[k % cols.length], { floors: h > 11 ? 3 : 2, cols: 3, seed: k + 20, shutter: ['#2f6f6a', '#5c3a22', '#2c4a6e'][k % 3] }), bx + w / 2, LY, -34); bx += w + 1.2; k++; }
+  while (bx < VX + 140) { const w = 14 + (k * 7) % 10, h = 9 + (k * 5) % 6; if (bx + w / 2 < VX + 22 || bx - w / 2 > VX + 74) add(W.makeBuilding(w, h, 16, cols[k % cols.length], { floors: h > 11 ? 3 : 2, seed: k + 20, shutter: ['#2f6f6a', '#5c3a22', '#2c4a6e'][k % 3], portal: k % 3 !== 1, pediment: k % 2 === 0, pilasters: k % 4 === 0, trim: ['#f4efe2', '#fff8e8', '#efe3c8'][k % 3] }), bx + w / 2, LY, -34); bx += w + 1.2; k++; }
   const school = add(W.makeNavalSchool(), VX + 48, LY, -32); flags.push(school.userData.flag.userData);
   const usPole = add(W.makeFlag('us', 3.6, 2.2, 11), VX + 12, LY, -9); flags.push(usPole.userData);
   [[VX - 14, -6], [VX + 26, -7], [VX - 40, -6], [VX + 80, -8], [VX + 100, -6]].forEach(([x, z], i) => add(W.makePalm(i + 30, 8.5), x, LY, z));
@@ -139,7 +139,7 @@ export async function setup({ timeline, env, scale = 1 }) {
   const FG = fort.userData.cannons.map((c) => G(c, 0, 0, 0)); const FX = fort.position.x, FZ = fort.position.z;
   const shotList = [
     ['hook', (u, t) => { const p = V(VX + lerp(95, 110, u), lerp(2.6, 4.2, u), lerp(380, 345, u)); return { p, l: V(VX + lerp(150, 140, u), lerp(10, 12, u), 262), fov: 46 }; }],
-    ['no', (u) => ({ p: V(FX + lerp(14, 16, u), lerp(2.2, 2.6, u), FZ + lerp(62, 57, u)), l: V(FX + 33, 13.5, FZ + 24), fov: lerp(50, 44, u) })],
+    ['no', (u) => ({ p: V(FX + lerp(24, 27, u), lerp(3.0, 3.6, u), FZ + lerp(100, 93, u)), l: V(FX + 36, 9.5, FZ + 34), fov: lerp(48, 43, u) })],
     ['tamp', (u) => ({ p: V(lerp(-30, -22, u), lerp(26, 16, u), lerp(80, 62, u)), l: V(4, lerp(4, 6, u), -12), fov: 52 })],
     ['walk', (u, t) => { const z = leadZ(t); return { p: V(lerp(-6.5, -6, u), LY + 1.2, z - 3.5), l: V(0.5, LY + 1.1, z + 3), fov: 50 }; }],
     ['arrest', (u) => ({ p: V(lerp(13.5, 12.5, u), LY + 1.6, -0.4), l: V(0, LY + 1.1, -0.4), fov: 52 })],
@@ -157,7 +157,7 @@ export async function setup({ timeline, env, scale = 1 }) {
     ['mayo2', (u) => { const d = V(Math.cos(0.28) * -1, 0, Math.sin(0.28)).normalize(); return { p: MAYO_P.clone().addScaledVector(d, -lerp(2.8, 2.2, u)).add(V(0.5, 1.45, 1.2)), l: MAYO_P.clone().add(V(0, 1.75, 0)), fov: 42 }; }],
     ['salute', (u) => ({ p: V(FG[0].x - lerp(17, 15, u), FG[0].y + lerp(8, 7, u), FG[0].z + 4), l: V(FG[3].x, FG[0].y + 1, FG[0].z + 4), fov: 52 })],
     ['fortFire', (u) => ({ p: V(FG[2].x + lerp(8.5, 7.6, u), FG[2].y + 1.7, FG[2].z + lerp(0.8, 0.4, u)), l: V(FG[2].x - 1.5, FG[2].y + 1.3, FG[2].z + 4.2), fov: 52 })],
-    ['both', (u) => ({ p: V(lerp(455, 465, u), lerp(20, 17, u), lerp(310, 300, u)), l: V(592, 7, 190), fov: 50 })],
+    ['both', (u) => ({ p: V(lerp(300, 314, u), lerp(22, 19, u), lerp(415, 404, u)), l: V(582, 8, 182), fov: 41 })],
     ['end', (u) => ({ p: V(lerp(0.2, 0.05, u), LY + 1.4, lerp(3.4, 2.6, u)), l: V(-0.3, LY + 1.45, -2.4), fov: 44 })],
   ];
   const shots = shotList.map(([id, cam]) => ({ id, t: S[id], cam, into: trans[id] || null })).sort((a, b) => a.t - b.t);
