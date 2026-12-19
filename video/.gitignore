@@ -2,3 +2,4 @@ node_modules/
 frames/
 audio/*.wav
 !audio/voice.wav
+frames10/
