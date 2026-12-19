@@ -1,0 +1,181 @@
+{
+ "duration": 10.579,
+ "lines": [
+  {
+   "id": "n1",
+   "text": "Mil novecientos cuarenta y tres. Los bombarderos volvían acribillados.",
+   "start": 0.25,
+   "end": 3.535,
+   "words": [
+    {
+     "w": "Mil",
+     "s": 0.25,
+     "e": 0.45
+    },
+    {
+     "w": "novecientos",
+     "s": 0.45,
+     "e": 0.97
+    },
+    {
+     "w": "cuarenta",
+     "s": 0.97,
+     "e": 1.37
+    },
+    {
+     "w": "y",
+     "s": 1.37,
+     "e": 1.49
+    },
+    {
+     "w": "tres.",
+     "s": 1.49,
+     "e": 1.73
+    },
+    {
+     "w": "Los",
+     "s": 1.73,
+     "e": 1.93
+    },
+    {
+     "w": "bombarderos",
+     "s": 1.93,
+     "e": 2.45
+    },
+    {
+     "w": "volvían",
+     "s": 2.45,
+     "e": 2.81
+    },
+    {
+     "w": "acribillados.",
+     "s": 2.81,
+     "e": 3.37
+    }
+   ],
+   "asr": "1943. Los bombarderos volvían acribillados."
+  },
+  {
+   "id": "o1",
+   "text": "¡Es obvio! ¡Blindemos donde hay agujeros!",
+   "start": 3.655,
+   "end": 5.971,
+   "words": [
+    {
+     "w": "¡Es",
+     "s": 3.655,
+     "e": 3.848
+    },
+    {
+     "w": "obvio!",
+     "s": 3.848,
+     "e": 4.185
+    },
+    {
+     "w": "¡Blindemos",
+     "s": 4.185,
+     "e": 4.715
+    },
+    {
+     "w": "donde",
+     "s": 4.715,
+     "e": 5.052
+    },
+    {
+     "w": "hay",
+     "s": 5.052,
+     "e": 5.293
+    },
+    {
+     "w": "agujeros!",
+     "s": 5.293,
+     "e": 5.775
+    }
+   ],
+   "asr": "Es obvio, blindemos donde hay agujeros."
+  },
+  {
+   "id": "w1",
+   "text": "No. Justo donde no hay.",
+   "start": 6.091,
+   "end": 7.274,
+   "words": [
+    {
+     "w": "No.",
+     "s": 6.091,
+     "e": 6.263
+    },
+    {
+     "w": "Justo",
+     "s": 6.263,
+     "e": 6.563
+    },
+    {
+     "w": "donde",
+     "s": 6.563,
+     "e": 6.864
+    },
+    {
+     "w": "no",
+     "s": 6.864,
+     "e": 7.036
+    },
+    {
+     "w": "hay.",
+     "s": 7.036,
+     "e": 7.251
+    }
+   ],
+   "asr": "No, justo donde no hay."
+  },
+  {
+   "id": "n2",
+   "text": "Porque los que recibían balas ahí... nunca volvieron.",
+   "start": 7.554,
+   "end": 9.879,
+   "words": [
+    {
+     "w": "Porque",
+     "s": 7.554,
+     "e": 7.857
+    },
+    {
+     "w": "los",
+     "s": 7.857,
+     "e": 8.047
+    },
+    {
+     "w": "que",
+     "s": 8.047,
+     "e": 8.237
+    },
+    {
+     "w": "recibían",
+     "s": 8.237,
+     "e": 8.616
+    },
+    {
+     "w": "balas",
+     "s": 8.616,
+     "e": 8.882
+    },
+    {
+     "w": "ahí...",
+     "s": 8.882,
+     "e": 9.071
+    },
+    {
+     "w": "nunca",
+     "s": 9.071,
+     "e": 9.337
+    },
+    {
+     "w": "volvieron.",
+     "s": 9.337,
+     "e": 9.754
+    }
+   ],
+   "asr": "porque los que recibían balas ahí nunca volvieron."
+  }
+ ]
+}

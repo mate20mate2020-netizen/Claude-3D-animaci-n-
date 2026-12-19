@@ -7,7 +7,7 @@ from faster_whisper import WhisperModel
 
 voice, out = sys.argv[1], Path(sys.argv[2])
 root = Path(__file__).resolve().parent.parent
-lines = json.load(open(root / "script.json"))
+lines = json.load(open(root / os.environ.get("SCRIPT", "script.json")))
 out.mkdir(parents=True, exist_ok=True)
 LEN = os.environ.get("LENGTH_SCALE", "0.92")
 SRC = os.environ.get("SRC")  # carpeta con <id>.wav: reemplaza a Piper
@@ -15,7 +15,7 @@ model = WhisperModel("small", device="cpu", compute_type="int8")
 
 def norm(w): return re.sub(r"[^\wáéíóúñü]", "", w.lower())
 
-t = 0.4  # silencio inicial
+t = float(os.environ.get("START", "0.4"))  # silencio inicial
 timeline, parts = [], []
 for ln in lines:
     wav = out / f"{ln['id']}.wav"
@@ -46,7 +46,7 @@ for ln in lines:
                      "asr": " ".join(x.word.strip() for x in asr)})
     parts.append((str(wav), t))
     t += dur + ln["gap"]
-total = t + 0.5
+total = t + float(os.environ.get("TAIL", "0.5"))
 # mezcla en una sola pista
 inputs, filt = [], []
 for k, (p, st) in enumerate(parts):

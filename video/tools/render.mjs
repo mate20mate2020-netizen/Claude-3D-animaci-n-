@@ -6,13 +6,13 @@ import { serve } from './server.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const FPS = 30, workers = parseInt(process.env.WORKERS || '3'), scale = process.env.SCALE || '1';
-const dur = JSON.parse(fs.readFileSync(path.join(root, 'audio/timeline.json'))).duration;
-const total = Math.ceil(dur * FPS); const outDir = path.join(root, 'frames'); fs.mkdirSync(outDir, { recursive: true });
+const dur = JSON.parse(fs.readFileSync(path.join(root, (process.env.AUDIO || 'audio') + '/timeline.json'))).duration;
+const total = Math.ceil(dur * FPS); const outDir = path.join(root, process.env.FRAMES || 'frames'); fs.mkdirSync(outDir, { recursive: true });
 const srv = await serve(root); const port = srv.address().port; const t0 = Date.now(); let done = 0;
 async function worker(w) {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage(); page.on('pageerror', (e) => console.log('[error]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/?scale=${scale}`); await page.waitForFunction('window.ready === true', null, { timeout: 120000 });
+  await page.goto(`http://127.0.0.1:${port}/?scale=${scale}&${process.env.Q || ''}`); await page.waitForFunction('window.ready === true', null, { timeout: 120000 });
   for (let f = w; f < total; f += workers) {
     const file = path.join(outDir, `f${String(f).padStart(5, '0')}.jpg`);
     if (fs.existsSync(file)) { done++; continue; }

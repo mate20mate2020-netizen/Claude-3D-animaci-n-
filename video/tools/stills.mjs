@@ -12,7 +12,7 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 const page = await browser.newPage();
 page.on('console', (m) => console.log('[page]', m.text()));
 page.on('pageerror', (e) => console.log('[error]', e.message));
-await page.goto(`http://127.0.0.1:${port}/?scale=${scale}`);
+await page.goto(`http://127.0.0.1:${port}/?scale=${scale}&${process.env.Q || ''}`);
 await page.waitForFunction('window.ready === true', null, { timeout: 120000 });
 const cams = process.env.CAMS ? JSON.parse(process.env.CAMS) : null;
 for (const [ix, t] of times.entries()) {
