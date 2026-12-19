@@ -8,3 +8,4 @@
 - Los personajes se tiñen con `material.color` (por ejemplo, #ffe6c8 bajo luz cálida).
 - Los cabos y las jarcias cruzan el cuadro en planos cerrados: quitarlos o reencuadrar.
 - YouTube con yt-dlp pide login; las transcripciones salen por Firecrawl/Alexandria (youtube-com).
+- Personajes v2 (medidos sobre la referencia): cabeza ancha (alto/ancho 0.94) con coronilla en punta y mentón angosto; contorno ciruela #241726 más grueso del lado en sombra; brazos y piernas de un solo trazo fino; manos = puntos de tinta; ojos de párpado caído por defecto y ojos blancos grandes en el susto; sin rubor ni brillo en los ojos.
