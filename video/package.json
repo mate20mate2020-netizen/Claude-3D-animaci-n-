@@ -1,0 +1,12 @@
+{
+  "name": "wald-short",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node tools/render.mjs"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "@fontsource/montserrat": "5.1.0"
+  }
+}

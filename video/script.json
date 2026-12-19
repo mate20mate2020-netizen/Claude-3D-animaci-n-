@@ -1,0 +1,91 @@
+[
+ {
+  "id": "hook1",
+  "text": "En mil novecientos cuarenta y tres, un matemático miró un avión lleno de agujeros de bala...",
+  "gap": 0.1
+ },
+ {
+  "id": "hook2",
+  "text": "y pidió blindarlo justo donde no había ninguno.",
+  "gap": 0.35
+ },
+ {
+  "id": "setup1",
+  "text": "Se llamaba Abraham Wald. Era la Segunda Guerra Mundial, y los bombarderos volvían acribillados.",
+  "gap": 0.25,
+  "say": "Se llamaba Ábraham Vald. Era la Segunda Guerra Mundial, y los bombarderos volvían acribillados."
+ },
+ {
+  "id": "setup2",
+  "text": "Pero el blindaje pesa muchísimo, así que solo se podía poner en algunas partes.",
+  "gap": 0.3
+ },
+ {
+  "id": "mock1",
+  "text": "Un oficial señaló las alas, llenas de agujeros.",
+  "gap": 0.15
+ },
+ {
+  "id": "mock2",
+  "text": "¡Es obvio, profesor! ¡Blindamos acá!",
+  "gap": 0.2,
+  "say": "¡Es obvio, profesor! ¡Blindamos acá!"
+ },
+ {
+  "id": "no1",
+  "text": "Y Wald dijo: ¡no!",
+  "gap": 0.25,
+  "say": "Y Vald dijo: ¡no!"
+ },
+ {
+  "id": "tail",
+  "text": "¿Y la cola? ¡Tampoco!",
+  "gap": 0.2,
+  "say": "¿Y la cola? ¡Tampoco!"
+ },
+ {
+  "id": "fus",
+  "text": "¿Y el fuselaje? ¡Menos!",
+  "gap": 0.25,
+  "say": "¿Y el fuselaje? ¡Menos!"
+ },
+ {
+  "id": "eng1",
+  "text": "Wald señaló los motores. Casi no tenían agujeros. Acá.",
+  "gap": 0.2,
+  "say": "Vald señaló los motores. Casi no tenían agujeros. ¡Acá!"
+ },
+ {
+  "id": "laugh",
+  "text": "El oficial se rió: ¡Pero si ahí casi no les pegan!",
+  "gap": 0.4,
+  "say": "El oficial se rió: ¡Pero si ahí casi no les pegan!"
+ },
+ {
+  "id": "mira",
+  "text": "Mirá.",
+  "gap": 0.15
+ },
+ {
+  "id": "hosp1",
+  "text": "Es como un hospital: ves un montón de gente con heridas en las piernas, y casi nadie con heridas en el corazón.",
+  "gap": 0.2
+ },
+ {
+  "id": "hosp2",
+  "text": "No es que al corazón no le peguen. Es que esos no llegan al hospital.",
+  "gap": 0.3,
+  "say": "No es que al corazón no le peguen. Es que esos, no llegan al hospital."
+ },
+ {
+  "id": "rev1",
+  "text": "Wald solo estaba viendo los aviones que habían vuelto.",
+  "gap": 0.3,
+  "say": "Vald solo estaba viendo los aviones que habían vuelto."
+ },
+ {
+  "id": "rev2",
+  "text": "Los que recibían balas en el motor... nunca volvieron.",
+  "gap": 0.6
+ }
+]
