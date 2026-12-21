@@ -112,3 +112,14 @@ recortar pausas). Para este video:
   "¡puf!" y `unturkey` para volver a ser persona.
 - **Tu propio audio:** si ponés tu grabación en `bounce/clips/<nombre>/audio/vo_raw.mp3`,
   `python3 audio_tools/voice_es.py bounce/clips/<nombre>` la respeta y solo calcula el tiempo de cada palabra.
+
+## Canal de referencia 2: Custerk Blox (@custerkbloxy)
+
+- 2,95 M de suscriptores; México, en español; casi todo Shorts de ~2:15-2:40. Creció muy rápido (+55 % de suscriptores en 30 días, 1.300 M de vistas en Shorts en un mes).
+- Títulos: una prohibición en MAYÚSCULAS + 😭 ("NO BAJES LAS ESCALERAS 😭", "NO PISES EL COLOR 😭", "NO TE CORTES EL CABELLO 😭", "CUIDADO CON LA LAVA 😭"). Los más vistos superan 47 M.
+- Protagonista: un muñeco **todo blanco** (como nuestro Pacu) contando en primera persona.
+- Imagen: luz cálida, colores saturados, primeros planos con fondo desenfocado, carteles negros con borde naranja ("MARTES", precios "$12"), subtítulos de una palabra blancos con borde negro y palabras clave en rojo.
+- Diferencia con SoyGelo: SoyGelo usa "EN ESTE PUEBLO..." / "AQUÍ NADIE..."; Custerk usa la orden directa "NO ___ 😭". Mezcla para nuestros videos: abrir con "En este pueblo, si ___" (Gelo) y titular "NO ___ 😭" (Custerk).
+
+### Video de prueba (6 s): `videos/prueba_custerk/prueba_no_te_rias.mp4`
+"En este pueblo, si te ríes, te quedas sin ropa. Aquí nadie se ríe nunca. Pero yo me reí." Pacu en bóxer, cartel "NO TE RÍAS", colores cálidos y zoom final. Plan: `herramientas/plan_prueba_custerk.py`.
