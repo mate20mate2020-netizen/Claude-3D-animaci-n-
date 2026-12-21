@@ -518,7 +518,7 @@
     {
      "who": "dad",
      "do": "sink",
-     "to": 4.4,
+     "to": 3.3,
      "slam": true,
      "at": "w5"
     },
@@ -718,7 +718,7 @@
      2.5,
      -2,
      -10,
-     4.4
+     3.3
     ]
    },
    "life": [
@@ -796,8 +796,8 @@
      "prop": "night_light",
      "name": "lucecita",
      "pos": [
-      -3.2,
-      0.3,
+      -3.4,
+      -1.0,
       0.0
      ],
      "yaw": 0
@@ -814,20 +814,20 @@
    "shots": [
     {
      "at": 0,
-     "on": [
-      "leo",
-      "prop:lucecita"
-     ],
+     "on": {
+      "x": -5.9,
+      "y": -3,
+      "yaw": 0
+     },
      "size": "wide",
      "height": "high",
-     "az": 0,
-     "pose_at": "w2"
+     "az": 0
     },
     {
      "at": "w3",
      "on": "prop:lucecita",
-     "size": "close",
-     "height": "chest",
+     "size": "wide",
+     "height": "high",
      "az": 0
     }
    ],
@@ -852,7 +852,7 @@
      2,
      -2,
      -10,
-     4.4
+     3.3
     ]
    },
    "life": [

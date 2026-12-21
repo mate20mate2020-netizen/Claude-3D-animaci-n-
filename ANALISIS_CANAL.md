@@ -85,3 +85,17 @@ Ideas para los próximos, en el mismo estilo:
 1. **AQUÍ NADIE PUEDE ESTORNUDAR!!!**: cada estornudo te lanza volando.
 2. **SI TE QUEDAS DORMIDO EN CLASE, TE VUELVES PALOMA!!!**
 3. **EN ESTE PUEBLO, CADA SEGUIDOR TE SIGUE DE VERDAD!!!**: una multitud camina detrás tuyo.
+
+### Cómo se hizo (y cómo hacer el próximo)
+
+1. Guion: `videos/mentira_hunde/script.txt`.
+2. Puesta en escena: `videos/mentira_hunde/plan.json` (17 escenas, `make_video.py check` sin problemas).
+3. Voz: `python3 audio_tools/voice_es.py bounce/clips/<nombre> 55`.
+4. Dibujo: en esta nube no hay placa de video, así que se dibujó a 540x960 con 2 muestras
+   (`story_render.py --res 540x960 --samples 2`, ~1 h 15 min) y se escaló a 1080x1920 con FFmpeg.
+   En una PC con placa de video, `python3 make_video.py final <nombre>` lo hace directo en calidad completa.
+5. Resultado: `videos/mentira_hunde/si_mientes_te_hundes.mp4` (1080x1920, 49 s) y `miniatura.jpg`.
+
+Música: por ahora tiene un fondo suave generado automáticamente. Para música real, bajá un tema instrumental de la
+Biblioteca de audio de YouTube, guardalo como `bounce/clips/mentira_hunde/audio/music.mp3` y corré
+`python3 make_video.py post mentira_hunde`.
