@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")"
 [ -d town-story-engine ] || git clone --depth 1 https://github.com/CocajolaOffical/town-story-engine.git
-cp herramientas/voice_es.py town-story-engine/audio_tools/voice_es.py
+cp -r herramientas/engine/. town-story-engine/    # voz en español, salón de clases (classroom), asientos de pupitres
 cd town-story-engine
 [ -f settings.json ] || cp settings.example.json settings.json
 python3 setup_check.py --fix

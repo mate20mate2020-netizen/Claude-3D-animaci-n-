@@ -1,0 +1,2567 @@
+{
+ "cast": {
+  "pacu": "red",
+  "theo": "theo",
+  "ben": "ben",
+  "mia": "mia",
+  "zoe": "zoe",
+  "teacher": "teacher",
+  "tio": "gary",
+  "dad": "dad"
+ },
+ "beats": [
+  {
+   "text": "En este pueblo, si copias en un examen, te conviertes en paloma.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "ben": [
+     -9,
+     0.5,
+     -90
+    ],
+    "mia": [
+     3.5,
+     -6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "sit",
+     "on": "desk2",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "run",
+     "to": [
+      0.8,
+      0.2
+     ],
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "turn",
+     "yaw": -10,
+     "at": "w4"
+    },
+    {
+     "who": "ben",
+     "do": "point",
+     "xy": [
+      3.5,
+      -3
+     ],
+     "at": "w5"
+    },
+    {
+     "who": "ben",
+     "do": "turkey",
+     "id": "bp",
+     "at": "w9"
+    },
+    {
+     "who": "mia",
+     "do": "shock",
+     "at": "w10"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "bp",
+     "at": "ben",
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "show": "w9",
+     "pecks": [
+      "w11"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "ben",
+     "size": "wide",
+     "height": "chest",
+     "az": -45,
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "ben",
+      "mia"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": [
+      "ben",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Por eso el parque está lleno de palomas.",
+   "set": "park",
+   "place": {
+    "pacu": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "life": [
+    2,
+    1
+   ],
+   "turkeys": [
+    {
+     "id": "f0",
+     "at": [
+      -10.2,
+      4.8,
+      -60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w2"
+     ]
+    },
+    {
+     "id": "f1",
+     "at": [
+      5.9,
+      1.6,
+      20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w0",
+      "w2"
+     ]
+    },
+    {
+     "id": "f2",
+     "at": [
+      -0.3,
+      5.1,
+      20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w4"
+     ]
+    },
+    {
+     "id": "f3",
+     "at": [
+      7.3,
+      -2.0,
+      20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w4"
+     ]
+    },
+    {
+     "id": "f4",
+     "at": [
+      8.5,
+      2.7,
+      -60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w2"
+     ]
+    },
+    {
+     "id": "f5",
+     "at": [
+      -13.4,
+      3.2,
+      -60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w4"
+     ]
+    },
+    {
+     "id": "f6",
+     "at": [
+      -7.9,
+      1.4,
+      -60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w2",
+      "w2"
+     ]
+    },
+    {
+     "id": "f7",
+     "at": [
+      7.4,
+      5.5,
+      60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w0",
+      "w3"
+     ]
+    },
+    {
+     "id": "f8",
+     "at": [
+      -7.5,
+      -0.2,
+      20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w2"
+     ]
+    },
+    {
+     "id": "f9",
+     "at": [
+      -2.3,
+      5.3,
+      -60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w0",
+      "w4"
+     ]
+    },
+    {
+     "id": "f10",
+     "at": [
+      13.8,
+      4.9,
+      -60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w2",
+      "w3"
+     ]
+    },
+    {
+     "id": "f11",
+     "at": [
+      11.1,
+      5.8,
+      60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w4"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "walk",
+     "to": [
+      0,
+      2
+     ],
+     "at": 0
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Todas reprobaron.",
+   "set": "park",
+   "place": {
+    "pacu": [
+     2,
+     2,
+     0
+    ]
+   },
+   "life": [
+    1,
+    1
+   ],
+   "turkeys": [
+    {
+     "id": "f0",
+     "at": [
+      12.8,
+      5.6,
+      -60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w0",
+      "w2"
+     ]
+    },
+    {
+     "id": "f1",
+     "at": [
+      -3.9,
+      -0.6,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w4"
+     ]
+    },
+    {
+     "id": "f2",
+     "at": [
+      -8.1,
+      -1.7,
+      -20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w4"
+     ]
+    },
+    {
+     "id": "f3",
+     "at": [
+      -3.0,
+      3.8,
+      60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w4"
+     ]
+    },
+    {
+     "id": "f4",
+     "at": [
+      12.2,
+      2.0,
+      -60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w0",
+      "w3"
+     ]
+    },
+    {
+     "id": "f5",
+     "at": [
+      5.0,
+      0.5,
+      20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w4"
+     ]
+    },
+    {
+     "id": "f6",
+     "at": [
+      -9.4,
+      -0.6,
+      -20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w0",
+      "w2"
+     ]
+    },
+    {
+     "id": "f7",
+     "at": [
+      -4.9,
+      -0.9,
+      60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w4"
+     ]
+    },
+    {
+     "id": "f8",
+     "at": [
+      10.9,
+      -0.5,
+      20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w4"
+     ]
+    },
+    {
+     "id": "f9",
+     "at": [
+      0.7,
+      5.3,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w2",
+      "w3"
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "smug",
+     "at": "w0"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Esa gordita de ahí era mi tío.",
+   "set": "park",
+   "place": {
+    "pacu": [
+     -2.5,
+     2,
+     20
+    ]
+   },
+   "life": [
+    1,
+    1
+   ],
+   "turkeys": [
+    {
+     "id": "tio",
+     "at": [
+      2.5,
+      1.5,
+      -30
+     ],
+     "style": "pigeon",
+     "scale": 0.6,
+     "z": 0.0,
+     "pecks": [
+      "w2",
+      "w5"
+     ]
+    },
+    {
+     "id": "f0",
+     "at": [
+      -7.3,
+      -2.4,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w2",
+      "w3"
+     ]
+    },
+    {
+     "id": "f1",
+     "at": [
+      3.5,
+      -3.8,
+      -60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w3"
+     ]
+    },
+    {
+     "id": "f2",
+     "at": [
+      1.4,
+      -3.4,
+      20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w2",
+      "w4"
+     ]
+    },
+    {
+     "id": "f3",
+     "at": [
+      -0.7,
+      -2.1,
+      -20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w0",
+      "w4"
+     ]
+    },
+    {
+     "id": "f4",
+     "at": [
+      -9.8,
+      -1.2,
+      20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w2",
+      "w2"
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "point",
+     "xy": [
+      2.5,
+      1.5
+     ],
+     "face": "smug",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Copió en el examen de manejo.",
+   "set": "driveway",
+   "place": {
+    "tio": [
+     0,
+     2,
+     0
+    ],
+    "dad": [
+     3.5,
+     1.5,
+     -30
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "tio",
+     "do": "hold",
+     "item": "homework",
+     "at": 0,
+     "until": "w3"
+    },
+    {
+     "who": "tio",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "tio",
+     "do": "turkey",
+     "id": "tp",
+     "at": "w3"
+    },
+    {
+     "who": "dad",
+     "do": "shock",
+     "at": "w4"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": "tio",
+     "style": "pigeon",
+     "scale": 0.6,
+     "z": 0.0,
+     "show": "w3",
+     "pecks": [
+      "w5"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "tio",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": [
+      "tio",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Me llamo Pacu, y soy el peor de la clase en matemáticas.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ],
+    "zoe": [
+     10.5,
+     -13.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "sit",
+     "on": "desk6",
+     "at": 0
+    },
+    {
+     "who": "pacu",
+     "do": "wave",
+     "at": "w1"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "pose": "facepalm",
+     "face": "sad",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "zoe"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Mi mejor amigo, Theo, se sienta a mi lado.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ],
+    "theo": [
+     3.5,
+     -6.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "sit",
+     "on": "desk2",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "wave",
+     "face": "happy",
+     "at": "w3"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "face": "joy",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "theo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "theo",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    },
+    {
+     "at": "w5",
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "El viernes fue el examen final.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ],
+    "theo": [
+     3.5,
+     -6.0,
+     0
+    ],
+    "teacher": [
+     9,
+     2,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "sit",
+     "on": "desk2",
+     "at": 0
+    },
+    {
+     "who": "teacher",
+     "do": "point",
+     "xy": [
+      0,
+      -16
+     ],
+     "face": "smug",
+     "at": "w1"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "face": "worried",
+     "at": "w4"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "worried",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "theo",
+      "teacher"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Theo miró mi hoja.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ],
+    "theo": [
+     3.5,
+     -6.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "sit",
+     "on": "desk2",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "look",
+     "turn": 45,
+     "at": "w1"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "sus",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "theo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Solo un segundo.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ],
+    "theo": [
+     3.5,
+     -6.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "sit",
+     "on": "desk2",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "look",
+     "turn": 45,
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "theo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Y puf.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ],
+    "theo": [
+     3.5,
+     -6.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "sit",
+     "on": "desk2",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "turkey",
+     "id": "tp",
+     "at": "w1"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      3.5,
+      -3.0,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 2.71,
+     "show": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "theo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Paloma.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      3.5,
+      -3.0,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 2.71,
+     "pecks": [
+      "w0"
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 3.5,
+      "y": -3.0,
+      "yaw": 0
+     },
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Lo peor es que copió mis respuestas.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      3.5,
+      -3.0,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 2.71,
+     "pecks": [
+      "w3"
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "pacu",
+     "do": "point",
+     "xy": [
+      3.5,
+      -3
+     ],
+     "face": "angry",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Y yo saqué un dos.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -1,
+     0.5,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      3.5,
+      -3.0,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 2.71,
+     "pecks": [
+      "w1"
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "face": "sob",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Para volver a ser persona, hay una sola regla: sacar diez, sin ayuda de nadie.",
+   "set": "baseplate",
+   "place": {
+    "pacu": [
+     -3,
+     1,
+     20
+    ]
+   },
+   "life": [
+    1,
+    1
+   ],
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      2,
+      1,
+      -20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w4",
+      "w10"
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "pose",
+     "pose": "think",
+     "face": "sus",
+     "at": "w1"
+    },
+    {
+     "who": "pacu",
+     "do": "point",
+     "xy": [
+      2,
+      1
+     ],
+     "face": "smug",
+     "at": "w9"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "neutral",
+     "at": "w12"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w8",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    },
+    {
+     "at": "w11",
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "Así que el lunes, Theo hizo el examen otra vez.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ],
+    "teacher": [
+     9,
+     2,
+     -30
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      3.5,
+      -3.0,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 2.71,
+     "pecks": [
+      "w5",
+      "w8"
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "teacher",
+     "do": "hold",
+     "item": "homework",
+     "at": 0,
+     "until": "w6"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "face": "worried",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "teacher"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Siendo paloma.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      3.5,
+      -3.0,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 2.71,
+     "pecks": [
+      "w0",
+      "w1"
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 3.5,
+      "y": -3.0,
+      "yaw": 0
+     },
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Nadie podía ayudarlo.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ],
+    "mia": [
+     -10.5,
+     -13.5,
+     0
+    ],
+    "ben": [
+     10.5,
+     -13.5,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      3.5,
+      -3.0,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 2.71,
+     "pecks": [
+      "w1"
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "sit",
+     "on": "desk3",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "sit",
+     "on": "desk6",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "sad",
+     "at": "w1"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "worried",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "mia",
+      "ben"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Ni yo.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      3.5,
+      -3.0,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 2.71
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "pose": "cover",
+     "face": "sad",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "El maestro se reía.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "teacher": [
+     6.5,
+     1.5,
+     -20
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      3.5,
+      -3.0,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 2.71
+    }
+   ],
+   "do": [
+    {
+     "who": "teacher",
+     "do": "pose",
+     "pose": "hips",
+     "face": "evil",
+     "at": "w1"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "face": "joy",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "teacher",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Decía que una paloma nunca iba a sacar diez.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "teacher": [
+     6.5,
+     1.5,
+     -20
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      3.5,
+      -3.0,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 2.71,
+     "pecks": [
+      "w6"
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "teacher",
+     "do": "point",
+     "xy": [
+      3.5,
+      -3
+     ],
+     "face": "smug",
+     "at": "w2"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "face": "evil",
+     "at": "w8"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "teacher",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": "teacher",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Theo picoteó la letra A.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      3.5,
+      -3.0,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 2.71,
+     "pecks": [
+      "w0",
+      "w1",
+      "w2",
+      "w3",
+      "w4"
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 3.5,
+      "y": -3.0,
+      "yaw": 0
+     },
+     "size": "medium",
+     "height": "high",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w4",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "En todas las preguntas.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      3.5,
+      -3.0,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 2.71,
+     "pecks": [
+      "w0",
+      "w1",
+      "w2",
+      "w3"
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Y sacó diez.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ],
+    "theo": [
+     3.5,
+     -6.0,
+     0
+    ],
+    "teacher": [
+     8,
+     2,
+     -30
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "tp",
+     "at": [
+      3.5,
+      -3.0,
+      0
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 2.71,
+     "hide": "w2"
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "sit",
+     "on": "desk2",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "unturkey",
+     "id": "tp",
+     "at": "w2"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "teacher",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w2",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "theo",
+      "teacher"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Todas las respuestas eran A.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "teacher": [
+     6.5,
+     1.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "face": "worried",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "teacher",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": "teacher",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "El maestro había copiado el examen de internet.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "teacher": [
+     6.5,
+     1.5,
+     -10
+    ],
+    "pacu": [
+     -4,
+     1,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "hold",
+     "item": "phone",
+     "at": 0
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "face": "terror",
+     "at": "w4"
+    },
+    {
+     "who": "pacu",
+     "do": "point",
+     "xy": [
+      6.5,
+      1.5
+     ],
+     "face": "sus",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "teacher",
+      "pacu"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Y puf.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "teacher": [
+     6.5,
+     1.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "turkey",
+     "id": "mp",
+     "at": "w1"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "mp",
+     "at": "teacher",
+     "style": "pigeon",
+     "scale": 0.42,
+     "z": 0.0,
+     "show": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "teacher",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Paloma.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -1.5,
+     1,
+     20
+    ],
+    "theo": [
+     -5,
+     1,
+     20
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "mp",
+     "at": [
+      6.5,
+      1.5,
+      -10
+     ],
+     "style": "pigeon",
+     "scale": 0.42,
+     "z": 0.0,
+     "pecks": [
+      "w0"
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "theo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Ahora Theo se sienta otra vez a mi lado.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ],
+    "theo": [
+     3.5,
+     -6.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "on": "desk1",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "sit",
+     "on": "desk2",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "wave",
+     "face": "happy",
+     "at": "w3"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "theo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Y el maestro vive en el parque, con mi tío.",
+   "set": "park",
+   "place": {},
+   "life": [
+    2,
+    1
+   ],
+   "turkeys": [
+    {
+     "id": "mp",
+     "at": [
+      -1.5,
+      1.5,
+      20
+     ],
+     "style": "pigeon",
+     "scale": 0.42,
+     "z": 0.0,
+     "pecks": [
+      "w2",
+      "w6"
+     ]
+    },
+    {
+     "id": "tio",
+     "at": [
+      1.8,
+      1.5,
+      -20
+     ],
+     "style": "pigeon",
+     "scale": 0.6,
+     "z": 0.0,
+     "pecks": [
+      "w4",
+      "w8"
+     ]
+    },
+    {
+     "id": "f0",
+     "at": [
+      -1.0,
+      -2.9,
+      -20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w0",
+      "w4"
+     ]
+    },
+    {
+     "id": "f1",
+     "at": [
+      -13.8,
+      -2.5,
+      60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w0",
+      "w3"
+     ]
+    },
+    {
+     "id": "f2",
+     "at": [
+      1.5,
+      -2.2,
+      -60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w2",
+      "w3"
+     ]
+    },
+    {
+     "id": "f3",
+     "at": [
+      -9.3,
+      -1.2,
+      20
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w0",
+      "w2"
+     ]
+    },
+    {
+     "id": "f4",
+     "at": [
+      -7.3,
+      -3.7,
+      60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w2",
+      "w2"
+     ]
+    },
+    {
+     "id": "f5",
+     "at": [
+      7.7,
+      -2.8,
+      -60
+     ],
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "pecks": [
+      "w1",
+      "w2"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 1.5,
+      "yaw": 0
+     },
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Dale like y suscríbete.",
+   "set": "baseplate",
+   "place": {
+    "pacu": [
+     -3,
+     1,
+     10
+    ],
+    "theo": [
+     3,
+     1,
+     -10
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "wave",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "theo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Y si copias este video, ya sabes lo que pasa.",
+   "set": "baseplate",
+   "place": {
+    "pacu": [
+     0,
+     1,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "point",
+     "xy": [
+      0,
+      20
+     ],
+     "face": "sus",
+     "at": "w1"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "face": "smug",
+     "at": "w6"
+    },
+    {
+     "who": "pacu",
+     "do": "turkey",
+     "id": "end",
+     "at": "w8"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "end",
+     "at": "pacu",
+     "style": "pigeon",
+     "scale": 0.35,
+     "z": 0.0,
+     "show": "w8",
+     "pecks": [
+      "w9"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w6",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w8-0.05",
+     "on": {
+      "x": 0,
+      "y": 1,
+      "yaw": 0
+     },
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  }
+ ]
+}

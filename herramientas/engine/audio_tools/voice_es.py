@@ -56,8 +56,9 @@ def main():
     os.makedirs(A, exist_ok=True)
     script = open(os.path.join(clip, "script.txt"), encoding="utf8").read().strip()
 
-    raw = os.path.join(A, "vo_raw.wav")
-    if not os.path.exists(raw):
+    have = [os.path.join(A, f) for f in sorted(os.listdir(A)) if f.startswith("vo_raw.")]
+    raw = have[0] if have else os.path.join(A, "vo_raw.wav")     # a recording (ElevenLabs, your own) always wins
+    if not have:
         from kokoro_onnx import Kokoro
         cache = os.path.join(os.path.expanduser("~"), ".cache", "kokoro")
         tts = Kokoro(os.path.join(cache, "kokoro-v1.0.onnx"), os.path.join(cache, "voices-v1.0.bin"))
@@ -69,7 +70,7 @@ def main():
             parts += [N.tidy(np.asarray(smp, np.float32), SR), gap]
         write(raw, np.concatenate(parts[:-1]), SR)
 
-    a = N.tidy(read(raw, SR), SR, 0.22)
+    a = read(raw, SR) if have else N.tidy(read(raw, SR), SR, 0.22)   # keep a recording's own pacing
     d0 = len(a) / SR
     tempo = min(1.25, max(1.0, d0 / target)) if target else 1.0
     tight = os.path.join(A, "_tight.wav")

@@ -99,3 +99,16 @@ Ideas para los próximos, en el mismo estilo:
 Música: por ahora tiene un fondo suave generado automáticamente. Para música real, bajá un tema instrumental de la
 Biblioteca de audio de YouTube, guardalo como `bounce/clips/mentira_hunde/audio/music.mp3` y corré
 `python3 make_video.py post mentira_hunde`.
+
+## Segundo video: "SI COPIAS, TE VUELVES PALOMA!!!"
+
+Carpeta: `videos/palomas/`. Son 66 s, con el guion y el audio de ElevenLabs que mandaste, usados tal cual (sin
+recortar pausas). Para este video:
+
+- **Escenario nuevo `classroom`:** un salón de clases con pizarrón "EXAMEN FINAL", 6 pupitres con hoja de examen
+  y lápiz, sillas (`"do": "sit", "on": "desk1".."desk6"`) y el escritorio del maestro. Queda guardado para
+  próximos videos (`herramientas/engine/bounce/render/setlib/classroom.py`).
+- **Palomas:** con el sistema de criaturas de la skill (`"style": "pigeon"`). Se usó el verbo `turkey` para el
+  "¡puf!" y `unturkey` para volver a ser persona.
+- **Tu propio audio:** si ponés tu grabación en `bounce/clips/<nombre>/audio/vo_raw.mp3`,
+  `python3 audio_tools/voice_es.py bounce/clips/<nombre>` la respeta y solo calcula el tiempo de cada palabra.
