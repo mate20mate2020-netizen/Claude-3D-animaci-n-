@@ -17,3 +17,10 @@
 - Objetos oscuros (ollas) cerca de cámara se ven como manchas: aclarar el color (#7a7a84) y alejar la cámara.
 - Personajes v2 ampliados: pata de palo, falda, delantal, banda tricolor, charreteras, barba, trenzas, sombrero de copa, brazos shrug/hold, escala para niños.
 - Sonido: monedas en "ganancias/rico", trombón triste en "Nada sirve", clink de centavo, brillo ascendente en la idea, golpe final en "Adams". Al sumar campanas con distinta duración, igualar largos (error de broadcast en numpy).
+
+## Short de fantasía "¿Y si Mbappé fuera rey de Francia?" (45 s, 24 planos, 7 sets)
+- Whisper escribe mal los nombres propios ("Kilian en Vape"): corregir las palabras en timeline.json y pasar años/números a cifras ("1789", "7-0") para los subtítulos.
+- Los sets van separados cientos de metros en X: ojo con los planos largos que miran a lo largo del eje, porque al fondo aparece otro set (el atardecer mostraba la calle de París). Hay que cerrar el horizonte con colinas o mirar hacia el otro lado.
+- Antes de un plano lateral, revisar que no haya filas de árboles entre la cámara y el personaje. En vertical 9:16 el campo horizontal es chico (~16° a cada lado con fov 54).
+- Personajes nuevos: corona, bicornio, tricornio, gorro frigio, peluca empolvada, pelo rapado y capa real con armiño. Las siluetas a contraluz salen con tinte casi negro en material.color.
+- Para un personaje real se usa una caricatura (rasgos generales, sin la cara real) y se marca "FICCIÓN" al final.
