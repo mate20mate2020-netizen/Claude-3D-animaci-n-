@@ -1,0 +1,18 @@
+{
+  "name": "pacu",
+  "role": "protagonista (avatar del usuario)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#F2F3F3",
+    "torso": "#F2F3F3",
+    "left_arm": "#F2F3F3",
+    "right_arm": "#F2F3F3",
+    "left_leg": "#F2F3F3",
+    "right_leg": "#F2F3F3"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [],
+  "shirt": null,
+  "pants": null,
+  "note": "hecho a mano con herramientas/make_pacu.py (no hace falta Roblox)"
+}
