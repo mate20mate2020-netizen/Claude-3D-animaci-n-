@@ -69,3 +69,22 @@ En este pueblo, si apagas la luz, aparece El Largo... pero nadie sabía su secre
 
 Monstruo: "PSX Horror Creature" por RunBun Studios (sketchfab.com/RunBunStudios), licencia CC BY 4.0
 ```
+
+## Efectos de sonido (Openverse / Freesound, en herramientas/engine/assets/sfx/openverse)
+
+| momento | sonido |
+|---|---|
+| aparece El Largo (gancho) | ov_sting_0 (golpe de terror) + ov_shriek_0 |
+| "Y apagó la luz." | ov_switch_0 (clic) + silencio |
+| "Luego escuché pasos..." | ov_creak_0 / ov_creak_1 (pasos que crujen) + ov_heartbeat_0 |
+| "Estaba en mi cuarto. Mirándome." | ov_sting_1 + ov_whoosh_dark_0 |
+| "Los dos gritamos" | ov_scream_0 (Pacu) + ov_scream_1 (El Largo) |
+| la persecución | ov_run_0 / ov_run_1 |
+| la lucecita | ov_hum_0 bajito |
+| el abrazo incómodo | ov_hug_0 |
+| cortes | ov_whoosh_dark_1 |
+
+Créditos extra para la descripción (sonidos CC BY):
+```
+Sonidos: "Horror Sting" por SilverIllusionist y "Zombie Monster Scream" por redafs (freesound.org), licencia CC BY
+```
