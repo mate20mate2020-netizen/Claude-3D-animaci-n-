@@ -41,12 +41,12 @@ B = [
     dict(set="school_front", look="night", life=[0, 0],
          place={"ben": [-3.0, 1.0, 30]},
          props=[dict(prop="lamp", name="luz", pos=[-5.5, -0.5, 0], scale=1.6)],
-         turkeys=[L("l0", [14, 0.0, 90], "walk:1.8", walk=[[0, 1.5, 0.0]], speed=6.0)],
-         frames=[FR("largo", 1.5, 0.0)],
+         turkeys=[L("l0", [7.5, -2.0, 90], "walk:1.8", walk=[[0, 1.5, 0.5]], speed=6.5)],
+         frames=[FR("largo", 1.5, 0.5)],
          do=[dict(who="ben", do="face", face="worried", at=0), dict(who="ben", do="look", turn=-60, at="w2"),
              dict(who="ben", do="shock", at="w7"), dict(who="ben", do="face", face="scream", at="w7")],
-         shots=[SH(0, "ben", "wide", "ground", -35, world_az=True, move="push", amount=0.45),
-                SH("w6", ["ben", "prop:largo"], "wide", "ground", 10, world_az=True, kick="w7")],
+         shots=[SH(0, ["ben", "prop:largo"], "medium", "chest", 0, world_az=True, move="push", amount=0.45),
+                SH("w6", "prop:largo", "medium", "chest", 15, world_az=True, punch="w7")],
          sfx=[OV("sting_0", 0, 0.7), OV("shriek_0", "w7", 0.6)]),
     # 1 twice my dad's size, arms like sticks
     dict(set="driveway", look="night", life=[0, 0], place={"dad": [-2.6, 1.5, 30]},
@@ -124,7 +124,7 @@ B = [
     dict(NIGHT_ROOM, place={"pacu": [-3.5, 1.5, 30]}, turkeys=[L("l17", [2.5, -4.0, 60], "stand")],
          frames=[FR("largo", 2.5, -4.0)],
          do=[dict(who="pacu", do="shock", at="w1")],
-         shots=[SH(0, ["pacu", "prop:largo"], "wide", "chest", 0, world_az=True)], sfx=[OV("sting_1", 0, 0.6)]),
+         shots=[SH(0, ["pacu", "prop:largo"], "medium", "chest", 20, world_az=True)], sfx=[OV("sting_1", 0, 0.6)]),
     # 18 looking at me
     dict(NIGHT_ROOM, turkeys=[L("l18", [2.5, -4.0, 60], "stand")],
          frames=[FR("cara", 2.5, -3.6, z=7.0, h=3.4, w=3.0)],
@@ -133,7 +133,7 @@ B = [
     dict(NIGHT_ROOM, place={"pacu": [-3.5, 1.5, 30]}, turkeys=[L("l19", [2.5, -4.0, 70], "reach")],
          frames=[FR("largo", 2.0, -4.0, w=6.0)],
          do=[dict(who="pacu", do="face", face="terror", at=0)],
-         shots=[SH(0, "prop:largo", "medium", "chest", 40)]),
+         shots=[SH(0, "prop:largo", "medium", "chest", -45)]),
     # 20 I screamed
     dict(NIGHT_ROOM, place={"pacu": [-3.5, 1.5, 30]},
          do=[dict(who="pacu", do="shock", at=0), dict(who="pacu", do="face", face="scream", at=0)],
@@ -146,7 +146,7 @@ B = [
     dict(NIGHT_ROOM, place={"pacu": [-3.5, 1.5, 30]}, turkeys=[L("l22", [2.5, -4.0, 60], "scream")],
          frames=[FR("largo", 2.5, -4.0, w=6.0)],
          do=[dict(who="pacu", do="face", face="scream", at=0)],
-         shots=[SH(0, ["pacu", "prop:largo"], "wide", "chest", 0, world_az=True)],
+         shots=[SH(0, ["pacu", "prop:largo"], "medium", "chest", 20, world_az=True)],
          sfx=[OV("scream_0", 0, 0.45), OV("scream_1", 0.15, 0.45)]),
     # 23 I ran through the whole house, and he ran after me
     dict(NIGHT_DINE, place={"pacu": [-13, 2.0, -90]},
@@ -173,7 +173,8 @@ B = [
          shots=[SH(0, "pacu", "wide", "chest", 0, world_az=True)]),
     # 28 he was chasing my room's night light
     dict(NIGHT_ROOM, props=[LUZ(*LUZ_POS)], turkeys=[L("l28", [-0.5, -2.5, -120], "walk", walk=[[0, SIT_POS[0], SIT_POS[1]]], speed=2.5)],
-         shots=[SH(0, "prop:lucecita", "medium", "chest", -20), SH("w3", "prop:lucecita", "close", "ground", 10)],
+         frames=[FR("largo", SIT_POS[0], SIT_POS[1])],
+         shots=[SH(0, "prop:lucecita", "medium", "chest", -20), SH("w3", ["prop:largo", "prop:lucecita"], "medium", "chest", 10)],
          sfx=[OV("hum_0", 0, 0.3)]),
     # 29 he sat down next to it
     dict(NIGHT_ROOM, props=[LUZ(*LUZ_POS)],
@@ -221,7 +222,7 @@ B = [
                   L("l36b", [0.0, -1.1, 0], "hug", show="w5")],
          frames=[FR("largo", 0.0, -2.0, h=10.5, w=5.0)],
          do=[dict(who="pacu", do="face", face="shock", at="w5")],
-         shots=[SH(0, ["pacu", "prop:largo"], "wide", "chest", 0, world_az=True), SH("w5", "pacu", "medium", "chest", 15)],
+         shots=[SH(0, ["pacu", "prop:largo"], "medium", "chest", 15, world_az=True), SH("w5", "pacu", "medium", "chest", 15)],
          sfx=[OV("hug_0", "w6", 0.6)]),
     # 37 with those arms
     dict(NIGHT_ROOM, place={"pacu": [0.0, 1.2, 0]}, turkeys=[L("l37", [0.0, -1.1, 0], "hug")],
