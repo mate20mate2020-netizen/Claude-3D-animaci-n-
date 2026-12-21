@@ -1,0 +1,914 @@
+{
+ "duration": 49.203,
+ "lines": [
+  {
+   "id": "hook1",
+   "text": "En mil novecientos cuarenta y tres, un matemático miró un avión lleno de agujeros de bala...",
+   "start": 0.4,
+   "end": 4.574,
+   "words": [
+    {
+     "w": "En",
+     "s": 0.4,
+     "e": 0.558
+    },
+    {
+     "w": "mil",
+     "s": 0.558,
+     "e": 0.755
+    },
+    {
+     "w": "novecientos",
+     "s": 0.755,
+     "e": 1.267
+    },
+    {
+     "w": "cuarenta",
+     "s": 1.267,
+     "e": 1.662
+    },
+    {
+     "w": "y",
+     "s": 1.662,
+     "e": 1.78
+    },
+    {
+     "w": "tres,",
+     "s": 1.78,
+     "e": 2.017
+    },
+    {
+     "w": "un",
+     "s": 2.017,
+     "e": 2.174
+    },
+    {
+     "w": "matemático",
+     "s": 2.174,
+     "e": 2.647
+    },
+    {
+     "w": "miró",
+     "s": 2.647,
+     "e": 2.884
+    },
+    {
+     "w": "un",
+     "s": 2.884,
+     "e": 3.042
+    },
+    {
+     "w": "avión",
+     "s": 3.042,
+     "e": 3.318
+    },
+    {
+     "w": "lleno",
+     "s": 3.318,
+     "e": 3.594
+    },
+    {
+     "w": "de",
+     "s": 3.594,
+     "e": 3.751
+    },
+    {
+     "w": "agujeros",
+     "s": 3.751,
+     "e": 4.146
+    },
+    {
+     "w": "de",
+     "s": 4.146,
+     "e": 4.303
+    },
+    {
+     "w": "bala...",
+     "s": 4.303,
+     "e": 4.54
+    }
+   ],
+   "asr": "En 1943, un matemático miró un avión lleno de agujeros de bala."
+  },
+  {
+   "id": "hook2",
+   "text": "y pidió blindarlo justo donde no había ninguno.",
+   "start": 4.674,
+   "end": 6.877,
+   "words": [
+    {
+     "w": "y",
+     "s": 4.674,
+     "e": 4.787
+    },
+    {
+     "w": "pidió",
+     "s": 4.787,
+     "e": 5.052
+    },
+    {
+     "w": "blindarlo",
+     "s": 5.052,
+     "e": 5.468
+    },
+    {
+     "w": "justo",
+     "s": 5.468,
+     "e": 5.733
+    },
+    {
+     "w": "donde",
+     "s": 5.733,
+     "e": 5.997
+    },
+    {
+     "w": "no",
+     "s": 5.997,
+     "e": 6.149
+    },
+    {
+     "w": "había",
+     "s": 6.149,
+     "e": 6.413
+    },
+    {
+     "w": "ninguno.",
+     "s": 6.413,
+     "e": 6.754
+    }
+   ],
+   "asr": "y pidió blindarlo justo donde no había ninguno."
+  },
+  {
+   "id": "setup1",
+   "text": "Se llamaba Abraham Wald. Era la Segunda Guerra Mundial, y los bombarderos volvían acribillados.",
+   "start": 7.227,
+   "end": 12.244,
+   "words": [
+    {
+     "w": "Se",
+     "s": 7.227,
+     "e": 7.406
+    },
+    {
+     "w": "llamaba",
+     "s": 7.406,
+     "e": 7.81
+    },
+    {
+     "w": "Abraham",
+     "s": 7.81,
+     "e": 8.213
+    },
+    {
+     "w": "Wald.",
+     "s": 8.213,
+     "e": 8.483
+    },
+    {
+     "w": "Era",
+     "s": 8.483,
+     "e": 8.707
+    },
+    {
+     "w": "la",
+     "s": 8.707,
+     "e": 8.886
+    },
+    {
+     "w": "Segunda",
+     "s": 8.886,
+     "e": 9.29
+    },
+    {
+     "w": "Guerra",
+     "s": 9.29,
+     "e": 9.649
+    },
+    {
+     "w": "Mundial,",
+     "s": 9.649,
+     "e": 10.053
+    },
+    {
+     "w": "y",
+     "s": 10.053,
+     "e": 10.187
+    },
+    {
+     "w": "los",
+     "s": 10.187,
+     "e": 10.412
+    },
+    {
+     "w": "bombarderos",
+     "s": 10.412,
+     "e": 10.995
+    },
+    {
+     "w": "volvían",
+     "s": 10.995,
+     "e": 11.399
+    },
+    {
+     "w": "acribillados.",
+     "s": 11.399,
+     "e": 12.027
+    }
+   ],
+   "asr": "Se llamaba Abraham Bald, era la Segunda Guerra Mundial y los bombarderos volvían acribillados."
+  },
+  {
+   "id": "setup2",
+   "text": "Pero el blindaje pesa muchísimo, así que solo se podía poner en algunas partes.",
+   "start": 12.494,
+   "end": 16.377,
+   "words": [
+    {
+     "w": "Pero",
+     "s": 12.494,
+     "e": 12.729
+    },
+    {
+     "w": "el",
+     "s": 12.729,
+     "e": 12.885
+    },
+    {
+     "w": "blindaje",
+     "s": 12.885,
+     "e": 13.276
+    },
+    {
+     "w": "pesa",
+     "s": 13.276,
+     "e": 13.511
+    },
+    {
+     "w": "muchísimo,",
+     "s": 13.511,
+     "e": 13.942
+    },
+    {
+     "w": "así",
+     "s": 13.942,
+     "e": 14.137
+    },
+    {
+     "w": "que",
+     "s": 14.137,
+     "e": 14.333
+    },
+    {
+     "w": "solo",
+     "s": 14.333,
+     "e": 14.568
+    },
+    {
+     "w": "se",
+     "s": 14.568,
+     "e": 14.724
+    },
+    {
+     "w": "podía",
+     "s": 14.724,
+     "e": 14.998
+    },
+    {
+     "w": "poner",
+     "s": 14.998,
+     "e": 15.272
+    },
+    {
+     "w": "en",
+     "s": 15.272,
+     "e": 15.429
+    },
+    {
+     "w": "algunas",
+     "s": 15.429,
+     "e": 15.781
+    },
+    {
+     "w": "partes.",
+     "s": 15.781,
+     "e": 16.094
+    }
+   ],
+   "asr": "pero el blindaje pesa muchísimo, así que sólo se podía poner en algunas partes."
+  },
+  {
+   "id": "mock1",
+   "text": "Un oficial señaló las alas, llenas de agujeros.",
+   "start": 16.677,
+   "end": 19.237,
+   "words": [
+    {
+     "w": "Un",
+     "s": 16.677,
+     "e": 16.852
+    },
+    {
+     "w": "oficial",
+     "s": 16.852,
+     "e": 17.246
+    },
+    {
+     "w": "señaló",
+     "s": 17.246,
+     "e": 17.595
+    },
+    {
+     "w": "las",
+     "s": 17.595,
+     "e": 17.814
+    },
+    {
+     "w": "alas,",
+     "s": 17.814,
+     "e": 18.076
+    },
+    {
+     "w": "llenas",
+     "s": 18.076,
+     "e": 18.426
+    },
+    {
+     "w": "de",
+     "s": 18.426,
+     "e": 18.6
+    },
+    {
+     "w": "agujeros.",
+     "s": 18.6,
+     "e": 19.037
+    }
+   ],
+   "asr": "Un oficial señaló las alas, llenas de agujeros."
+  },
+  {
+   "id": "mock2",
+   "text": "¡Es obvio, profesor! ¡Blindamos acá!",
+   "start": 19.387,
+   "end": 21.245,
+   "words": [
+    {
+     "w": "¡Es",
+     "s": 19.387,
+     "e": 19.568
+    },
+    {
+     "w": "obvio,",
+     "s": 19.568,
+     "e": 19.886
+    },
+    {
+     "w": "profesor!",
+     "s": 19.886,
+     "e": 20.34
+    },
+    {
+     "w": "¡Blindamos",
+     "s": 20.34,
+     "e": 20.84
+    },
+    {
+     "w": "acá!",
+     "s": 20.84,
+     "e": 21.067
+    }
+   ],
+   "asr": "Es obvio, profesor. Blindamos acá."
+  },
+  {
+   "id": "no1",
+   "text": "Y Wald dijo: ¡no!",
+   "start": 21.445,
+   "end": 22.729,
+   "words": [
+    {
+     "w": "Y",
+     "s": 21.445,
+     "e": 21.622
+    },
+    {
+     "w": "Wald",
+     "s": 21.622,
+     "e": 21.976
+    },
+    {
+     "w": "dijo:",
+     "s": 21.976,
+     "e": 22.33
+    },
+    {
+     "w": "¡no!",
+     "s": 22.33,
+     "e": 22.565
+    }
+   ],
+   "asr": "Y Val dijo, ¡No!"
+  },
+  {
+   "id": "tail",
+   "text": "¿Y la cola? ¡Tampoco!",
+   "start": 22.979,
+   "end": 24.271,
+   "words": [
+    {
+     "w": "¿Y",
+     "s": 22.979,
+     "e": 23.11
+    },
+    {
+     "w": "la",
+     "s": 23.11,
+     "e": 23.284
+    },
+    {
+     "w": "cola?",
+     "s": 23.284,
+     "e": 23.546
+    },
+    {
+     "w": "¡Tampoco!",
+     "s": 23.546,
+     "e": 23.939
+    }
+   ],
+   "asr": "y la cola, tampoco."
+  },
+  {
+   "id": "fus",
+   "text": "¿Y el fuselaje? ¡Menos!",
+   "start": 24.471,
+   "end": 25.913,
+   "words": [
+    {
+     "w": "¿Y",
+     "s": 24.471,
+     "e": 24.611
+    },
+    {
+     "w": "el",
+     "s": 24.611,
+     "e": 24.798
+    },
+    {
+     "w": "fuselaje?",
+     "s": 24.798,
+     "e": 25.265
+    },
+    {
+     "w": "¡Menos!",
+     "s": 25.265,
+     "e": 25.591
+    }
+   ],
+   "asr": "y el fuselaje menos."
+  },
+  {
+   "id": "eng1",
+   "text": "Wald señaló los motores. Casi no tenían agujeros. Acá.",
+   "start": 26.163,
+   "end": 29.578,
+   "words": [
+    {
+     "w": "Wald",
+     "s": 26.163,
+     "e": 26.496
+    },
+    {
+     "w": "señaló",
+     "s": 26.496,
+     "e": 26.939
+    },
+    {
+     "w": "los",
+     "s": 26.939,
+     "e": 27.216
+    },
+    {
+     "w": "motores.",
+     "s": 27.216,
+     "e": 27.715
+    },
+    {
+     "w": "Casi",
+     "s": 27.715,
+     "e": 28.047
+    },
+    {
+     "w": "no",
+     "s": 28.047,
+     "e": 28.269
+    },
+    {
+     "w": "tenían",
+     "s": 28.269,
+     "e": 28.712
+    },
+    {
+     "w": "agujeros.",
+     "s": 28.712,
+     "e": 29.266
+    },
+    {
+     "w": "Acá.",
+     "s": 29.266,
+     "e": 29.543
+    }
+   ],
+   "asr": "Val señaló los motores. Casi no tenían agujeros. Acá..."
+  },
+  {
+   "id": "laugh",
+   "text": "El oficial se rió: ¡Pero si ahí casi no les pegan!",
+   "start": 29.778,
+   "end": 32.492,
+   "words": [
+    {
+     "w": "El",
+     "s": 29.778,
+     "e": 29.951
+    },
+    {
+     "w": "oficial",
+     "s": 29.951,
+     "e": 30.342
+    },
+    {
+     "w": "se",
+     "s": 30.342,
+     "e": 30.515
+    },
+    {
+     "w": "rió:",
+     "s": 30.515,
+     "e": 30.732
+    },
+    {
+     "w": "¡Pero",
+     "s": 30.732,
+     "e": 30.993
+    },
+    {
+     "w": "si",
+     "s": 30.993,
+     "e": 31.166
+    },
+    {
+     "w": "ahí",
+     "s": 31.166,
+     "e": 31.383
+    },
+    {
+     "w": "casi",
+     "s": 31.383,
+     "e": 31.643
+    },
+    {
+     "w": "no",
+     "s": 31.643,
+     "e": 31.817
+    },
+    {
+     "w": "les",
+     "s": 31.817,
+     "e": 32.034
+    },
+    {
+     "w": "pegan!",
+     "s": 32.034,
+     "e": 32.338
+    }
+   ],
+   "asr": "El oficial se rió, pero si hay casi no les pegan."
+  },
+  {
+   "id": "mira",
+   "text": "Mirá.",
+   "start": 32.892,
+   "end": 33.245,
+   "words": [
+    {
+     "w": "Mirá.",
+     "s": 32.892,
+     "e": 33.052
+    }
+   ],
+   "asr": "Mira."
+  },
+  {
+   "id": "hosp1",
+   "text": "Es como un hospital: ves un montón de gente con heridas en las piernas, y casi nadie con heridas en el corazón.",
+   "start": 33.395,
+   "end": 38.829,
+   "words": [
+    {
+     "w": "Es",
+     "s": 33.395,
+     "e": 33.553
+    },
+    {
+     "w": "como",
+     "s": 33.553,
+     "e": 33.79
+    },
+    {
+     "w": "un",
+     "s": 33.79,
+     "e": 33.948
+    },
+    {
+     "w": "hospital:",
+     "s": 33.948,
+     "e": 34.344
+    },
+    {
+     "w": "ves",
+     "s": 34.344,
+     "e": 34.542
+    },
+    {
+     "w": "un",
+     "s": 34.542,
+     "e": 34.7
+    },
+    {
+     "w": "montón",
+     "s": 34.7,
+     "e": 35.016
+    },
+    {
+     "w": "de",
+     "s": 35.016,
+     "e": 35.174
+    },
+    {
+     "w": "gente",
+     "s": 35.174,
+     "e": 35.451
+    },
+    {
+     "w": "con",
+     "s": 35.451,
+     "e": 35.649
+    },
+    {
+     "w": "heridas",
+     "s": 35.649,
+     "e": 36.005
+    },
+    {
+     "w": "en",
+     "s": 36.005,
+     "e": 36.163
+    },
+    {
+     "w": "las",
+     "s": 36.163,
+     "e": 36.36
+    },
+    {
+     "w": "piernas,",
+     "s": 36.36,
+     "e": 36.716
+    },
+    {
+     "w": "y",
+     "s": 36.716,
+     "e": 36.835
+    },
+    {
+     "w": "casi",
+     "s": 36.835,
+     "e": 37.072
+    },
+    {
+     "w": "nadie",
+     "s": 37.072,
+     "e": 37.349
+    },
+    {
+     "w": "con",
+     "s": 37.349,
+     "e": 37.547
+    },
+    {
+     "w": "heridas",
+     "s": 37.547,
+     "e": 37.903
+    },
+    {
+     "w": "en",
+     "s": 37.903,
+     "e": 38.061
+    },
+    {
+     "w": "el",
+     "s": 38.061,
+     "e": 38.219
+    },
+    {
+     "w": "corazón.",
+     "s": 38.219,
+     "e": 38.575
+    }
+   ],
+   "asr": "Es como un hospital, ves un montón de gente con heridas en las piernas y casi nadie con heridas en el corazón."
+  },
+  {
+   "id": "hosp2",
+   "text": "No es que al corazón no le peguen. Es que esos no llegan al hospital.",
+   "start": 39.029,
+   "end": 42.424,
+   "words": [
+    {
+     "w": "No",
+     "s": 39.029,
+     "e": 39.174
+    },
+    {
+     "w": "es",
+     "s": 39.174,
+     "e": 39.32
+    },
+    {
+     "w": "que",
+     "s": 39.32,
+     "e": 39.502
+    },
+    {
+     "w": "al",
+     "s": 39.502,
+     "e": 39.647
+    },
+    {
+     "w": "corazón",
+     "s": 39.647,
+     "e": 39.975
+    },
+    {
+     "w": "no",
+     "s": 39.975,
+     "e": 40.12
+    },
+    {
+     "w": "le",
+     "s": 40.12,
+     "e": 40.266
+    },
+    {
+     "w": "peguen.",
+     "s": 40.266,
+     "e": 40.557
+    },
+    {
+     "w": "Es",
+     "s": 40.557,
+     "e": 40.702
+    },
+    {
+     "w": "que",
+     "s": 40.702,
+     "e": 40.884
+    },
+    {
+     "w": "esos",
+     "s": 40.884,
+     "e": 41.103
+    },
+    {
+     "w": "no",
+     "s": 41.103,
+     "e": 41.248
+    },
+    {
+     "w": "llegan",
+     "s": 41.248,
+     "e": 41.539
+    },
+    {
+     "w": "al",
+     "s": 41.539,
+     "e": 41.685
+    },
+    {
+     "w": "hospital.",
+     "s": 41.685,
+     "e": 42.049
+    }
+   ],
+   "asr": "No es que al corazón no le peguen, es que esos no llegan al hospital."
+  },
+  {
+   "id": "rev1",
+   "text": "Wald solo estaba viendo los aviones que habían vuelto.",
+   "start": 42.724,
+   "end": 45.119,
+   "words": [
+    {
+     "w": "Wald",
+     "s": 42.724,
+     "e": 42.942
+    },
+    {
+     "w": "solo",
+     "s": 42.942,
+     "e": 43.159
+    },
+    {
+     "w": "estaba",
+     "s": 43.159,
+     "e": 43.448
+    },
+    {
+     "w": "viendo",
+     "s": 43.448,
+     "e": 43.738
+    },
+    {
+     "w": "los",
+     "s": 43.738,
+     "e": 43.919
+    },
+    {
+     "w": "aviones",
+     "s": 43.919,
+     "e": 44.244
+    },
+    {
+     "w": "que",
+     "s": 44.244,
+     "e": 44.425
+    },
+    {
+     "w": "habían",
+     "s": 44.425,
+     "e": 44.715
+    },
+    {
+     "w": "vuelto.",
+     "s": 44.715,
+     "e": 45.004
+    }
+   ],
+   "asr": "Balth sólo estaba viendo los aviones que habían vuelto."
+  },
+  {
+   "id": "rev2",
+   "text": "Los que recibían balas en el motor... nunca volvieron.",
+   "start": 45.419,
+   "end": 48.103,
+   "words": [
+    {
+     "w": "Los",
+     "s": 45.419,
+     "e": 45.627
+    },
+    {
+     "w": "que",
+     "s": 45.627,
+     "e": 45.835
+    },
+    {
+     "w": "recibían",
+     "s": 45.835,
+     "e": 46.252
+    },
+    {
+     "w": "balas",
+     "s": 46.252,
+     "e": 46.544
+    },
+    {
+     "w": "en",
+     "s": 46.544,
+     "e": 46.71
+    },
+    {
+     "w": "el",
+     "s": 46.71,
+     "e": 46.877
+    },
+    {
+     "w": "motor...",
+     "s": 46.877,
+     "e": 47.169
+    },
+    {
+     "w": "nunca",
+     "s": 47.169,
+     "e": 47.46
+    },
+    {
+     "w": "volvieron.",
+     "s": 47.46,
+     "e": 47.919
+    }
+   ],
+   "asr": "los que recibían balas en el motor nunca volvieron."
+  }
+ ]
+}

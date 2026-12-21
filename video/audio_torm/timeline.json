@@ -1,0 +1,177 @@
+{
+ "duration": 10.674,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "En mil ochocientos cincuenta y nueve, un telegrafista desconectó la batería.",
+   "start": 0.25,
+   "end": 3.776,
+   "words": [
+    {
+     "w": "En",
+     "s": 0.25,
+     "e": 0.413
+    },
+    {
+     "w": "mil",
+     "s": 0.413,
+     "e": 0.616
+    },
+    {
+     "w": "ochocientos",
+     "s": 0.616,
+     "e": 1.145
+    },
+    {
+     "w": "cincuenta",
+     "s": 1.145,
+     "e": 1.593
+    },
+    {
+     "w": "y",
+     "s": 1.593,
+     "e": 1.715
+    },
+    {
+     "w": "nueve,",
+     "s": 1.715,
+     "e": 2.0
+    },
+    {
+     "w": "un",
+     "s": 2.0,
+     "e": 2.163
+    },
+    {
+     "w": "telegrafista",
+     "s": 2.163,
+     "e": 2.733
+    },
+    {
+     "w": "desconectó",
+     "s": 2.733,
+     "e": 3.221
+    },
+    {
+     "w": "la",
+     "s": 3.221,
+     "e": 3.384
+    },
+    {
+     "w": "batería.",
+     "s": 3.384,
+     "e": 3.75
+    }
+   ],
+   "asr": "En 1859 un telegrafista desconectó la batería."
+  },
+  {
+   "id": "l02",
+   "text": "Y el telégrafo... siguió escribiendo solo.",
+   "start": 4.026,
+   "end": 6.049,
+   "words": [
+    {
+     "w": "Y",
+     "s": 4.026,
+     "e": 4.151
+    },
+    {
+     "w": "el",
+     "s": 4.151,
+     "e": 4.318
+    },
+    {
+     "w": "telégrafo...",
+     "s": 4.318,
+     "e": 4.778
+    },
+    {
+     "w": "siguió",
+     "s": 4.778,
+     "e": 5.112
+    },
+    {
+     "w": "escribiendo",
+     "s": 5.112,
+     "e": 5.655
+    },
+    {
+     "w": "solo.",
+     "s": 5.655,
+     "e": 5.906
+    }
+   ],
+   "asr": "Y el telégrafo siguió escribiendo solo."
+  },
+  {
+   "id": "l03",
+   "text": "Lo alimentaba el cielo: una tormenta solar, con auroras hasta el Caribe.",
+   "start": 6.349,
+   "end": 9.674,
+   "words": [
+    {
+     "w": "Lo",
+     "s": 6.349,
+     "e": 6.507
+    },
+    {
+     "w": "alimentaba",
+     "s": 6.507,
+     "e": 6.981
+    },
+    {
+     "w": "el",
+     "s": 6.981,
+     "e": 7.139
+    },
+    {
+     "w": "cielo:",
+     "s": 7.139,
+     "e": 7.416
+    },
+    {
+     "w": "una",
+     "s": 7.416,
+     "e": 7.613
+    },
+    {
+     "w": "tormenta",
+     "s": 7.613,
+     "e": 8.009
+    },
+    {
+     "w": "solar,",
+     "s": 8.009,
+     "e": 8.285
+    },
+    {
+     "w": "con",
+     "s": 8.285,
+     "e": 8.483
+    },
+    {
+     "w": "auroras",
+     "s": 8.483,
+     "e": 8.838
+    },
+    {
+     "w": "hasta",
+     "s": 8.838,
+     "e": 9.115
+    },
+    {
+     "w": "el",
+     "s": 9.115,
+     "e": 9.273
+    },
+    {
+     "w": "Caribe.",
+     "s": 9.273,
+     "e": 9.589
+    }
+   ],
+   "asr": "Lo alimentaba el cielo, una tormenta solar, con auroras hasta el caribe."
+  }
+ ]
+}

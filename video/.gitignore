@@ -1,0 +1,10 @@
+node_modules/
+frames/
+audio/*.wav
+!audio/voice.wav
+frames10/
+frames_pisa/
+frames_tamp/
+frames_torm/
+frames_chic/
+frames_mbap/
