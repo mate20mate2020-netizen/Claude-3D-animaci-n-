@@ -293,12 +293,14 @@ def largo(k, opts):
         r.translation = m.translation
         pb.matrix = r
         bpy.context.view_layer.update()
-    for ms in mesh.data.materials:                  # a touch of cold glow: pure black vanishes at night
-        if ms and ms.use_nodes:
-            bs = ms.node_tree.nodes.get("Principled BSDF")
-            if bs and "Emission Strength" in bs.inputs:
-                bs.inputs["Emission Color"].default_value = (0.18, 0.2, 0.26, 1)
-                bs.inputs["Emission Strength"].default_value = 0.35
+    for ms in mesh.data.materials:                  # its own texture (black body, white mask), lit a little by
+        if ms and ms.use_nodes:                     # itself so it still reads at night
+            nt = ms.node_tree
+            bs = nt.nodes.get("Principled BSDF")
+            tex = next((n for n in nt.nodes if n.type == "TEX_IMAGE"), None)
+            if bs and tex and "Emission Strength" in bs.inputs:
+                nt.links.new(tex.outputs["Color"], bs.inputs["Emission Color"])
+                bs.inputs["Emission Strength"].default_value = 0.25
     if pose == "lie":
         top.rotation_euler = (0, 0, math.radians(90))                   # on its side, face to the camera
     bpy.context.view_layer.update()
