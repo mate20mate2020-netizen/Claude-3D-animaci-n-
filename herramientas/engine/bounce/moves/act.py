@@ -465,6 +465,28 @@ def _wave_layer(a, t0, t1, segs, chans, bounce=0.15, ramp_fr=2.0):
     a.layer(fn)
 
 
+_STEP = {"lleg.swing": 22, "rleg.swing": -22}
+DANCES = {        # kind: (base pose, {channel: amplitude}, {channel: phase in frames})
+    "dance_pump": ({"arms.swing": (100, 100), "arms.raise": (0, 0), "head.nod": -4},
+                   dict(_STEP, **{"larm.swing": 58, "rarm.swing": -58, "torso.roll": 9, "head.tilt": -9}), {}),
+    "dance_floss": ({"arms.swing": (12, 12), "arms.raise": (14, 14)},
+                    {"larm.raise": 40, "rarm.raise": -40, "torso.roll": 13, "torso.twist": 12, "head.tilt": -10,
+                     "lleg.raise": 10, "rleg.raise": -10}, {"torso.twist": 2.0}),
+    "dance_disco": ({"rarm.swing": 95, "rarm.raise": 10, "larm.raise": 28, "larm.twist": 22, "head.nod": -6},
+                    dict(_STEP, **{"rarm.swing": 66, "rarm.raise": -26, "torso.roll": -8, "torso.twist": 14, "head.turn": 16}), {}),
+    "dance_up": ({"arms.swing": (165, 165), "arms.raise": (-22, -22), "head.nod": -8},
+                 dict(_STEP, **{"torso.roll": 13, "larm.raise": 24, "rarm.raise": -24, "head.tilt": 8}), {}),
+    "dance_bad": ({"larm.swing": 150, "rarm.swing": 20, "rarm.raise": 50, "head.tilt": 14},
+                  {"larm.swing": 75, "rarm.raise": 46, "torso.roll": 20, "torso.pitch": 14, "head.tilt": 22, "lleg.swing": 48,
+                   "rleg.raise": -24}, {"torso.pitch": 3.0, "rleg.raise": 4.0, "rarm.raise": 2.0}),
+    "dance_tired": ({"arms.swing": (24, 24), "torso.pitch": 14, "head.nod": 16},
+                    {"larm.swing": 16, "rarm.swing": -16, "torso.roll": 5, "lleg.swing": 10, "rleg.swing": -10}, {}),
+    "dance_feet": (None, dict(_STEP, **{"torso.roll": 6, "head.tilt": -6}), {}),
+    "shake": (None, {"lleg.swing": 9, "rleg.swing": -9, "lleg.raise": 5, "torso.roll": 2.5}, {}),       # knees giving way
+    "foot": (None, {"rleg.raise": 16, "rleg.swing": 8}, {}),
+}
+
+
 def loop(a, t0, t1, kind="scrub", scene=None):
     """Loops (0Il f1-46, f171-200; wQ f89-111). The base pose is keyed with pose() at t0 (sprung); the cycle is an
     exact, unsprung trapezoid-wave layer (STYLE 3 'Loops') from t0+2 fr to t1, so every extreme is a 2-3 fr
@@ -508,6 +530,24 @@ def loop(a, t0, t1, kind="scrub", scene=None):
         segs = [(1.0, 1.5, 0.8), (-1.0, 2.0, 1.2)]
         ch = {"larm.twist": (16, 0), "rarm.twist": (16, 0), "head.tilt": (3, 1.0)}
         _wave_layer(a, t0 + 2 * F, t1, segs, ch, bounce=0.1, ramp_fr=1.0)
+        return t1
+    if kind.startswith("dance") or kind in ("foot", "shake"):       # everyone in the dancing town (2026-12-22)
+        base, ch, ph = DANCES[kind]
+        if base is not None:
+            pose(a, t0, base, dip=False)
+        h = 5.5 + 0.35 * (sum(ord(c) for c in a.name) % 3)        # frames per half beat, a little different per person
+        h = 1.6 if kind == "shake" else h
+        off = (sum(ord(c) for c in a.name) * 7) % 11
+        segs = [(1.0, h * 0.6, h * 0.4), (-1.0, h * 0.6, h * 0.4)]
+        _wave_layer(a, t0 if base is None else t0 + F, t1, segs, {c: (v, off + ph.get(c, 0)) for c, v in ch.items()}, bounce=0.12)
+        amp = {"foot": 0.0, "shake": 0.0, "dance_feet": 0.12, "dance_tired": 0.08}.get(kind, 0.32)
+        if amp:
+            @a.layer
+            def _bounce(actor, t):
+                if t <= t0 or t >= t1:
+                    return {}
+                e = min(1.0, (t - t0) / 0.1, (t1 - t) / 0.1)
+                return {"root.z": amp * e * abs(math.sin(math.pi * ((t - t0) / F - off) / h))}
         return t1
     if kind == "tantrum":
         pose(a, t0, {"arms.raise": (-60, -60), "arms.swing": (170, 170), "arms.twist": (0, 0), "head.nod": -12},

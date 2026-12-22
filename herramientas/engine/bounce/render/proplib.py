@@ -663,13 +663,158 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+def void_hole(k):
+    """The floor torn open: jagged black mouth (radius ~2) with a violet glow deep inside and broken slabs round it."""
+    rng = random.Random(4)
+    n = 22
+    rad = [2.0 * rng.uniform(0.84, 1.16) for _ in range(n)]
+    for j, (f, col, em) in enumerate(((1.0, "#3a2a4d", 0.0), (0.86, "#21152f", 0.0), (0.68, "#120a1f", 0.0), (0.44, "#070410", 0.0))):
+        me = bpy.data.meshes.new("void")
+        vs = [(0, 0, 0)] + [(rad[i] * f * math.cos(2 * math.pi * i / n), rad[i] * f * math.sin(2 * math.pi * i / n), 0) for i in range(n)]
+        me.from_pydata(vs, [], [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)])
+        me.materials.append(S.emit_mat("void%d" % j, col, 0.8))
+        ob = bpy.data.objects.new("void", me)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.parent = k.root
+        ob.location = (0, 0, 0.012 * j)
+        ob.visible_shadow = False
+    for i in range(18):                                   # slabs of the pavement, tipped up around the edge
+        a = 2 * math.pi * i / 18 + rng.uniform(-0.1, 0.1)
+        r = 2.12 + rng.uniform(-0.05, 0.2)
+        k.box((rng.uniform(0.5, 0.9), rng.uniform(0.35, 0.6), 0.2), (r * math.cos(a), r * math.sin(a), 0.1),
+              rng.choice(("#d9c7b8", "#b9a596", "#8f7d72")), rot=(rng.uniform(-22, 22), rng.uniform(-22, 22), math.degrees(a) + 90), rough=0.85)
+    for i in range(7):                                    # cracks running away from it
+        a = 2 * math.pi * i / 7 + 0.3
+        x, y = 2.1 * math.cos(a), 2.1 * math.sin(a)
+        for s_ in range(3):
+            L = 0.8 - 0.15 * s_
+            a2 = a + rng.uniform(-0.5, 0.5)
+            k.box((L, 0.13 - 0.03 * s_, 0.02), (x + L / 2 * math.cos(a2), y + L / 2 * math.sin(a2), 0.0), "#1b1224", rot=(0, 0, math.degrees(a2)), bevel=0)
+            x, y = x + L * math.cos(a2), y + L * math.sin(a2)
+
+
+def grieta(k):
+    """The crack just before it opens: a dark zigzag star with a violet glow, radius ~2.2."""
+    rng = random.Random(9)
+    for i in range(8):
+        a = 2 * math.pi * i / 8 + 0.2
+        x = y = 0.0
+        for s_ in range(4):
+            L = 0.68 - 0.06 * s_
+            a2 = a + rng.uniform(-0.6, 0.6)
+            for w, z, c, e in ((0.34 - 0.07 * s_, 0.03, "#7c3aed", 1.2), (0.2 - 0.045 * s_, 0.045, "#0a0512", 0.0)):
+                k.box((L + 0.1, w, 0.02), (x + L / 2 * math.cos(a2), y + L / 2 * math.sin(a2), z), c, rot=(0, 0, math.degrees(a2)), emit=e, bevel=0)
+            x, y = x + L * math.cos(a2), y + L * math.sin(a2)
+
+
+def _shoe(k, col, loose=False):
+    k.box((1.1, 1.66, 0.2), (0, 0.18, 0.1), "#ffffff", bevel=0.07)
+    k.box((1.08, 1.14, 0.55), (0, -0.04, 0.42), col, bevel=0.08)
+    k.box((1.06, 0.62, 0.36), (0, 0.68, 0.34), col, bevel=0.12)
+    for j in range(2):
+        k.box((0.7, 0.1, 0.06), (0, 0.6 + j * 0.2, 0.55 - 0.02 * j), "#ffffff", bevel=0.02)
+    if loose:                                             # laces hanging loose on both sides
+        for sx in (-1, 1):
+            k.box((0.13, 1.1, 0.08), (sx * 0.42, 1.0, 0.36), "#fff7a8", rot=(-28, 0, -sx * 38), emit=0.3, bevel=0.02)
+            k.box((0.13, 0.9, 0.08), (sx * 0.95, 1.66, 0.06), "#fff7a8", rot=(0, 0, -sx * 60), emit=0.3, bevel=0.02)
+    else:
+        k.torus(0.17, 0.045, (-0.18, 0.72, 0.6), "#ffffff", seg=12, ring=6)
+        k.torus(0.17, 0.045, (0.18, 0.72, 0.6), "#ffffff", seg=12, ring=6)
+
+
+def zapatilla(k):
+    _shoe(k, "#ef4444")
+
+
+def zapatilla_suelta(k):
+    _shoe(k, "#ef4444", True)
+
+
+def zapato_azul(k):
+    _shoe(k, "#2563eb")
+
+
+def puesto_zapatos(k):
+    """The mayor's shoe stand: three shelves full of shoes under a striped awning."""
+    wood = "#8a5a2b"
+    for x in (-4.6, 4.6):
+        k.box((0.4, 0.4, 8.6), (x, -1.2, 4.3), wood)
+        k.box((0.4, 0.4, 7.4), (x, 1.2, 3.7), wood)
+    cols = ("#ef4444", "#2563eb", "#facc15", "#22c55e", "#ec4899", "#f97316", "#a855f7")
+    for r_, (y, z) in enumerate(((0.7, 1.3), (0.0, 3.0), (-0.7, 4.7))):
+        k.box((9.2, 1.7, 0.25), (0, y, z), "#c98b4b")
+        for i in range(6):
+            x = -3.75 + i * 1.5
+            c = cols[(i + r_ * 2) % 7]
+            k.box((0.95, 1.4, 0.18), (x, y + 0.1, z + 0.22), "#ffffff", bevel=0.05)
+            k.box((0.92, 0.95, 0.5), (x, y - 0.1, z + 0.52), c, bevel=0.07)
+            k.box((0.9, 0.5, 0.3), (x, y + 0.5, z + 0.42), c, bevel=0.1)
+    for i in range(10):
+        k.box((0.98, 3.6, 0.2), (-4.41 + i * 0.98, 0.3, 8.0), "#ef4444" if i % 2 else "#ffffff", rot=(-18, 0, 0), bevel=0.02)
+
+
+CHAIR_COLS = ("#ef4444", "#2563eb", "#16a34a", "#f59e0b", "#a855f7", "#ec4899")
+
+
+def sillon(k, col="#ef4444", w=3.0):
+    """Big soft recliner; the sitter's hips are at the origin, seat top z 1.7, footrest up at the front."""
+    dk = {"#ef4444": "#b91c1c", "#2563eb": "#1e40af", "#16a34a": "#166534", "#f59e0b": "#b45309", "#a855f7": "#7e22ce", "#ec4899": "#be185d"}[col]
+    k.box((w + 1.5, 3.3, 0.9), (0, 0.15, 0.62), dk, rough=0.85, bevel=0.15)
+    k.box((w, 2.7, 0.75), (0, 0.45, 1.32), col, rough=0.9, bevel=0.22)
+    k.box((w + 0.5, 0.95, 4.3), (0, -1.25, 2.9), col, rot=(9, 0, 0), rough=0.9, bevel=0.32)
+    for sx in (-1, 1):
+        k.box((0.85, 3.1, 2.4), (sx * (w / 2 + 0.42), 0.15, 1.4), col, rough=0.9, bevel=0.3)
+    k.box((w - 0.2, 1.7, 0.6), (0, 2.75, 1.36), col, rough=0.9, bevel=0.22)
+    k.box((w - 1.2, 0.3, 1.0), (0, 2.3, 0.6), "#3f3f46")
+    for sx in (-1, 1):
+        k.box((0.35, 0.35, 0.3), (sx * (w / 2 + 0.3), 1.3, 0.12), "#5b3a1e")
+
+
+def sillon_doble(k):
+    sillon(k, "#ef4444", 5.0)
+
+
+def banquito(k):
+    """The sad little three-legged stool with no back (seat top z 1.7)."""
+    k.cyl(0.85, 0.28, (0, 0, 1.56), "#b9854f", sides=20, bevel=0.05)
+    for i in range(3):
+        a = 2 * math.pi * i / 3 + 0.5
+        k.cyl(0.13, 1.5, (0.52 * math.cos(a), 0.52 * math.sin(a), 0.74), "#8a5a2b", rot=(12 * math.sin(a), -12 * math.cos(a), 0), sides=8)
+
+
+def bisturi(k):
+    k.box((0.2, 1.1, 0.14), (0, -0.2, 0.07), "#38bdf8", bevel=0.03)
+    k.box((0.07, 0.8, 0.24), (0, 0.7, 0.1), "#f1f5f9", rough=0.15, bevel=0.0)
+
+
+def pozo_pared(k):
+    """Walls of the void rushing past: a tube of radius 24 with ledges, 200 tall (moved with a path)."""
+    rng = random.Random(2)
+    cols = ("#5b3f8f", "#4a3380", "#6d4aa8", "#3d2a6b")
+    n = 20
+    for j in range(34):
+        z = j * 6.0
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            d = rng.uniform(0.0, 4.5)
+            k.box((9.0, 7.0, 6.2), ((26 + d) * math.cos(a), (26 + d) * math.sin(a), z), cols[rng.randrange(4)], rot=(0, 0, math.degrees(a) + 90), rough=0.9, bevel=0.0)
+        if j % 3 == 0:
+            a = rng.uniform(0, 6.28)
+            k.box((1.0, 0.4, 1.6), (22.3 * math.cos(a), 22.3 * math.sin(a), z), "#c4b5fd", rot=(0, 0, math.degrees(a) + 90), emit=2.0, bevel=0.0)
+
+
+def luz_rayo(k):
+    k.box((0.08, 0.08, 7.0), (0, 0, 0), "#e9d5ff", emit=2.2, bevel=0.0)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
-    "mic soup car window_broken glass_shard moving_box").split()}
+    "mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
+    "sillon_doble banquito bisturi pozo_pared luz_rayo").split()}
 
 
 def build(name, parent=None):

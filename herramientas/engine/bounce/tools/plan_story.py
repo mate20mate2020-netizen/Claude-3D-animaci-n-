@@ -338,6 +338,68 @@ def add_followers(S, b, at, actors, cast, seed):
                        scene=S, stop_at_end=False)
 
 
+DANCE_KINDS = ("dance_pump", "dance_floss", "dance_disco", "dance_up")
+
+
+def add_dancers(S, b, at, cast, seed):
+    """beat["dancers"]: [[x, y, yaw(, avatar)], ...] -> extras who dance all beat long; "dancers_fall": "w3" = the
+    floor opens under each of them in turn (a void_hole prop + plunge). beat["sitters"]: [[seat, avatar, face], ...]
+    -> extras sitting on seats of the set (feet up); "sitters_drop": "w2" = they rain onto their seats."""
+    import random
+    rng = random.Random(seed * 17 + 5)
+    pool = [a for a in crowd.EXTRAS if a not in set(cast.values())]
+    rng.shuffle(pool)
+    dur = S.duration
+    tf = at(b["dancers_fall"]) if "dancers_fall" in b else None
+    ds = b.get("dancers", [])
+    for i, p in enumerate(ds):
+        a = S.actor(crowd._name(S), avatar=p[3] if len(p) > 3 else pool[i % len(pool)], x=p[0], y=p[1], yaw=p[2])
+        a.extra = True
+        a.face(0.0, b.get("dancers_face") or rng.choice(("happy", "joy", "worried", "grin")))
+        te = dur + 1 if tf is None else tf + (i * 5 % len(ds)) * b.get("fall_step", 0.06)
+        A.loop(a, 0.0, min(te, dur + 1, at(b["dancers_until"]) + 0.04 * i if "dancers_until" in b else dur + 1), kind=DANCE_KINDS[(i + seed) % 4])
+        if tf is not None:
+            a.face(te, "scream")
+            t1 = te + 0.16
+
+            def _pl(actor, tt, t1=t1):
+                return {} if tt <= t1 else {"root.z": -9.0 * min(1.0, (tt - t1) / 0.5) ** 1.7}
+            a.layer(_pl)
+            a.visible = [(0.0, True), (t1 + 0.5, False)]
+            hole(S, p[0], p[1], te, 0.95)
+    for i, p in enumerate(b.get("sitters", [])):
+        st = propinfo.seat(b["set"], p[0], S.props)
+        a = S.actor(crowd._name(S), avatar=p[1] if len(p) > 1 and p[1] else pool[i % len(pool)], x=st["x"], y=st["y"], yaw=st["yaw"])
+        a.extra = True
+        a.face(0.0, p[2] if len(p) > 2 else rng.choice(("joy", "happy", "sleep", "grin")))
+        seated(a, st)
+        if i % 3 == 0:
+            A.pose(a, 0.0, {"arms.swing": (172, 172), "arms.raise": (12, 12)}, dip=False)       # hands behind the head
+        A.loop(a, 0.0, dur + 1, kind="foot")
+        U.alive_layer(a, 0.0, dur)
+        if "sitters_drop" in b:
+            t = at(b["sitters_drop"]) + i * b.get("drop_step", 0.12)
+            drop_from(a, max(0.0, t - 0.6), t, 26.0)
+            S.effect(t, "sfx", name="hit_soft", gain=0.35)
+
+
+def seated(a, st, recline=8.0):
+    """Already sitting at t 0 (no sit-down move): back on the backrest, legs straight out on the footrest."""
+    SI.use_hip_pivot(a)
+    a.hold(0.0, ["root.z"])
+    a.move(0.0, 0.0, {"root.x": st["x"], "root.y": st["y"], "root.yaw": st["yaw"], "root.z": st["h"],
+                      "torso.pitch": -recline, "legs.swing": 90 - recline, "legs.twist": -8, "arms.swing": 18, "arms.raise": 14,
+                      "head.nod": recline * 0.6})
+
+
+def hole(S, x, y, t, r=1.0, z=0.04):
+    """A void_hole prop that cracks open at t (scale 0 -> r with a pop)."""
+    k = [(0.0, x, y, 0.0, z, 0.0, 0.01), (max(0.01, t), x, y, 0.0, z, 0.0, 0.01), (t + 0.12, x, y, 0.0, z, 0.0, r * 1.15),
+         (t + 0.2, x, y, 0.0, z, 0.0, r)]
+    S.props.append(dict(kind="lib", prop="void_hole", name="agujero", said=False, pos=(x, y, z), yaw=0, scale=r,
+                        size=tuple(v * r for v in propinfo.size("void_hole")), path=k, vis=[[0.0, False], [max(0.01, t), True]]))
+
+
 # ------------------------------------------------------------------ sinking (heavy = sinks into the floor)
 
 def _sink_layer(a):
@@ -624,6 +686,11 @@ def build_beat(plan, i):
             else:
                 st_ = propinfo.seat(b.get("set", "baseplate"), on, S.props)
             st_["box"] = False
+            if d.get("ready"):                       # "ready": true = the beat starts with them already seated
+                seated(a, st_, d.get("recline", 8.0))
+                if d.get("face"):
+                    a.face(0.0, d["face"])
+                continue
             done = SI.sit(a, t, seat=st_, scene=S, face=d.get("face"))
             if on.startswith("swing"):
                 done = U.hold_ropes(a, done)
@@ -747,6 +814,46 @@ def build_beat(plan, i):
             S.effect(t, "sfx", name="whoosh", gain=0.5)
         elif verb == "land":
             fly_to(a, t, 0.0, d.get("dur", 0.45))
+        elif verb == "plunge":                       # the floor opened: accelerates down through it, then is gone
+            dep, dd = d.get("depth", 9.0), d.get("dur", 0.5)
+
+            def _plunge(actor, tt, t=t, dep=dep, dd=dd):
+                return {} if tt <= t else {"root.z": -dep * min(1.0, (tt - t) / dd) ** 1.7}
+            a.layer(_plunge)
+            A.pose(a, t + 0.04, {"arms.swing": (168, 168), "arms.raise": (-30, -30), "head.nod": -16}, face=d.get("face", "scream"), dip=False)
+            if not d.get("stay"):
+                a.show(t + dd, False)
+            S.effect(t, "sfx", name="whoosh", gain=d.get("gain", 0.7))
+        elif verb == "launch":                       # shot upwards like a cork
+            hh, dd = d.get("h", 40.0), d.get("dur", 0.6)
+
+            def _launch(actor, tt, t=t, hh=hh, dd=dd):
+                return {} if tt <= t else {"root.z": hh * min(1.3, (tt - t) / dd) ** 1.5}
+            a.layer(_launch)
+            S.effect(t, "sfx", name="whoosh", gain=0.8)
+            S.effect(t, "dust", pos=(a.value("root.x", t), a.value("root.y", t), a.value("root.z", t)), n=9, spread=2.2)
+        elif verb == "drop_in":                      # arrives from above onto its mark/seat at "at" (still seated)
+            drop_from(a, max(0.0, t - d.get("time", 0.6)), t, d.get("height", 16.0))
+
+            def _boing(actor, tt, t=t, k=d.get("bounce", 0.7)):
+                u = tt - t
+                return {} if u <= 0 or u > 0.9 else {"root.z": k * math.exp(-4.5 * u) * abs(math.sin(u * 9.5)),
+                                                     "head.nod": 16 * math.exp(-5 * u) * math.sin(u * 14)}
+            a.layer(_boing)
+            S.effect(t, "sfx", name=d.get("sfx", "hit_soft"), gain=0.8)
+            S.effect(t, "dust", pos=(a.value("root.x", t), a.value("root.y", t), a.value("root.z", t)), n=8, spread=2.0)
+        elif verb == "spin":                         # {"turns": 2, "dur": 0.8}
+            y0_ = a.value("root.yaw", t)
+            a.move(t, d.get("dur", 0.8), {"root.yaw": y0_ + 360.0 * d.get("turns", 2)}, ease="smooth")
+            S.effect(t, "sfx", name="whoosh", gain=0.4)
+        elif verb == "float":                        # free fall: hangs at h, body tumbles slowly, limbs flail
+            hh, roll_ = d.get("h", 0.0), d.get("roll", 10.0)
+
+            def _float(actor, tt, hh=hh, r=roll_, k=(sum(map(ord, a.name)) % 7)):
+                return {"root.z": hh + 0.5 * math.sin(tt * 3.1 + k), "torso.roll": r * math.sin(tt * 4.3 + k),
+                        "torso.pitch": r * math.sin(tt * 3.3 + 1 + k), "lleg.swing": 34 * math.sin(tt * 15 + k),
+                        "rleg.swing": -34 * math.sin(tt * 15 + k), "larm.raise": 16 * math.sin(tt * 17), "rarm.raise": 16 * math.sin(tt * 19 + 2)}
+            a.layer(_float)
         elif verb == "hide":
             a.show(t, False)
         elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears
@@ -783,6 +890,11 @@ def build_beat(plan, i):
         tr = t_ + d.get("hold", 1.6)
         if tr < nxt - 0.3 and tr < dur - 0.4:
             A.pose(actors[d["who"]], tr, "neutral")
+    for name, items in (plan.p.get("wear") or {}).items():     # "wear": {"pacu": [["zapatilla", "Right Leg"], ...]}
+        if name in actors:
+            for item, part in (b.get("wear") or {}).get(name, items):
+                hold_item(actors[name], "%s@%s" % (item, part), 0.0, dur + 1.0)
+    add_dancers(S, b, at, cast, i)
     add_turkeys(S, b, at, actors)
     add_followers(S, b, at, actors, cast, i)
     for (na, nb, c0, c1) in b.get("contacts", []):  # intended touching: [["kai", "red", "w8", "w12"]] (holding hands)
@@ -802,6 +914,8 @@ def build_beat(plan, i):
         S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
                             size=sg.get("size", 1.0), name="sign"))
         S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
+    for h in b.get("holes", []):                     # "holes": [[x, y, "w3", radius], ...]
+        hole(S, h[0], h[1], at(h[2]), h[3] if len(h) > 3 else 1.0)
     for pr in b.get("props", []):
         if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
             if pr.get("on"):

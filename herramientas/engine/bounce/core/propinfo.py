@@ -78,6 +78,19 @@ PROPS = {
     "window_broken": dict(size=(5.0, 0.4, 5.0)),
     "glass_shard":  dict(size=(1.0, 1.0, 0.6)),
     "moving_box":   dict(size=(2.2, 2.0, 1.8)),
+    # the dancing town (2026-12-22)
+    "void_hole":    dict(size=(4.4, 4.4, 0.3)),
+    "grieta":       dict(size=(4.0, 4.0, 0.1)),
+    "zapatilla":    dict(size=(1.1, 1.66, 0.8), hand=True),
+    "zapatilla_suelta": dict(size=(1.6, 2.2, 0.8), hand=True),
+    "zapato_azul":  dict(size=(1.1, 1.66, 0.8), hand=True),
+    "puesto_zapatos": dict(size=(9.6, 3.6, 8.6)),
+    "sillon":       dict(size=(4.5, 5.4, 5.0)),
+    "sillon_doble": dict(size=(6.6, 5.4, 5.0)),
+    "banquito":     dict(size=(1.8, 1.8, 1.7)),
+    "bisturi":      dict(size=(0.25, 1.9, 0.25), hand=True),
+    "pozo_pared":   dict(size=(0.1, 0.1, 1.0)),
+    "luz_rayo":     dict(size=(0.1, 0.1, 7.0)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
@@ -103,6 +116,9 @@ SEATS = {
                   enumerate(((-3.5, -3.0), (3.5, -3.0), (-10.5, -10.5), (-3.5, -10.5), (3.5, -10.5), (10.5, -10.5)))},
 }
 SEATS["classroom_festival"] = SEATS["classroom"]
+SEATS["sillones"] = dict({"pacu": (-1.25, 0.0, 0.0, 1.7), "abuela": (1.25, 0.0, 0.0, 1.7), "banquito": (8.6, 2.6, 0.0, 1.7)},
+                         **{"s%d" % i: (x, y, 0.0, 1.7) for i, (x, y) in enumerate(
+                             ((-8.0, -1.0), (8.0, -4.5), (-14.5, -4.5), (14.5, -1.0), (-5.0, -9.0), (2.5, -9.5), (-11.5, -11.5), (10.0, -12.5), (17.0, -9.5)))})
 SURFACES["classroom_festival"] = SURFACES["classroom"]
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 

@@ -97,6 +97,23 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
     ambient=dict(color="#b48ad8", strength=0.55),
     sky=[(0.0, "#ffcf8a"), (0.05, "#ff9a62"), (0.2, "#e2607a"), (0.55, "#6a4aa8"), (1.0, "#2d2a6e")],
     clouds=[(0.5, "#d9879a"), (0.75, "#ffd2a8")])
+LOOKS["noche_baile"] = dict(LOOKS["night"], night=True, sun=dict(energy=1.9, elev=50.0, az=35.0, color="#dfe3ff", angle=2.0),
+                            ambient=dict(color="#6f78d8", strength=0.62), haze=dict(color="#141a3c", start=45.0, scale=90.0, max=0.7),
+                            sky=[(0.0, "#3b2f7a"), (0.25, "#1d2358"), (1.0, "#0a0f2e")])
+LOOKS["vacio"] = dict(         # falling through the void under the dancing town: violet dark, warm glow from below
+    exposure=0.1, sat=1.15, contrast=0.06, lift=(0.0, 0.0, 0.01),
+    bloom=0.6, bloom_threshold=0.85, bloom_size=0.6, haze=None,
+    dof=((18.0, 1.0), (10.0, 3.0), (5.5, 6.0)),
+    sun=dict(energy=1.6, elev=60.0, az=-25.0, color="#d8c8ff", angle=6.0, shadow=False),
+    ambient=dict(color="#a18cf0", strength=0.75), lights=1.0, night=True)
+LOOKS["sillones"] = dict(      # the armchair world: warm, cosy, hazy towards the horizon
+    exposure=0.05, sat=1.12, contrast=0.05, lift=(0.0, 0.0, 0.0),
+    bloom=0.45, bloom_threshold=0.9, bloom_size=0.55,
+    haze=dict(color="#f7b27a", start=75.0, scale=170.0, max=0.75),
+    dof=((18.0, 0.0), (10.0, 2.5), (5.5, 5.5)),
+    sun=dict(energy=2.3, elev=58.0, az=-30.0, color="#ffe2b8", angle=5.0),
+    ambient=dict(color="#d8a8e0", strength=0.62),
+    sky=[(0.0, "#f9bd84"), (0.2, "#e98a7c"), (0.5, "#9a4f86"), (1.0, "#43235c")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",

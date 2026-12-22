@@ -174,6 +174,16 @@ for aname, items in (data.get("held") or {}).items():
     if arm is None:
         continue
     for kind, t0, t1 in items:
+        if "@" in kind:                           # worn on another body part ("zapatilla@Left Leg"), base at its bottom
+            import proplib
+            kind, _, part = kind.partition("@")
+            limb = rigs[aname]["parts"].get(part)
+            bb = [tuple(c) for c in limb.bound_box]
+            root = proplib.build(kind, parent=limb)
+            root.location = ((min(c[0] for c in bb) + max(c[0] for c in bb)) / 2, (min(c[1] for c in bb) + max(c[1] for c in bb)) / 2,
+                             min(c[2] for c in bb))
+            HELD.setdefault(aname, []).append(([root] + list(root.children_recursive), t0, t1))
+            continue
         HELD.setdefault(aname, []).append((_hand_item(kind, arm), t0, t1))
 
 for aname, rig in rigs.items():
