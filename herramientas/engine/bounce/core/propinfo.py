@@ -26,7 +26,7 @@ PROPS = {
     "camera":       dict(size=(1.0, 0.6, 0.65), hand=True),
     # table / floor props
     "lamp":         dict(size=(1.4, 1.4, 3.2)),
-    "lamp_broken":  dict(size=(3.0, 2.4, 0.6)),
+    "lamp_broken":  dict(hand=True, size=(3.0, 2.4, 0.6)),
     "mud":          dict(size=(4.5, 3.5, 0.06)),
     "cookie_jar":   dict(size=(1.3, 1.3, 1.7)),
     "plates_broken": dict(size=(3.2, 2.6, 0.2)),
@@ -71,6 +71,13 @@ PROPS = {
     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
+    # the shadows (2026-12-22)
+    "mic":          dict(size=(0.7, 0.7, 1.5), hand=True),
+    "soup":         dict(size=(2.0, 2.0, 0.9)),
+    "car":          dict(size=(14.5, 6.2, 4.4)),
+    "window_broken": dict(size=(5.0, 0.4, 5.0)),
+    "glass_shard":  dict(size=(1.0, 1.0, 0.6)),
+    "moving_box":   dict(size=(2.2, 2.0, 1.8)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
@@ -95,6 +102,8 @@ SEATS = {
     "classroom": {"desk%d" % (i + 1): (x, y - 3.0, 0.0, 1.43) for i, (x, y) in
                   enumerate(((-3.5, -3.0), (3.5, -3.0), (-10.5, -10.5), (-3.5, -10.5), (3.5, -10.5), (10.5, -10.5)))},
 }
+SEATS["classroom_festival"] = SEATS["classroom"]
+SURFACES["classroom_festival"] = SURFACES["classroom"]
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 
 

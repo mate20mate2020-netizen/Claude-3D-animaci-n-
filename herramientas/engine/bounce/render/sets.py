@@ -86,6 +86,8 @@ LOOKS["room_night"] = dict(    # a room with the lights off: blue moonlight, fac
     dof=((16.0, 1.0), (10.0, 4.0), (5.5, 7.0)),
     sun=dict(energy=0.0, elev=40.0, az=40.0, color="#9fb4ff", angle=4.0, shadow=False),
     ambient=dict(color="#4a5ab0", strength=0.6), lights=0.08, night=True)
+LOOKS["gym_dim"] = dict(LOOKS["hall"], exposure=-0.1, lights=0.3,      # empty gym in the late afternoon
+                        ambient=dict(color="#c9b6e8", strength=0.34))
 LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long shadows (the maze gates closing)
     exposure=0.05, sat=1.15, contrast=0.06, lift=(0.01, 0.0, 0.0),
     bloom=0.45, bloom_threshold=0.85, bloom_size=0.6,

@@ -1,0 +1,4209 @@
+{
+ "cast": {
+  "pacu": "pacu",
+  "som": "pacu_sombra",
+  "bruno": "red",
+  "bsom": "red_sombra_mini",
+  "kai": "kai",
+  "ksom": "kai_sombra",
+  "mia": "mia",
+  "msom": "mia_sombra",
+  "ivy": "ivy",
+  "isom": "ivy_sombra",
+  "gary": "gary",
+  "gsom": "gary_sombra",
+  "jefe": "principal",
+  "profe": "teacher",
+  "dad": "dad",
+  "mom": "mom"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "set": "school_front",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "pacu": [
+     -2.8,
+     1.5,
+     0
+    ],
+    "som": [
+     2.4,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "som",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "som",
+     "do": "jump",
+     "at": 0.05,
+     "height": 4.5
+    },
+    {
+     "who": "som",
+     "do": "loop",
+     "at": "w4",
+     "kind": "tantrum"
+    },
+    {
+     "who": "pacu",
+     "do": "shock",
+     "at": "w7"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "som"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "amount": 0.45
+    },
+    {
+     "at": "w4",
+     "on": "som",
+     "size": "medium",
+     "height": "ground",
+     "az": 20,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.7
+    ],
+    [
+     "rise",
+     "w4",
+     0.5
+    ]
+   ],
+   "text": "En este pueblo, tu sombra hace todo lo que tú no te atreves."
+  },
+  {
+   "set": "park",
+   "life": [
+    0,
+    2
+   ],
+   "place": {
+    "kai": [
+     -6.0,
+     1.0,
+     -20
+    ],
+    "ksom": [
+     -3.2,
+     1.2,
+     -90
+    ],
+    "mia": [
+     4.0,
+     1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "blushing"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0.1,
+     "pose": "hands_on_face",
+     "face": "blushing"
+    },
+    {
+     "who": "ksom",
+     "do": "face",
+     "at": 0,
+     "face": "love"
+    },
+    {
+     "who": "ksom",
+     "do": "run",
+     "at": "w4",
+     "to": [
+      1.0,
+      1.2
+     ],
+     "stop": true
+    },
+    {
+     "who": "ksom",
+     "do": "hug",
+     "at": "w8",
+     "to": "mia",
+     "until": "end"
+    },
+    {
+     "who": "kai",
+     "do": "shock",
+     "at": "w8"
+    }
+   ],
+   "contacts": [
+    [
+     "ksom",
+     "mia",
+     "w8",
+     "end"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kai",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": [
+      "ksom",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -28,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": [
+      "ksom",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_run_0",
+     "w4",
+     0.4
+    ],
+    [
+     "openverse/ov_hug_0",
+     "w8",
+     0.4
+    ]
+   ],
+   "text": "Si te gusta alguien, tu sombra corre y lo abraza."
+  },
+  {
+   "set": "dining_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "ivy": [
+     8.0,
+     -10.0,
+     0
+    ],
+    "isom": [
+     12.6,
+     -10.8,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "soup",
+     "name": "sopa",
+     "pos": [
+      9.3,
+      -5.2,
+      3.05
+     ],
+     "path": [
+      [
+       0,
+       9.3,
+       -5.2,
+       0,
+       3.05,
+       0
+      ],
+      [
+       "w6",
+       9.3,
+       -5.2,
+       0,
+       3.05,
+       0
+      ],
+      [
+       "w7",
+       10.4,
+       -7.4,
+       120,
+       8.0,
+       60
+      ],
+      [
+       "w9",
+       11.0,
+       -12.9,
+       300,
+       7.5,
+       200
+      ],
+      [
+       "w10",
+       11.0,
+       -18.0,
+       400,
+       3.0,
+       300
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "ventana",
+     "pos": [
+      9.8,
+      -10.5,
+      0
+     ],
+     "size": [
+      6.5,
+      3.0,
+      9.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "ivy",
+     "do": "sit",
+     "at": 0,
+     "on": "chair5"
+    },
+    {
+     "who": "ivy",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "isom",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "isom",
+     "do": "pose",
+     "at": "w6",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "ivy",
+     "do": "face",
+     "at": "w7",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "ivy",
+      "prop:sopa"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": -20,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "prop:ventana",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w6",
+     0.7
+    ],
+    [
+     "plate",
+     "w10",
+     0.6
+    ]
+   ],
+   "text": "Si odias la sopa, tu sombra la tira por la ventana."
+  },
+  {
+   "set": "office",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "jefe": [
+     -2.4,
+     -6.6,
+     -10
+    ],
+    "gary": [
+     -6.4,
+     -2.0,
+     -30
+    ],
+    "gsom": [
+     1.4,
+     -3.0,
+     0,
+     -3.1
+    ]
+   },
+   "do": [
+    {
+     "who": "jefe",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "gsom",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "jefe",
+     "do": "pose",
+     "at": 0.05,
+     "pose": "hips",
+     "face": "angry",
+     "keep": true
+    },
+    {
+     "who": "gsom",
+     "do": "loop",
+     "at": 0,
+     "kind": "tantrum"
+    },
+    {
+     "who": "jefe",
+     "do": "shock",
+     "at": "w9"
+    },
+    {
+     "who": "jefe",
+     "do": "face",
+     "at": "w11",
+     "face": "furious"
+    },
+    {
+     "who": "gary",
+     "do": "pose",
+     "at": "w9",
+     "pose": "hands_on_head",
+     "face": "scream",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "jefe",
+      "gary"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": [
+      "gsom",
+      "jefe"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w11",
+     "on": "gsom",
+     "size": "medium",
+     "height": "ground",
+     "az": 15,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w8",
+     0.5
+    ],
+    [
+     "boing",
+     "w11",
+     0.5
+    ]
+   ],
+   "text": "Y si tu jefe te cae mal, tu sombra le baila encima del escritorio."
+  },
+  {
+   "set": "driveway",
+   "life": [
+    2,
+    0
+   ],
+   "not_shown": {
+    "mud": "falso aviso: mudé = mudanza, no barro"
+   },
+   "place": {
+    "pacu": [
+     0,
+     2.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "moving_box",
+     "name": "caja",
+     "pos": [
+      -3.2,
+      0.6,
+      0
+     ]
+    },
+    {
+     "prop": "moving_box",
+     "name": "caja2",
+     "pos": [
+      -3.0,
+      0.6,
+      1.8
+     ],
+     "yaw": 12
+    },
+    {
+     "prop": "moving_box",
+     "name": "caja3",
+     "pos": [
+      3.2,
+      0.2,
+      0
+     ],
+     "yaw": -15
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "wave",
+     "at": 0.05
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w4",
+     "face": "worried"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": "w4",
+     "pose": "shrug",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ],
+   "text": "Yo soy Pacu, y me mudé un lunes."
+  },
+  {
+   "set": "driveway",
+   "life": [
+    2,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -2.2,
+     -3.0,
+     0,
+     -0.95
+    ],
+    "som": [
+     2.6,
+     -3.0,
+     0,
+     -0.95
+    ]
+   },
+   "props": [
+    {
+     "prop": "car",
+     "name": "auto",
+     "pos": [
+      0,
+      -3.0,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "som",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "som",
+     "do": "jump",
+     "at": "w2",
+     "dy": 5.0,
+     "height": 3.2
+    },
+    {
+     "who": "som",
+     "do": "sink",
+     "at": "w3",
+     "to": 0.0
+    },
+    {
+     "who": "som",
+     "do": "pose",
+     "at": "w5",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "pacu",
+     "do": "shock",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "som"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": [
+      "pacu",
+      "som"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_cardoor_0",
+     "w1",
+     0.6
+    ],
+    [
+     "whoosh",
+     "w2",
+     0.6
+    ]
+   ],
+   "text": "Mi sombra se bajó del auto antes que yo."
+  },
+  {
+   "set": "school_front",
+   "life": [
+    3,
+    0
+   ],
+   "place": {
+    "som": [
+     0,
+     1.4,
+     0
+    ],
+    "kai": [
+     -4.2,
+     0.6,
+     -25
+    ],
+    "mia": [
+     4.0,
+     0.6,
+     25
+    ],
+    "ivy": [
+     8.2,
+     -0.4,
+     25
+    ],
+    "dad": [
+     -20.0,
+     1.5,
+     0
+    ],
+    "pacu": [
+     -16.9,
+     -0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "som",
+     "do": "wave",
+     "at": 0.05
+    },
+    {
+     "who": "kai",
+     "do": "wave",
+     "at": "w1"
+    },
+    {
+     "who": "mia",
+     "do": "wave",
+     "at": "w2"
+    },
+    {
+     "who": "som",
+     "do": "face",
+     "at": "w3",
+     "face": "joy"
+    },
+    {
+     "who": "som",
+     "do": "pose",
+     "at": "w4",
+     "pose": "both_arms_up",
+     "face": "joy"
+    },
+    {
+     "who": "ivy",
+     "do": "hop",
+     "at": "w4"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "w3",
+     "face": "joy"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": 0,
+     "pose": "shrug",
+     "face": "happy"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": "w9",
+     "turn": -25
+    }
+   ],
+   "contacts": [
+    [
+     "som",
+     "mia",
+     "w3",
+     "w7"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "som",
+      "kai",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": [
+      "som",
+      "mia",
+      "ivy"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": [
+      "dad",
+      "pacu"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w11",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ],
+   "text": "Saludó a todos, hizo tres amigos, y yo seguía escondido detrás de mi papá."
+  },
+  {
+   "set": "school_hall",
+   "life": [
+    0,
+    1
+   ],
+   "place": {
+    "pacu": [
+     -2.6,
+     -2.0,
+     0
+    ],
+    "som": [
+     2.4,
+     -2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -2.6,
+      1.5
+     ]
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "som",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "som",
+     "do": "loop",
+     "at": 0,
+     "kind": "tantrum"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "som"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "text": "En la escuela fue peor."
+  },
+  {
+   "set": "classroom_festival",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "profe": [
+     0,
+     1.0,
+     0
+    ],
+    "mia": [
+     -6.5,
+     -4.0,
+     0
+    ],
+    "kai": [
+     6.5,
+     -4.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "profe",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "profe",
+     "do": "point",
+     "at": 0.1,
+     "xy": [
+      -1.0,
+      20.0
+     ]
+    },
+    {
+     "who": "profe",
+     "do": "pose",
+     "at": "w4",
+     "pose": "both_arms_up",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "profe",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "profe",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w8",
+     0.5
+    ]
+   ],
+   "text": "La maestra preguntó: ¿quién quiere cantar en el festival?"
+  },
+  {
+   "set": "classroom_festival",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "at": 0,
+     "on": "desk1"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": "w1",
+     "nod": 30
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "text": "Yo miré el piso."
+  },
+  {
+   "set": "classroom_festival",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ],
+    "som": [
+     0.4,
+     -0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "at": 0,
+     "on": "desk1"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    },
+    {
+     "who": "som",
+     "do": "pose",
+     "at": "w2",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "som",
+     "do": "jump",
+     "at": "w3",
+     "height": 2.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "som"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "som",
+     "size": "medium",
+     "height": "ground",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w3",
+     0.6
+    ]
+   ],
+   "text": "Mi sombra levantó las dos manos."
+  },
+  {
+   "set": "classroom_festival",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "profe": [
+     2.5,
+     1.0,
+     20
+    ],
+    "pacu": [
+     -3.5,
+     -6.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "at": 0,
+     "on": "desk1"
+    },
+    {
+     "who": "profe",
+     "do": "point",
+     "at": 0.05,
+     "xy": [
+      -6,
+      12
+     ],
+     "face": "joy"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w2",
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": "w2",
+     "pose": "hands_on_head",
+     "face": "terror",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "profe",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_sting_1",
+     "w2",
+     0.4
+    ]
+   ],
+   "text": "¡Perfecto, Pacu! ¡Cantas el viernes!"
+  },
+  {
+   "set": "school_hall",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mia": [
+     -6.4,
+     -1.0,
+     0
+    ],
+    "msom": [
+     -9.0,
+     -2.0,
+     0
+    ],
+    "kai": [
+     6.4,
+     -1.0,
+     0
+    ],
+    "ksom": [
+     9.0,
+     -2.0,
+     0
+    ],
+    "bruno": [
+     0,
+     1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "bruno",
+     "do": "pose",
+     "at": 0.05,
+     "pose": "arms_crossed",
+     "face": "angry",
+     "keep": true
+    },
+    {
+     "who": "mia",
+     "do": "look",
+     "at": 0.4,
+     "turn": -35
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "at": 0.4,
+     "turn": 35
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "msom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "ksom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mia",
+      "msom"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": [
+      "bruno"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "text": "Solo un niño no tenía sombra."
+  },
+  {
+   "set": "school_hall",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "bruno": [
+     -1.4,
+     1.0,
+     -20
+    ],
+    "ivy": [
+     3.4,
+     0.8,
+     20
+    ]
+   },
+   "frames": [
+    {
+     "name": "empujón",
+     "pos": [
+      2.9,
+      0.8,
+      0
+     ],
+     "size": [
+      10.0,
+      3.0,
+      5.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "bruno",
+     "do": "point",
+     "at": "w1",
+     "xy": [
+      8,
+      6
+     ],
+     "face": "evil"
+    },
+    {
+     "who": "ivy",
+     "do": "fall_back",
+     "at": "w3"
+    },
+    {
+     "who": "ivy",
+     "do": "face",
+     "at": "w3",
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bruno",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "prop:empujón",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "kick": "w3"
+    }
+   ],
+   "text": "Bruno, el más malo de la escuela."
+  },
+  {
+   "set": "school_hall",
+   "life": [
+    0,
+    1
+   ],
+   "place": {
+    "bruno": [
+     0,
+     1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bruno",
+     "do": "pose",
+     "at": 0.05,
+     "pose": "flex_r",
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "bruno",
+     "do": "pose",
+     "at": "w5",
+     "pose": "flex_l",
+     "face": "smug",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bruno",
+     "size": "medium",
+     "height": "ground",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "bruno",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "text": "Yo no le tengo miedo a nada, decía."
+  },
+  {
+   "set": "school_hall",
+   "life": [
+    0,
+    1
+   ],
+   "place": {
+    "bruno": [
+     0,
+     1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bruno",
+     "do": "pose",
+     "at": 0.05,
+     "pose": "shrug",
+     "face": "angry",
+     "keep": true
+    },
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": "w5",
+     "face": "sad"
+    },
+    {
+     "who": "bruno",
+     "do": "look",
+     "at": "w4",
+     "turn": 35,
+     "nod": 20
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bruno",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w4",
+     "on": "bruno",
+     "size": "close",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "text": "Por eso mi sombra se fue."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "look": "gym_dim",
+   "place": {
+    "pacu": [
+     -2.6,
+     13.0,
+     180
+    ],
+    "kai": [
+     2.6,
+     13.0,
+     180
+    ]
+   },
+   "frames": [
+    {
+     "name": "escenario",
+     "pos": [
+      0,
+      -9,
+      0
+     ],
+     "size": [
+      14,
+      3.0,
+      11
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": "w8",
+     "turn": 40
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "at": "w8",
+     "turn": -40
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w10",
+     "face": "terror"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "w10",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:escenario",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "move": "push",
+     "amount": 0.5
+    },
+    {
+     "at": "w7",
+     "on": [
+      "pacu",
+      "kai"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 180,
+     "world_az": true
+    },
+    {
+     "at": "w11",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_sob_0",
+     "w4",
+     0.45
+    ]
+   ],
+   "text": "Pero todas las tardes, en el gimnasio vacío, se escuchaba llorar a alguien."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "look": "gym_dim",
+   "place": {
+    "pacu": [
+     -2.6,
+     13.0,
+     180
+    ],
+    "kai": [
+     2.6,
+     13.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": "w1",
+     "pose": "shrug",
+     "face": "worried",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "w2",
+     "pose": "shrug",
+     "face": "sus",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "kai"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 195,
+     "world_az": true
+    }
+   ],
+   "text": "Y nadie sabía quién era."
+  },
+  {
+   "set": "bedroom",
+   "look": "room_night",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -2.2,
+     2.0,
+     -35
+    ],
+    "som": [
+     2.2,
+     2.0,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "som",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "pacu",
+     "do": "point",
+     "at": "w5",
+     "xy": [
+      2.2,
+      3.5
+     ],
+     "angry": true,
+     "face": "furious"
+    },
+    {
+     "who": "som",
+     "do": "face",
+     "at": "w9",
+     "face": "shock"
+    },
+    {
+     "who": "som",
+     "do": "face",
+     "at": "w12",
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "som"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w11",
+     "on": "som",
+     "size": "close",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "text": "La noche antes del festival, le grité a mi sombra: ¡Todo esto es tu culpa!"
+  },
+  {
+   "set": "bedroom",
+   "look": "room_night",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -2.2,
+     2.0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "scream",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w1"
+    }
+   ],
+   "text": "¡Déjame en paz!"
+  },
+  {
+   "set": "bedroom",
+   "look": "room_night",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "som": [
+     1.5,
+     1.0,
+     -40
+    ],
+    "pacu": [
+     -3.4,
+     0.4,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "som",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "som",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      5.6,
+      3.2
+     ]
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "som",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    }
+   ],
+   "text": "Y se fue."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mia": [
+     -6.0,
+     7.0,
+     180
+    ],
+    "kai": [
+     -2.4,
+     8.6,
+     180
+    ],
+    "bruno": [
+     1.4,
+     7.0,
+     180
+    ],
+    "ivy": [
+     5.0,
+     8.6,
+     180
+    ],
+    "profe": [
+     8.4,
+     7.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "kai",
+     "do": "hop",
+     "at": 0.1
+    },
+    {
+     "who": "ivy",
+     "do": "wave",
+     "at": 0.2
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mia",
+      "kai",
+      "bruno",
+      "ivy",
+      "profe"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 180,
+     "world_az": true
+    }
+   ],
+   "text": "Llegó el viernes."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -6.0,
+     -10.6,
+     -90,
+     -1.6
+    ]
+   },
+   "props": [
+    {
+     "prop": "microphone",
+     "name": "micrófono",
+     "pos": [
+      1.5,
+      -9.8,
+      1.6
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "pacu",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -0.2,
+      -10.6
+     ]
+    },
+    {
+     "who": "pacu",
+     "do": "turn",
+     "at": "w5",
+     "yaw": 0
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w7",
+     "face": "scream"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w9",
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": "w10",
+     "turn": 20
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": -28,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": [
+      "pacu",
+      "prop:micrófono"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_mic_0",
+     "w7",
+     0.4
+    ],
+    [
+     "openverse/ov_heartbeat_0",
+     "w9",
+     0.6
+    ]
+   ],
+   "text": "Subí al escenario del gimnasio, abrí la boca, y no salió nada."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mia": [
+     -6.0,
+     7.0,
+     180
+    ],
+    "kai": [
+     -2.4,
+     8.6,
+     180
+    ],
+    "bruno": [
+     1.4,
+     7.0,
+     180
+    ],
+    "ivy": [
+     5.0,
+     8.6,
+     180
+    ],
+    "profe": [
+     8.4,
+     7.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "ivy",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "profe",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mia",
+      "kai",
+      "bruno"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 180,
+     "world_az": true
+    }
+   ],
+   "text": "Todos me miraban."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mia": [
+     -6.0,
+     7.0,
+     180
+    ],
+    "kai": [
+     -2.4,
+     8.6,
+     180
+    ],
+    "bruno": [
+     1.4,
+     7.0,
+     180
+    ],
+    "ivy": [
+     5.0,
+     8.6,
+     180
+    ],
+    "profe": [
+     8.4,
+     7.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "bruno",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      0,
+      -12
+     ],
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "ivy",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bruno",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_laugh_0",
+     0,
+     0.45
+    ]
+   ],
+   "text": "Bruno se reía."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -0.2,
+     -10.6,
+     0,
+     -1.6
+    ]
+   },
+   "props": [
+    {
+     "prop": "microphone",
+     "name": "micrófono",
+     "pos": [
+      1.5,
+      -9.8,
+      1.6
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "pacu",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w1",
+     0.5
+    ]
+   ],
+   "text": "Entonces la vi."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "som": [
+     -0.9,
+     13.0,
+     160
+    ],
+    "bsom": [
+     0.9,
+     13.0,
+     200
+    ]
+   },
+   "frames": [
+    {
+     "name": "abrazo",
+     "pos": [
+      0,
+      13,
+      0
+     ],
+     "size": [
+      4.2,
+      3.0,
+      5.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "som",
+     "do": "hug",
+     "at": "w0",
+     "to": "bsom",
+     "face": "sad",
+     "until": "end",
+     "cheat": -1
+    },
+    {
+     "who": "bsom",
+     "do": "face",
+     "at": "w1",
+     "face": "cry"
+    }
+   ],
+   "contacts": [
+    [
+     "som",
+     "bsom",
+     "w0",
+     "end"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:abrazo",
+     "size": "wide",
+     "height": "chest",
+     "az": 180,
+     "world_az": true,
+     "amount": 0.5
+    },
+    {
+     "at": "w4",
+     "on": "prop:abrazo",
+     "size": "medium",
+     "height": "chest",
+     "az": 165,
+     "world_az": true
+    }
+   ],
+   "text": "Mi sombra estaba al fondo, abrazando a otra sombra."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "bsom": [
+     0,
+     13.0,
+     180
+    ]
+   },
+   "frames": [
+    {
+     "name": "chiquita",
+     "pos": [
+      0,
+      13,
+      0
+     ],
+     "size": [
+      2.6,
+      3.0,
+      3.4
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "bsom",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_face",
+     "face": "cry"
+    },
+    {
+     "who": "bsom",
+     "do": "pose",
+     "at": "w3",
+     "pose": "neutral",
+     "face": "sob"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:chiquita",
+     "size": "medium",
+     "height": "chest",
+     "az": 180,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_sob_1",
+     0,
+     0.45
+    ]
+   ],
+   "text": "Una chiquita, que lloraba."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mia": [
+     -6.0,
+     7.0,
+     180
+    ],
+    "kai": [
+     -2.4,
+     8.6,
+     180
+    ],
+    "bruno": [
+     1.4,
+     7.0,
+     180
+    ],
+    "ivy": [
+     5.0,
+     8.6,
+     180
+    ],
+    "profe": [
+     8.4,
+     7.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bruno",
+     "do": "shock",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bruno",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w4"
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_sting_1",
+     "w3",
+     0.35
+    ]
+   ],
+   "text": "Era la de Bruno."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "bsom": [
+     -9.0,
+     12.4,
+     180
+    ]
+   },
+   "frames": [
+    {
+     "name": "chiquita",
+     "pos": [
+      -9,
+      12.4,
+      0
+     ],
+     "size": [
+      2.6,
+      3.0,
+      3.4
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "bsom",
+     "do": "sit",
+     "at": 0,
+     "on": "floor"
+    },
+    {
+     "who": "bsom",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:chiquita",
+     "size": "wide",
+     "height": "chest",
+     "az": 180,
+     "world_az": true
+    }
+   ],
+   "text": "Nunca se había ido."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "bsom": [
+     -9.0,
+     12.4,
+     180
+    ],
+    "bruno": [
+     1.4,
+     5.0,
+     180
+    ]
+   },
+   "frames": [
+    {
+     "name": "chiquita",
+     "pos": [
+      -9,
+      12.4,
+      0
+     ],
+     "size": [
+      2.6,
+      3.0,
+      3.4
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "bsom",
+     "do": "sit",
+     "at": 0,
+     "on": "floor"
+    },
+    {
+     "who": "bsom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "bruno",
+     "do": "pose",
+     "at": 0,
+     "pose": "arms_crossed",
+     "face": "angry",
+     "keep": true
+    },
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": "w9",
+     "face": "sad"
+    },
+    {
+     "who": "bsom",
+     "do": "face",
+     "at": "w11",
+     "face": "sob"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:chiquita",
+     "size": "medium",
+     "height": "chest",
+     "az": 165,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "bruno",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w11",
+     "on": "prop:chiquita",
+     "size": "medium",
+     "height": "chest",
+     "az": 195,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_sob_0",
+     "w11",
+     0.4
+    ]
+   ],
+   "text": "Se escondía ahí para hacer lo único que Bruno no se atrevía: llorar."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -4.4,
+     0.5,
+     0
+    ],
+    "bsom": [
+     -0.4,
+     0.8,
+     0
+    ],
+    "bruno": [
+     3.9,
+     0.5,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "bsom",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "pacu",
+     "do": "point",
+     "at": "w6",
+     "xy": [
+      -0.4,
+      3.0
+     ],
+     "face": "happy"
+    },
+    {
+     "who": "bruno",
+     "do": "shock",
+     "at": "w9"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "bsom",
+      "bruno"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w9",
+     "on": [
+      "bsom",
+      "bruno"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "text": "Bajé del escenario y le dije: Bruno, creo que esto es tuyo."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "bsom": [
+     -0.8,
+     0.8,
+     -30
+    ],
+    "bruno": [
+     2.9,
+     0.5,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "bruno",
+     "do": "look",
+     "at": 0.1,
+     "turn": 20,
+     "nod": 22
+    },
+    {
+     "who": "bsom",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "bsom",
+     "do": "look",
+     "at": 0.2,
+     "turn": -20,
+     "nod": -15
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "bsom",
+      "bruno"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "text": "Bruno miró a su sombra."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "bruno": [
+     2.6,
+     0.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": "w3",
+     "face": "teary"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bruno",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.4
+    }
+   ],
+   "text": "Le tembló la boca."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "bsom": [
+     -0.1,
+     1.0,
+     -70
+    ],
+    "bruno": [
+     1.8,
+     1.0,
+     60
+    ],
+    "mia": [
+     -5.4,
+     -2.6,
+     -20
+    ],
+    "kai": [
+     6.6,
+     -2.6,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "bruno",
+     "do": "hug",
+     "at": 0.1,
+     "to": "bsom",
+     "face": "cry",
+     "until": "end"
+    },
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": "w3",
+     "face": "sob"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "contacts": [
+    [
+     "bruno",
+     "bsom",
+     "w0",
+     "end"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "bruno",
+      "bsom"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "bruno",
+      "bsom",
+      "mia",
+      "kai"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_hug_1",
+     0.1,
+     0.3
+    ]
+   ],
+   "text": "Y la abrazó, llorando delante de todos."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mia": [
+     -3.4,
+     7.0,
+     180
+    ],
+    "kai": [
+     0,
+     8.0,
+     180
+    ],
+    "ivy": [
+     3.4,
+     7.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "ivy",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mia",
+      "kai",
+      "ivy"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 180,
+     "world_az": true
+    }
+   ],
+   "text": "Nadie se rio."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -2.0,
+     0.8,
+     -35
+    ],
+    "bruno": [
+     2.0,
+     0.8,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "pacu",
+     "do": "hold",
+     "at": 0,
+     "item": "mic",
+     "until": "w3"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bruno",
+     "do": "hold",
+     "at": "w3",
+     "item": "mic"
+    },
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    }
+   ],
+   "contacts": [
+    [
+     "pacu",
+     "bruno",
+     "w0",
+     "end"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "bruno"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "text": "Le di un micrófono."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -1.7,
+     0.8,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "hold",
+     "at": 0,
+     "item": "mic",
+     "arm": "down"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": 0.2,
+     "turn": -15
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "text": "¿Cantas conmigo?"
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -2.0,
+     -10.4,
+     0,
+     -1.6
+    ],
+    "bruno": [
+     2.0,
+     -10.4,
+     0,
+     -1.6
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "hold",
+     "at": 0,
+     "item": "mic",
+     "face": "scream"
+    },
+    {
+     "who": "bruno",
+     "do": "hold",
+     "at": 0,
+     "item": "mic",
+     "face": "scream"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": 0.35,
+     "nod": -18,
+     "turn": -12
+    },
+    {
+     "who": "bruno",
+     "do": "look",
+     "at": 0.5,
+     "nod": -18,
+     "turn": 12
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": 0.9,
+     "nod": 10,
+     "turn": 10
+    },
+    {
+     "who": "bruno",
+     "do": "look",
+     "at": 1.05,
+     "nod": 8,
+     "turn": -10
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "bruno"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_mic_0",
+     0.1,
+     0.6
+    ]
+   ],
+   "text": "Cantamos horrible."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -2.0,
+     -10.4,
+     0,
+     -1.6
+    ],
+    "bruno": [
+     2.0,
+     -10.4,
+     0,
+     -1.6
+    ]
+   },
+   "props": [
+    {
+     "prop": "window_broken",
+     "name": "ventanas",
+     "pos": [
+      15.5,
+      -16.3,
+      5.5
+     ],
+     "show": "w2"
+    },
+    {
+     "prop": "window_broken",
+     "name": "ventana2",
+     "pos": [
+      -15.5,
+      -16.3,
+      5.5
+     ],
+     "show": "w3"
+    },
+    {
+     "prop": "glass_shard",
+     "name": "vidrio0",
+     "pos": [
+      14.5,
+      -16,
+      7
+     ],
+     "show": "w2",
+     "path": [
+      [
+       0,
+       14.5,
+       -16,
+       0,
+       7,
+       0
+      ],
+      [
+       "w2",
+       14.5,
+       -16,
+       0,
+       7,
+       0
+      ],
+      [
+       "w4",
+       15.5,
+       -13.0,
+       200,
+       0.1,
+       300
+      ]
+     ]
+    },
+    {
+     "prop": "glass_shard",
+     "name": "vidrio1",
+     "pos": [
+      15.8,
+      -16,
+      7
+     ],
+     "show": "w2",
+     "path": [
+      [
+       0,
+       15.8,
+       -16,
+       0,
+       9,
+       0
+      ],
+      [
+       "w2",
+       15.8,
+       -16,
+       0,
+       9,
+       0
+      ],
+      [
+       "w4",
+       14.8,
+       -12.0,
+       200,
+       0.1,
+       300
+      ]
+     ]
+    },
+    {
+     "prop": "glass_shard",
+     "name": "vidrio2",
+     "pos": [
+      16.6,
+      -16,
+      7
+     ],
+     "show": "w2",
+     "path": [
+      [
+       0,
+       16.6,
+       -16,
+       0,
+       8,
+       0
+      ],
+      [
+       "w2",
+       16.6,
+       -16,
+       0,
+       8,
+       0
+      ],
+      [
+       "w4",
+       18.1,
+       -11.0,
+       200,
+       0.1,
+       300
+      ]
+     ]
+    },
+    {
+     "prop": "glass_shard",
+     "name": "vidrio3",
+     "pos": [
+      15.2,
+      -16,
+      7
+     ],
+     "show": "w2",
+     "path": [
+      [
+       0,
+       15.2,
+       -16,
+       0,
+       6.5,
+       0
+      ],
+      [
+       "w2",
+       15.2,
+       -16,
+       0,
+       6.5,
+       0
+      ],
+      [
+       "w4",
+       12.7,
+       -13.0,
+       200,
+       0.1,
+       300
+      ]
+     ]
+    },
+    {
+     "prop": "glass_shard",
+     "name": "vidrio4",
+     "pos": [
+      -14.5,
+      -16,
+      7
+     ],
+     "show": "w3",
+     "path": [
+      [
+       0,
+       -14.5,
+       -16,
+       0,
+       7,
+       0
+      ],
+      [
+       "w3",
+       -14.5,
+       -16,
+       0,
+       7,
+       0
+      ],
+      [
+       1.75,
+       -15.5,
+       -12.0,
+       200,
+       0.1,
+       300
+      ]
+     ]
+    },
+    {
+     "prop": "glass_shard",
+     "name": "vidrio5",
+     "pos": [
+      -15.8,
+      -16,
+      7
+     ],
+     "show": "w3",
+     "path": [
+      [
+       0,
+       -15.8,
+       -16,
+       0,
+       9,
+       0
+      ],
+      [
+       "w3",
+       -15.8,
+       -16,
+       0,
+       9,
+       0
+      ],
+      [
+       1.75,
+       -14.8,
+       -11.0,
+       200,
+       0.1,
+       300
+      ]
+     ]
+    },
+    {
+     "prop": "glass_shard",
+     "name": "vidrio6",
+     "pos": [
+      -16.6,
+      -16,
+      7
+     ],
+     "show": "w3",
+     "path": [
+      [
+       0,
+       -16.6,
+       -16,
+       0,
+       8,
+       0
+      ],
+      [
+       "w3",
+       -16.6,
+       -16,
+       0,
+       8,
+       0
+      ],
+      [
+       1.75,
+       -18.1,
+       -13.0,
+       200,
+       0.1,
+       300
+      ]
+     ]
+    },
+    {
+     "prop": "glass_shard",
+     "name": "vidrio7",
+     "pos": [
+      -15.2,
+      -16,
+      7
+     ],
+     "show": "w3",
+     "path": [
+      [
+       0,
+       -15.2,
+       -16,
+       0,
+       6.5,
+       0
+      ],
+      [
+       "w3",
+       -15.2,
+       -16,
+       0,
+       6.5,
+       0
+      ],
+      [
+       1.75,
+       -12.7,
+       -12.0,
+       200,
+       0.1,
+       300
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "v1",
+     "pos": [
+      15.5,
+      -16,
+      2.5
+     ],
+     "size": [
+      7,
+      3.0,
+      9
+     ]
+    },
+    {
+     "name": "v2",
+     "pos": [
+      -15.5,
+      -16,
+      2.5
+     ],
+     "size": [
+      7,
+      3.0,
+      9
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "bruno",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:v1",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "kick": "w2"
+    },
+    {
+     "at": "w3",
+     "on": "prop:v2",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "kick": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_glass_0",
+     "w2",
+     0.7
+    ],
+    [
+     "openverse/ov_glass_1",
+     "w3",
+     0.7
+    ]
+   ],
+   "text": "Se rompieron dos ventanas."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "som": [
+     0,
+     9.0,
+     180
+    ],
+    "mia": [
+     -4.6,
+     9.4,
+     180
+    ],
+    "kai": [
+     4.6,
+     9.4,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "som",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "som",
+     "do": "alive",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": 0.2
+    },
+    {
+     "who": "kai",
+     "do": "hop",
+     "at": 0.5
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "som",
+      "mia",
+      "kai"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 180,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "som",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "text": "Pero esa vez mi sombra no hizo nada."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "som": [
+     -2.5,
+     9.0,
+     180
+    ],
+    "bsom": [
+     2.5,
+     9.0,
+     180
+    ]
+   },
+   "frames": [
+    {
+     "name": "sentados",
+     "pos": [
+      0,
+      9,
+      0
+     ],
+     "size": [
+      9.0,
+      3.0,
+      4.4
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "som",
+     "do": "sit",
+     "at": 0,
+     "on": "floor"
+    },
+    {
+     "who": "bsom",
+     "do": "sit",
+     "at": 0.1,
+     "on": "floor"
+    },
+    {
+     "who": "som",
+     "do": "loop",
+     "at": 0.5,
+     "kind": "clap"
+    },
+    {
+     "who": "bsom",
+     "do": "loop",
+     "at": 0.6,
+     "kind": "clap"
+    },
+    {
+     "who": "som",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "bsom",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:sentados",
+     "size": "wide",
+     "height": "chest",
+     "az": 180,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_applause_0",
+     0.5,
+     0.35
+    ]
+   ],
+   "text": "Solo se sentó a aplaudir."
+  },
+  {
+   "set": "gym",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     0,
+     -10.2,
+     0,
+     -1.6
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "hold",
+     "at": 0,
+     "item": "mic",
+     "arm": "down"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": "w5",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "ground",
+     "az": 15
+    },
+    {
+     "at": "w5",
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w6",
+     0.6
+    ]
+   ],
+   "text": "Porque por fin me había atrevido yo."
+  },
+  {
+   "set": "dining_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -0.6,
+     2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": "w3",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "ground",
+     "az": 0
+    }
+   ],
+   "text": "Ahora me atrevo a todo."
+  },
+  {
+   "set": "dining_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -0.6,
+     2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": "w2",
+     "turn": -35
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w2",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "text": "Bueno, a casi todo."
+  },
+  {
+   "set": "dining_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -1.8,
+     2.0,
+     0
+    ],
+    "mom": [
+     9.0,
+     0.5,
+     -60
+    ]
+   },
+   "props": [
+    {
+     "prop": "lamp_broken",
+     "name": "lámpara",
+     "pos": [
+      1.6,
+      2.0,
+      0
+     ],
+     "scale": 1.2
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "point",
+     "at": "w8",
+     "xy": [
+      1.6,
+      4.0
+     ],
+     "face": "worried"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": [
+      "pacu",
+      "prop:lámpara"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w9",
+     0.4
+    ]
+   ],
+   "text": "Todavía no le dije a mi mamá que rompí su lámpara."
+  },
+  {
+   "set": "dining_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -0.6,
+     2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": 0.1,
+     "turn": 45
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": "w3",
+     "turn": -45
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w4",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "text": "Oye, ¿dónde está mi sombra?"
+  },
+  {
+   "set": "dining_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "som": [
+     -6.0,
+     1.0,
+     -90
+    ],
+    "pacu": [
+     -10.0,
+     2.6,
+     -90
+    ],
+    "mom": [
+     8.6,
+     0.5,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "som",
+     "do": "hold",
+     "at": 0,
+     "item": "lamp_broken",
+     "face": "evil"
+    },
+    {
+     "who": "som",
+     "do": "run",
+     "at": 0,
+     "to": [
+      5.4,
+      1.0
+     ],
+     "stop": true
+    },
+    {
+     "who": "pacu",
+     "do": "run",
+     "at": 0.1,
+     "to": [
+      1.6,
+      2.6
+     ],
+     "stop": true
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "som",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w5",
+     "face": "furious"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "som",
+     "size": "medium",
+     "height": "chest",
+     "az": -50,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w2",
+     "on": [
+      "som",
+      "mom"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -35,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": -30
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_run_1",
+     0,
+     0.5
+    ],
+    [
+     "whoosh",
+     0,
+     0.5
+    ]
+   ],
+   "text": "¡No! ¡Vuelve! ¡A la cocina no!"
+  },
+  {
+   "set": "dining_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -2.4,
+     2.0,
+     0
+    ],
+    "som": [
+     2.4,
+     2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "point",
+     "at": 0.05,
+     "xy": [
+      0,
+      20
+     ],
+     "face": "happy"
+    },
+    {
+     "who": "som",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "som",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hips",
+     "face": "evil",
+     "keep": true
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w8",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "som"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "som",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w8"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w2",
+     0.5
+    ]
+   ],
+   "text": "Dale like y suscríbete, o lo va a hacer tu sombra."
+  }
+ ]
+}

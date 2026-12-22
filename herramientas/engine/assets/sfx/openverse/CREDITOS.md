@@ -21,3 +21,12 @@
 | ov_scream_1.wav | Zombie Monster Scream | redafs | BY 4.0 | https://freesound.org/people/redafs/sounds/348310 |
 | ov_hug_0.wav | Squish impact | Bertsz | CC0 1.0 | https://freesound.org/people/Bertsz/sounds/500912 |
 | ov_hug_1.wav | Gooey Squish | editor_adp | CC0 1.0 | https://freesound.org/people/editor_adp/sounds/269482 |
+| ov_sob_0.wav | cry.wav | galora | CC0 1.0 | https://freesound.org/people/galora/sounds/319019 |
+| ov_sob_1.wav | Female sobbing | MadamVicious | CC0 1.0 | https://freesound.org/people/MadamVicious/sounds/368388 |
+| ov_glass_0.wav | window breaking | RangoAnimations | CC0 1.0 | https://freesound.org/people/RangoAnimations/sounds/613879 |
+| ov_glass_1.wav | Breaking_Mirror.wav | LazyLids | CC0 1.0 | https://freesound.org/people/LazyLids/sounds/369070 |
+| ov_applause_0.wav | Applause 2.WAV | Sandermotions | CC0 1.0 | https://freesound.org/people/Sandermotions/sounds/277021 |
+| ov_applause_1.wav | Applause 1.wav | jayfrosting | CC0 1.0 | https://freesound.org/people/jayfrosting/sounds/333387 |
+| ov_laugh_0.wav | Boy or Young Child Laughing | OBXJohn | CC0 1.0 | https://freesound.org/people/OBXJohn/sounds/365632 |
+| ov_cardoor_0.wav | Car door closing; sudden_1-2.aif | domrodrig | CC0 1.0 | https://freesound.org/people/domrodrig/sounds/119068 |
+| ov_mic_0.wav | Short microphone feedback | Breviceps | CC0 1.0 | https://freesound.org/people/Breviceps/sounds/489566 |
