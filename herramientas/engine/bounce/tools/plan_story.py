@@ -862,6 +862,9 @@ def build_beat(plan, i):
             a.show(t, False)
             S.effect(t, "sparkle", pos=(a.value("root.x", t), a.value("root.y", t), 2.5), n=6, area=1.6)
             S.effect(t, "sfx", name="ui_pop", gain=0.5)
+        elif verb == "puf":                          # sparkles + pop at a spot, for a meme prop that disappears: {"pos": [x, y, z]}
+            S.effect(t, "sparkle", pos=tuple(d["pos"]), n=6, area=1.6)
+            S.effect(t, "sfx", name="ui_pop", gain=0.5)
         elif verb == "show":
             a.visible = [(0.0, False), (t, True)]
         else:

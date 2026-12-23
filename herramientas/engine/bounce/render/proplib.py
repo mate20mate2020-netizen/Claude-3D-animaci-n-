@@ -1008,7 +1008,7 @@ def meme(k, name):
     nt.links.new(tx.outputs["Color"], b.inputs["Base Color"])
     nt.links.new(tx.outputs["Color"], b.inputs["Emission Color"])
     nt.links.new(tx.outputs["Alpha"], b.inputs["Alpha"])
-    b.inputs["Emission Strength"].default_value = 0.2 if "glorp" in name else 0.45          # que se lea también de noche
+    b.inputs["Emission Strength"].default_value = 0.2 if "glorp" in name or "gucci" in name else 0.45          # que se lea también de noche
     b.inputs["Roughness"].default_value = 0.9
     m.surface_render_method = "DITHERED"
     me.materials.append(m)
