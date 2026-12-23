@@ -679,6 +679,8 @@ def build_beat(plan, i):
             reactions.append((t, a))
         elif verb == "loop":                         # repeated arm motion: scrub / stir / sharpen
             A.loop(a, t, at(d["until"]) if "until" in d else dur, kind=d.get("kind", "scrub"))
+        elif verb == "dribble":                      # Huss: {"times": [ball hits the floor...], "until"}
+            A.dribble(a, [at(x) for x in d["times"]], at(d["until"]) if "until" in d else dur)
         elif verb == "sit":                          # {"on": "chair2" | "bench1" | "bed" | "swing1" | "floor", "h"}
             on = d.get("on", "floor")
             if on == "floor":

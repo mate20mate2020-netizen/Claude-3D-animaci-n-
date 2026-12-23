@@ -16,6 +16,8 @@ PROPS = {
     "meme_vid_glorp_repitan": dict(size=(1.40, 0.1, 1.0)),
     "meme_vid_glorp_golpe": dict(size=(1.75, 0.1, 1.0)),
     "meme_vid_glorp_tranqui": dict(size=(1.49, 0.1, 1.0)),
+    "basketball": dict(size=(1.3, 1.3, 1.3)),
+    "gorro_huss": dict(size=(1.6, 1.6, 1.6), hand=True),
     "mesa_alcalde": dict(size=(5.8, 2.4, 2.7)),
     "meme_vid_aplauso": dict(size=(0.70, 0.1, 1.0)),
     "meme_vid_patryk": dict(size=(0.54, 0.1, 1.0)),

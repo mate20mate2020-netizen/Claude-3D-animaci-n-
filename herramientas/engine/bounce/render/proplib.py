@@ -798,6 +798,24 @@ def mesa_alcalde(k):
     k.cyl(0.75, 0.12, (0, 1.12, 1.15), "#facc15", rot=(90, 0, 0), sides=24, bevel=0.03)
 
 
+def basketball(k):
+    k.sphere(0.65, (0, 0, 0.65), "#f08020", rough=0.6)
+    for r in ((0, 0, 0), (90, 0, 0), (0, 90, 0)):
+        k.torus(0.645, 0.022, (0, 0, 0.65), "#26160c", rot=r, seg=36, ring=6)
+
+
+def gorro_huss(k):
+    """Huss' blue beanie with a yellow star (wear it on "Head": base at the chin)."""
+    b = "#1d3fc4"
+    k.sphere(0.74, (0, 0, 1.12), b, scale=(1, 1, 0.8), rough=0.8)
+    k.cyl(0.77, 0.32, (0, 0, 1.1), "#1836ad", sides=32, rough=0.8, bevel=0.1)
+    for i in range(5):                                    # star = 5 thin diamonds around its centre
+        a = math.radians(90 + 72 * i)
+        for s in (-1, 1):
+            k.box((0.17, 0.05, 0.055), (0.075 * math.cos(a) + s * 0.022 * math.sin(a), 0.79, 1.12 + 0.075 * math.sin(a) - s * 0.022 * math.cos(a)),
+                  "#facc15", rot=(0, -math.degrees(a) - s * 15, 0), emit=0.3, bevel=0)
+
+
 def bisturi(k):
     k.box((0.2, 1.1, 0.14), (0, -0.2, 0.07), "#38bdf8", bevel=0.03)
     k.box((0.07, 0.8, 0.24), (0, 0.7, 0.1), "#f1f5f9", rough=0.15, bevel=0.0)
@@ -962,7 +980,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
     "sillon_doble banquito bisturi pozo_pared luz_rayo gorro bufanda bota abrigo manga papel_carta helado marco_ventana "
-    "ventana_abierta regalos mesa_alcalde").split()}
+    "ventana_abierta regalos mesa_alcalde basketball gorro_huss").split()}
 
 
 def meme(k, name):

@@ -487,6 +487,27 @@ DANCES = {        # kind: (base pose, {channel: amplitude}, {channel: phase in f
 }
 
 
+def dribble(a, times, t1):
+    """Huss: crosses a ball from hand to hand; it hits the floor at every time in `times`. Hands follow the ball."""
+    ts = sorted(times)
+    pose(a, max(0.0, ts[0] - 0.4), {"arms.swing": (52, 52), "arms.raise": (0, 0), "head.nod": 4}, dip=False)
+
+    @a.layer
+    def _drib(actor, t):
+        if t < ts[0] - 0.3 or t >= t1:
+            return {}
+        w = lambda u: math.exp(-(u / 0.06) ** 2)
+        out = {"larm.swing": 0.0, "rarm.swing": 0.0, "root.z": 0.0}
+        n = sum(1 for x in ts if x <= t)                    # hits so far: even = ball by the right hand
+        for i, x in enumerate(ts):
+            out["rarm.swing" if i % 2 == 0 else "larm.swing"] -= 30 * w(t - x + 0.03)
+            out["root.z"] -= 0.14 * w(t - x)
+        near = min(ts, key=lambda x: abs(x - t))
+        s = max(-1.0, min(1.0, (t - near) / 0.07)) * (1 if ts.index(near) % 2 == 0 else -1)
+        out.update({"torso.roll": 5 * s, "head.tilt": -6 * s})
+        return out
+
+
 def loop(a, t0, t1, kind="scrub", scene=None):
     """Loops (0Il f1-46, f171-200; wQ f89-111). The base pose is keyed with pose() at t0 (sprung); the cycle is an
     exact, unsprung trapezoid-wave layer (STYLE 3 'Loops') from t0+2 fr to t1, so every extreme is a 2-3 fr
