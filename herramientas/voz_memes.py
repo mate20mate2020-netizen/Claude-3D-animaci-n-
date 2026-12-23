@@ -48,7 +48,7 @@ for i, t in enumerate(times):                              # palabras que el rec
 vo = load(mp3, "atempo=%s,loudnorm=I=-16:TP=-2:LRA=9" % V)
 times = [[a / V, b / V] for a, b in times]
 # palabra después de la cual se frena la voz (n-ésima aparición), nombre y largo de la pausa
-INS = [("escudo.", 1, "esq", 1.75), ("saxofones.", 1, "sax", 1.95), ("alien.", 1, "glorp", 5.15), ("estilo.", 1, "morty", 2.5), ("desaparecía.", 1, "gato", 2.35),
+INS = [("escudo.", 1, "esq", 1.75), ("estrés", 1, "cort", 2.75), ("saxofones.", 1, "sax", 1.95), ("peinado.", 1, "folk", 2.7), ("alien.", 1, "glorp", 5.15), ("estilo.", 1, "morty", 2.5), ("desaparecía.", 1, "gato", 2.35),
        ("pelota.", 1, "huss", 2.75), ("conejo.", 1, "petrik", 1.55), ("rompió.", 1, "tranqui", 2.85), ("aplaudió.", 1, "gato2", 1.7), ("uno.", 1, "vuelven", 3.3)]
 pts = []
 for w, n, name, d in INS:
@@ -83,6 +83,8 @@ put(cut(load(A + "esqueleto.wav"), 0, 1.6, 0.8), T["esq"])
 sx = load(A + "saxofones_musica.wav")
 put(cut(sx, 0.35, 2.15, 0.62), T["sax"])
 put(cut(sx, 2.15, 2.15 + nt[words.index("golpe...")][1] + 0.05 - T["sax"] - 1.8, 0.2, b=0.02), T["sax"] + 1.8)      # sigue bajito y se corta de golpe en "silencio"
+put(cut(load(A + "cortisol.wav"), 6.38, 8.98, 0.55, b=0.04), T["cort"])
+put(cut(load(A + "folk.wav"), 6.42, 8.98, 0.8, b=0.08), T["folk"])
 g = load(A + "glorp.wav")
 put(cut(g, 0, 3.17, 1.0), T["glorp"])
 put(cut(g, 11.74, 13.0, 1.1), T["glorp"] + 3.17)

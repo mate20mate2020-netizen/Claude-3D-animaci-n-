@@ -117,6 +117,23 @@ LOOKS["sillones"] = dict(      # the armchair world: warm, cosy, hazy towards th
     sun=dict(energy=2.3, elev=58.0, az=-30.0, color="#ffe2b8", angle=5.0),
     ambient=dict(color="#d8a8e0", strength=0.62),
     sky=[(0.0, "#f9bd84"), (0.2, "#e98a7c"), (0.5, "#9a4f86"), (1.0, "#43235c")])
+LOOKS["pueblo_dia"] = dict(    # pueblito de dia: cielo celeste suave, luz calida, sombras lilas claras
+    exposure=0.04, sat=1.08, contrast=0.04, lift=(0.0, 0.0, 0.0),
+    bloom=0.25, bloom_threshold=0.95, bloom_size=0.5,
+    haze=dict(color="#c9dcf0", start=70.0, scale=190.0, max=0.6),
+    dof=((18.0, 0.0), (10.0, 2.0), (5.5, 5.0)),
+    sun=dict(energy=2.7, elev=48.0, az=-38.0, color="#fff0d8", angle=3.0),
+    ambient=dict(color="#b9c4ee", strength=0.72),
+    sky=[(0.0, "#dce7f1"), (0.12, "#c3d6ea"), (0.4, "#a3c0e2"), (1.0, "#7da5d6")],
+    clouds=[(0.5, "#dfe6f0"), (0.75, "#ffffff")])
+LOOKS["pueblo_noche"] = dict(  # pueblito de noche: azul marino con estrellitas, ventanas y faroles calidos
+    exposure=0.12, sat=1.1, contrast=0.03, lift=(0.0, 0.0, 0.0), night=True,
+    bloom=0.5, bloom_threshold=0.9, bloom_size=0.55,
+    haze=dict(color="#22345f", start=60.0, scale=130.0, max=0.6),
+    dof=((18.0, 0.0), (10.0, 2.0), (5.5, 5.0)),
+    sun=dict(energy=1.9, elev=50.0, az=35.0, color="#dbe5ff", angle=3.0),
+    ambient=dict(color="#93a0d4", strength=0.6),
+    sky_night=[(0.0, "#3a4f86"), (0.12, "#2a3d74"), (0.4, "#1a2a58"), (1.0, "#101b40")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -581,7 +598,7 @@ def sky(scene, kind, lk):
     L(py, comb.inputs["Y"])
     dome = comb.outputs[0]
     if kind == "night":
-        col = ramp(z, [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
+        col = ramp(z, lk.get("sky_night") or [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
         # big sparse grey 4-point stars + a few small dots
         rot = nt.nodes.new("ShaderNodeVectorRotate")
         rot.rotation_type = "Z_AXIS"
@@ -612,7 +629,8 @@ def sky(scene, kind, lk):
         star = math("MULTIPLY", star, math("ADD", 0.45, math("MULTIPLY", cs.outputs[1], 0.5)))
         above = math("GREATER_THAN", z, 0.06)
         star = math("MULTIPLY", star, above)
-        col = mixc(star, col, hexcol("#8a90b8"))
+        if not lk.get("sky_night"):
+            col = mixc(star, col, hexcol("#8a90b8"))
         # tiny dots
         vor2 = nt.nodes.new("ShaderNodeTexVoronoi")
         vor2.voronoi_dimensions = "2D"
@@ -622,7 +640,7 @@ def sky(scene, kind, lk):
         cs2 = nt.nodes.new("ShaderNodeSeparateColor")
         L(vor2.outputs["Color"], cs2.inputs[0])
         dot = math("MULTIPLY", dot, math("GREATER_THAN", cs2.outputs[0], 0.7))
-        dot = math("MULTIPLY", dot, math("MULTIPLY", above, 0.0))
+        dot = math("MULTIPLY", dot, math("MULTIPLY", above, 0.8 if lk.get("sky_night") else 0.0))
         col = mixc(dot, col, hexcol("#9aa0c8"))
     else:
         col = ramp(z, lk.get("sky") or [(0.0, "#cfe9f6"), (0.06, "#a9d6f6"), (0.25, "#5aa6f2"), (0.7, "#2a78e6")])

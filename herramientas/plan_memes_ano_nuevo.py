@@ -55,9 +55,12 @@ def POSE(who, at, face, **ch):
 
 
 cast = {"pacu": "pacu", "abuela": "grandma", "huss": "huss"}
-CALLE = dict(set="driveway", look="night", life=[0, 0])
-PLAZA = dict(set="plaza_memes", look="noche_baile", life=[0, 0])
-JUEGOS = dict(set="park", look="night", life=[0, 0])
+N = "pueblo_noche"
+PLAZA = dict(set="plaza_pueblo", look=N, life=[0, 0])
+JUEGOS = dict(set="parque_pueblo", look=N, life=[0, 0])
+CALLES = {2: "calle_amarilla", 5: "calle_lila", 6: "calle_lila", 10: "calle_verde", 11: "calle_verde", 14: "calle_amarilla", 17: "calle_rosa", 18: "calle_rosa",
+          19: "calle_verde", 20: "calle_verde", 23: "calle_lila", 24: "calle_lila", 41: "calle_rosa", 42: "calle_rosa"}
+CALLE = dict(set="calle_amarilla", look=N, life=[0, 0])
 FUERA = {"huss": [40, 40, 0]}
 TORRE = P("reloj_torre", 0, -7.0, n="reloj")
 ARR = dict(arms_swing=[168, 168], arms_raise=[16, 16])
@@ -94,7 +97,7 @@ VH = ih + 2.4
 PH = picar(GH, -1.3, 1.0, VH) + [[VH + 0.12, -2.6, 2.4, 0, 1.2], [VH + 0.32, -2.5, 2.4, 0, 0]]
 MESA = lambda at: P("mesa_alcalde", -1.1, 0.6, n="mesa", path=[[0, -1.1, 0.6, 0, 0], [at + " - 0.02", -1.1, 0.6, 0, 0], [at + " + 0.07", -1.1, 0.6, 3, 0.4], [at + " + 0.2", -1.1, 0.6, 0, 0], [at + " + 0.28", -1.1, 0.6, -1, 0.12], [at + " + 0.36", -1.1, 0.6, 0, 0]])
 TAZA = P("mug", 1.0, 1.0, 2.7, n="taza", path=[[0, 1.0, 1.0, 0, 2.7], ["i + 4.35", 1.0, 1.0, 0, 2.7], ["i + 4.57", 1.1, 1.1, 120, 5.0], ["i + 4.82", 1.2, 1.2, 260, 2.7], ["i + 4.9", 1.2, 1.2, 270, 2.95], ["i + 4.97", 1.2, 1.2, 280, 2.7]])
-RESTOS = [MF("escudo", 3.3, 2.0, 0, 1.6), MF("peluca", -3.2, 2.2, 0, 0.9), MF("gucci_zapas", -1.7, 3.0, -0.2, 6.6, "zapatillas"), P("basketball", 2.0, 3.4, n="pelota")]
+RESTOS = [MF("escudo", 3.3, 2.0, 0, 1.6), MF("peluca", -3.2, 2.2, 0, 1.4), MF("gucci_zapas", -1.7, 3.0, -0.2, 6.6, "zapatillas"), P("basketball", 2.0, 3.4, n="pelota")]
 FUEGOS = [MV("fuegos", 6.5, -15, 16.5, 12, "fuegos1", seek=0.6), MV("fuegos", -6.5, -15.2, 18.0, 13, "fuegos2", seek=1.5)]
 
 
@@ -103,7 +106,7 @@ TARIMA = [dict(pos=[0, -3.4, 0], size=[15.4, 3.0, 4.4], color="#7f1d1d", name="t
 
 
 def TODOS(show=None):
-    q = [("esqueleto", MV, 5.3, -3.0, 4.4, 4.0), ("gucci_morty", MV, 2.6, -3.0, 4.2, 5.4), ("medidor", MV, -0.1, -3.0, 5.0, 2.9), ("folk", MF, -2.9, -3.0, 4.4, 3.2),
+    q = [("esqueleto", MV, 5.3, -3.0, 4.4, 4.0), ("gucci_morty", MV, 2.6, -3.0, 4.2, 5.4), ("medidor", MV, -0.1, -3.0, 5.0, 2.9), ("folk", MF, -2.9, -3.0, 4.4, 4.2),
          ("jimothy", MF, -5.9, -3.0, 4.4, 2.8), ("patryk", MV, -6.7, 0.6, 0, 5.2), ("auto", MF, 7.4, 0.4, 0, 3.4)]
     return TARIMA + [fn(m, x, y, z, s, m, **(dict(show=show[j]) if show else {})) for j, (m, fn, x, y, z, s) in enumerate(q)]
 
@@ -114,8 +117,8 @@ B = [
          do=[F("pacu", "shock"), D("pacu", "hop", 0.35), PUF(0.35, 5.0, 2.2), PUF("w4", 3.3, 1.2), PUF("w5 + 0.25", -3.2, 1.2), PUF("w7", -5.6, 0), D("pacu", "look", "w4", turn=-35), D("pacu", "look", "w5 + 0.25", turn=35), F("pacu", "scream", "w7"), D("pacu", "pose", "w7", pose="hands_on_head", keep=True, face="scream")],
          frames=[FR("plaza", 0, 1.6, 0, 11.2, 8.4)], shots=[W(0, "plaza", amount=0.7, kick=0.35), W("w7", "pacu", "close", punch="w8")], sfx=[["campana", 0.0, 0.9], ["thud", 0.35, 0.8]]),
     # 1 todos mis vecinos son memes
-    dict(PLAZA, place={}, props=[TORRE, MV("esqueleto", 3.6, 0.4, 0, 4.6), MV("gucci_morty", 0.9, -0.4, -0.2, 6.6), MV("patryk", -1.6, -0.2, 0, 6.2), MF("folk", -4.2, 0.6, 0, 3.8)],
-         frames=[FR("vecinos", -0.4, 0.4, 0, 11.6, 7.6)], shots=[W(0, "vecinos", az=-8, amount=0.6)]),
+    dict(PLAZA, place={}, props=[TORRE, MV("esqueleto", 3.6, 0.4, 0, 4.6), MV("gucci_morty", 1.3, -0.4, -0.2, 6.6), MV("patryk", -0.9, -0.2, 0, 6.2), MF("folk", -3.5, 0.4, 0, 4.8)],
+         frames=[FR("vecinos", -0.3, 0.4, 0, 13.2, 8.4)], shots=[W(0, "vecinos", az=-8, amount=0.6)]),
     # 2 soy Pacu, me mudé con mi abuela
     dict(CALLE, not_shown={"mud": "falso aviso: mudé = mudanza"}, place={"pacu": [-2.0, 2.4, 0], "abuela": [2.2, 1.8, 0]}, props=[P("moving_box", 5.4, 0.8, n="caja"), P("moving_box", 5.4, 0.8, 1.8, n="caja2", yaw=12), P("moving_box", -5.2, 0.8, n="caja3", yaw=-15)],
          do=[D("pacu", "wave", 0.05), F("pacu", "happy"), F("abuela", "joy"), D("abuela", "wave", "w5")], shots=[W(0, "pacu", az=8), W("w4", ["pacu", "abuela"], az=-10)]),
@@ -134,15 +137,15 @@ B = [
     dict(CALLE, place={"pacu": [2.6, 1.4, -25]}, signs=[MES("ENERO", sfx=None)], props=[MV("esqueleto", -1.3, 0.8, 0, 5.2, "esqueleto", hide=0.12), MF("escudo", -1.5, 1.0, 1.4, 2.1, show=0.12, path=[[0.12, -1.5, 1.0, 0, 1.4], [0.35, -1.5, 1.2, 0, 0], [0.45, -1.5, 1.2, 0, 0.35], [0.55, -1.5, 1.2, 0, 0]])],
          do=[PUF(0.12, -1.3, 1.4), F("pacu", "shock"), D("pacu", "look", 0.1, nod=14, turn=15)], frames=[FR("todo", 0.3, 1.0, 0, 8.0, 7.2)], shots=[W(0, "todo", kick=0.35)], sfx=[["metal", 0.35, 0.8]]),
     # 7 febrero: Punch
-    dict(JUEGOS, place={"pacu": [3.6, 1.0, 20]}, signs=[MES("FEBRERO", c="#f472b6", hide="w4")], props=[MF("punch", -0.9, 1.4, 0, 4.2, "punch", path=[[0, -2.4, 1.4, 0, 0], ["w2", -2.0, 1.4, 0, 0.15], ["w3", -1.6, 1.4, 0, 0], ["w4", -1.3, 1.4, 0, 0.15], ["w6", -1.2, 1.4, 0, 0]])],
-         do=[F("pacu", "love"), D("pacu", "look", 0.2, turn=35)], frames=[FR("todo", 0.0, 1.0, 0, 10.4, 7.6), FR("cara", -1.4, 1.4, 0.2, 6.6, 4.8)], shots=[W(0, "todo"), W("w4", "cara")]),
+    dict(JUEGOS, place={"pacu": [3.6, 1.0, 20]}, signs=[MES("FEBRERO", c="#f472b6", hide="w4")], props=[MV("punch", 0.6, 1.4, 0, 3.9, "punch", path=[[0, 0.9, 1.4, 0, 0], ["w6 + 0.5", -2.0, 1.4, 0, 0]])],
+         do=[F("pacu", "love"), D("pacu", "look", 0.2, turn=35)], frames=[FR("todo", 0.0, 1.0, 0, 10.4, 7.6), FR("cara", -0.9, 1.4, 0, 6.8, 4.8)], shots=[W(0, "todo"), W("w4", "cara")]),
     # 8 estrella
     dict(JUEGOS, place={"pacu": [2.6, 1.6, 150]}, props=[MF("punch_estrella", -0.6, 0.4, 1.0, 3.4, "estrella", path=[[0, -0.6, 0.4, 0, 0.8, 0, 1.6], [0.35, -0.6, 0.2, 0, 2.2, 0, 3.6], [1.5, -0.8, -5.0, 0, 9.0, 0, 3.6]])],
          do=[PUF(0.0, -0.6, 1.2, 2.6), F("pacu", "teary"), D("pacu", "look", 0.2, nod=-20)], frames=[FR("cielo", -0.2, 0, 0.6, 8.4, 11.5)], shots=[W(0, "cielo", amount=0.4)], sfx=[["rise", 0.3, 0.5], ["sparkle", 0.05, 0.5]]),
     # 9 marzo: medidor
-    dict(PLAZA, place={"pacu": [3.0, 1.6, 15]}, signs=[MES("MARZO", c="#ef4444", hide="w3")], props=[MV("medidor", -1.2, 0.6, 1.0, 4.4, "medidor", hide="w5 + 0.35", seek=0.35)],
-         do=[F("pacu", "worried"), D("pacu", "look", 0.2, turn=35), PUF("w5 + 0.35", -1.2, 1.2, 3.2), PUF("w5 + 0.45", 0.0, 1.2, 2.2), F("pacu", "terror", "w4"), D("pacu", "shock", "w5 + 0.35")], frames=[FR("todo", 0.3, 1.0, 0, 8.6, 7.4), FR("aguja", -1.2, 0.6, 1.2, 6.0, 4.8)],
-         shots=[W(0, "todo"), W("w3", "aguja"), W("w5 + 0.25", "todo", kick="w5 + 0.35")], sfx=[["thud", "w5 + 0.35", 1.2], ["metal_heavy", "w5 + 0.35", 0.5]]),
+    dict(PLAZA, place={"pacu": [3.0, 1.6, 15]}, signs=[MES("MARZO", c="#ef4444", hide="w3")], props=[MV("medidor", -1.2, 0.6, 1.0, 4.4, "medidor", hide="i"), MV("medidor", -1.2, 0.6, 1.0, 4.4, "medidor2", show="i", hide="w5 + 0.35", path=[["i + %.2f" % (0.25 * j), -1.2, 0.6, (-1) ** j * 4, 0.25 * (j % 2)] for j in range(11)])],
+         do=[F("pacu", "worried"), D("pacu", "look", 0.2, turn=35), PUF("w5 + 0.35", -1.2, 1.2, 3.2), PUF("w5 + 0.45", 0.0, 1.2, 2.2), F("pacu", "sus", "i"), D("pacu", "loop", "i", kind="dance_pump", until="w5"), F("pacu", "terror", "w5"), D("pacu", "shock", "w5 + 0.35")], frames=[FR("todo", 0.3, 1.0, 0, 8.6, 7.4), FR("aguja", -1.2, 0.6, 1.2, 6.0, 4.8)],
+         shots=[W(0, "todo"), W("w3", "aguja"), W("i + 0.5", "todo", az=6), W("w5 + 0.25", "todo", kick="w5 + 0.35")], sfx=[["thud", "w5 + 0.35", 1.2], ["metal_heavy", "w5 + 0.35", 0.5]]),
     # 10 abril: saxofones que nadie ve
     dict(CALLE, place={"pacu": [1.9, 2.0, 0], "abuela": [-1.9, 2.0, 0]}, signs=[MES("ABRIL", c="#fbbf24", hide="i")], do=[F("pacu", "blank"), F("abuela", "blank"), F("pacu", "shock", "w3"), F("abuela", "joy", "i"), D("abuela", "loop", "i", kind="dance_disco"), D("pacu", "look", "w3", turn=35), D("pacu", "look", "i + 0.2", turn=-40), F("pacu", "joy", "i + 0.8"), D("pacu", "loop", "i + 0.8", kind="dance_pump")],
          frames=[FR("todo", 0, 1.6, 0, 8.2, 7.4)], shots=[W(0, "todo"), W("i", "abuela", az=-8), W("i + 0.8", "todo", az=8)]),
@@ -150,10 +153,10 @@ B = [
     dict(CALLE, place={"pacu": [1.9, 2.0, 0], "abuela": [-1.9, 2.0, 0]}, do=[F("pacu", "worried"), F("abuela", "joy"), D("abuela", "loop", 0, kind="dance_disco", until="w7 - 0.1"), D("pacu", "look", 0.05, turn=45), D("pacu", "look", "w2", turn=-45), F("abuela", "blank", "w7 - 0.1"), F("pacu", "blank", "w7 - 0.1"), D("pacu", "look", "w7", turn=0)],
          frames=[FR("todo", 0, 1.6, 0, 8.2, 7.4)], shots=[W(0, "todo", az=-6), W("w7 - 0.1", ["pacu", "abuela"], amount=0.2)]),
     # 12 mayo: Folk Valley
-    dict(PLAZA, place={"pacu": [3.2, 1.6, 15]}, signs=[MES("MAYO", c="#4ade80", hide="w5")], props=[MF("folk", -1.2, 1.0, 0, 5.0, path=[[0, -1.2, 1.0, 0, 0], ["w2", -1.2, 1.0, 0, 0], ["w2 + 0.12", -1.2, 1.0, 0, 0.5], ["w2 + 0.25", -1.2, 1.0, 0, 0], ["w5", -1.2, 1.0, 14, 0], ["w5 + 0.3", -1.2, 1.0, -14, 0], ["w6", -1.2, 1.0, 14, 0], ["w6 + 0.35", -1.2, 1.0, 0, 0]])],
-         do=[F("pacu", "blank"), D("pacu", "look", 0.2, turn=35), F("pacu", "love", "w5")], frames=[FR("todo", 0.4, 1.0, 0, 9.0, 7.4), FR("pelo", -1.2, 1.0, 1.0, 5.6, 4.6)], shots=[W(0, "todo"), W("w5", "pelo", punch="w6")], sfx=[["sparkle", "w6", 0.4], ["cloth", "w2", 0.4]]),
+    dict(PLAZA, place={"pacu": [3.2, 1.6, 15]}, signs=[MES("MAYO", c="#4ade80", hide="w5")], props=[MF("folk", -1.2, 1.0, 0, 6.3, "folk", path=[[0, -1.2, 1.0, 0, 0], ["w2", -1.2, 1.0, 0, 0], ["w2 + 0.12", -1.2, 1.0, 0, 0.5], ["w2 + 0.25", -1.2, 1.0, 0, 0], ["w5", -1.2, 1.0, 14, 0], ["w5 + 0.3", -1.2, 1.0, -14, 0]] + [["i + %.2f" % (0.05 + 0.25 * j), -1.2 + 0.35 * (0, 1, 0, -1)[j % 4], 1.0, (0, 16, 0, -16)[j % 4], (0, 0.45)[j % 2]] for j in range(10)] + [["i + 2.6", -1.2, 1.0, 0, 0]])],
+         do=[F("pacu", "blank"), D("pacu", "look", 0.2, turn=35), F("pacu", "love", "w5"), F("pacu", "joy", "i"), D("pacu", "loop", "i", kind="dance_pump")], frames=[FR("todo", 0.4, 1.0, 0, 9.0, 7.6), FR("pelo", -1.2, 1.0, 1.6, 5.6, 5.0)], shots=[W(0, "todo"), W("w5", "pelo", punch="w6"), W("i + 0.8", "todo", az=-6)], sfx=[["sparkle", "w6", 0.4], ["cloth", "w2", 0.4]]),
     # 13 quedó la peluca
-    dict(PLAZA, place={"pacu": [2.8, 1.6, -25]}, props=[MF("folk", -1.2, 1.0, 0, 5.0, hide=0.12), MF("peluca", -1.2, 1.1, 3.7, 1.4, show=0.12, path=[[0.12, -1.2, 1.1, 0, 3.7], [0.75, -1.0, 1.1, 10, 1.9], [1.2, -1.3, 1.1, -10, 0.0]])],
+    dict(PLAZA, place={"pacu": [2.8, 1.6, -25]}, props=[MF("folk", -1.2, 1.0, 0, 6.3, hide=0.12), MF("peluca", -1.2, 1.1, 4.4, 1.9, show=0.12, path=[[0.12, -1.2, 1.1, 0, 4.4], [0.75, -1.0, 1.1, 10, 1.9], [1.2, -1.3, 1.1, -10, 0.0]])],
          do=[PUF(0.12, -1.2, 1.6), F("pacu", "shock"), D("pacu", "look", 0.6, nod=16, turn=15)], frames=[FR("todo", 0.3, 1.0, 0, 8.0, 7.2)], shots=[W(0, "todo", kick=0.12)], sfx=[["cloth", 1.2, 0.5]]),
     # 14 junio: Glorp
     dict(CALLE, place={"pacu": [3.7, 1.2, 20]}, signs=[MES("JUNIO", c="#a3e635", hide="w5")], props=[MV("glorp_repitan", -1.1, -0.6, 2.35, 4.3, "glorp0", hide="i"), MV("glorp_repitan", -1.1, -0.6, 2.35, 4.3, "glorp", show="i", hide="i + 3.17"), MV("glorp_golpe", -1.7, -0.6, 2.45, 4.8, "glorp2", show="i + 3.17"), MESA("i + 4.37"), TAZA],
@@ -174,7 +177,7 @@ B = [
     dict(CALLE, place={"pacu": [2.3, 1.0, 20]}, props=[MV("gucci_morty", -1.3, 1.2, -0.22, 6.6, "morty", hide=0.12), MF("gucci_zapas", -1.3, 1.2, -0.22, 6.6, "zapatillas", show=0.12)],
          do=[PUF(0.12, -1.3, 1.6), F("pacu", "shock"), D("pacu", "look", 0.05, turn=35), D("pacu", "look", 0.5, turn=35, nod=16)], frames=[FR("todo", 0.45, 1, 0, 7.4, 7.0), FR("pies", -1.35, 1.2, -1.3, 1.9, 1.7, 1.0)], shots=[W(0, "todo", kick=0.12), W("w3", "pies")]),
     # 19 septiembre: el auto detrás del poste
-    dict(CALLE, place={"pacu": [2.6, 1.4, 20]}, signs=[MES("SEPTIEMBRE", c="#2dd4bf", hide="w13")], props=[MF("auto", -3.8, 0.4, 0, 4.4, path=[[0, -4.6, 0.4, 0, 0], ["w8", -4.2, 0.4, 0, 0], ["w8 + 0.12", -4.2, 0.4, 0, 0.3], ["w8 + 0.24", -4.2, 0.4, 0, 0], ["w10", -4.0, 0.4, 0, 0], ["w13", -0.5, 0.4, 0, 0]]), P("poste", -0.5, 1.6)],
+    dict(CALLE, place={"pacu": [2.6, 1.4, 20]}, signs=[MES("SEPTIEMBRE", x=-1.0, y=2.2, z=9.6, c="#2dd4bf", hide="w13")], props=[MF("auto", -3.8, 0.4, 0, 4.4, path=[[0, -4.6, 0.4, 0, 0], ["w8", -4.2, 0.4, 0, 0], ["w8 + 0.12", -4.2, 0.4, 0, 0.3], ["w8 + 0.24", -4.2, 0.4, 0, 0], ["w10", -4.0, 0.4, 0, 0], ["w13", -0.5, 0.4, 0, 0]]), P("poste", -0.5, 1.6)],
          do=[F("pacu", "blank"), D("pacu", "look", 0.2, turn=40), F("pacu", "sus", "w14")], frames=[FR("todo", -1.0, 1.0, 0, 11.4, 8.2), FR("poste cerca", -0.5, 1.0, 0, 5.4, 5.0)], shots=[W(0, "todo"), W("w13", "poste cerca")], sfx=[["whoosh", "w10", 0.5]]),
     # 20 casi funciona
     dict(CALLE, place={"pacu": [3.0, 1.4, 20]}, props=[MF("auto", -0.5, 0.4, 0, 4.4, hide="w1 + 0.15"), P("poste", -0.5, 1.6)], do=[F("pacu", "sus"), D("pacu", "look", 0, turn=35), PUF("w1 + 0.15", -0.5, 1.9, 2.4), F("pacu", "shock", "w1 + 0.15")],
@@ -267,6 +270,10 @@ def fix(v, b0, i0):
 
 assert len(B) == len(lines), (len(B), len(lines))
 inv = {v: k for k, v in NOM.items()}
+for j, b in enumerate(B):                                         # cada mes, una casa de otro color; antes de las 12 es de dia
+    b["set"] = CALLES.get(j, b["set"])
+    if j < 4:
+        b["look"] = "pueblo_dia"
 beats = []
 for j, (b, ln) in enumerate(zip(B, lines)):
     pl = b["place"]
