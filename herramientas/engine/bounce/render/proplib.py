@@ -957,8 +957,11 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
 
 def meme(k, name):
     """Meme recortado (assets/memes/<name>.png) de pie como un cartón: mira a +y, 1 stud de alto (el tamaño va en "scale")."""
-    img = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "memes", name + ".png"), check_existing=True)
-    w = img.size[0] / img.size[1] / 2
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "memes")
+    vid = name.startswith("vid_")                               # meme_vid_<name>: cuadros en assets/memes/vid/<name>/0001.png (24 fps, en ciclo)
+    seq = os.path.join(d, "vid", name[4:])
+    img = bpy.data.images.load(os.path.join(seq, "0001.png") if vid else os.path.join(d, name + ".png"), check_existing=not vid)
+    w = img.size[0] / max(1, img.size[1]) / 2
     me = bpy.data.meshes.new("meme_" + name)
     me.from_pydata([(w, 0, 0), (-w, 0, 0), (-w, 0, 1), (w, 0, 1)], [], [(0, 1, 2, 3)])
     uv = me.uv_layers.new()
@@ -970,6 +973,10 @@ def meme(k, name):
     b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
     tx = nt.nodes.new("ShaderNodeTexImage")
     tx.image, tx.extension = img, "CLIP"
+    if vid:
+        img.source = "SEQUENCE"
+        u = tx.image_user
+        u.frame_duration, u.frame_start, u.use_cyclic, u.use_auto_refresh = len(os.listdir(seq)), 1, True, True
     nt.links.new(tx.outputs["Color"], b.inputs["Base Color"])
     nt.links.new(tx.outputs["Color"], b.inputs["Emission Color"])
     nt.links.new(tx.outputs["Alpha"], b.inputs["Alpha"])

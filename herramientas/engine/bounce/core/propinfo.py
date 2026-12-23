@@ -12,6 +12,7 @@ Use in plan.json:
 # body (grip computed by grip()). Optional per-item "grip" (x, y, z in arm space) / "hold_rot" overrides.
 PROPS = {
     # memes recortados (assets/memes), 1 stud de alto: el tamaño va en "scale"
+    "meme_vid_esqueleto": dict(size=(1.30, 0.1, 1.0)),          # con movimiento
     "meme_aplauso": dict(size=(0.83, 0.1, 1.0)),
     "meme_chile": dict(size=(0.81, 0.1, 1.0)),
     "meme_cortisol": dict(size=(1.33, 0.1, 1.0)),
