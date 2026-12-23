@@ -91,6 +91,17 @@ PROPS = {
     "bisturi":      dict(size=(0.25, 1.9, 0.25), hand=True),
     "pozo_pared":   dict(size=(0.1, 0.1, 1.0)),
     "luz_rayo":     dict(size=(0.1, 0.1, 7.0)),
+    # the stealing snowmen (2026-12-23)
+    "gorro":        dict(size=(1.6, 1.6, 1.6), hand=True),
+    "bufanda":      dict(size=(1.8, 1.8, 0.6), hand=True),
+    "bota":         dict(size=(1.2, 1.6, 1.3), hand=True),
+    "abrigo":       dict(size=(2.2, 1.3, 2.1), hand=True),
+    "manga":        dict(size=(1.2, 1.2, 1.6), hand=True),
+    "papel_carta":  dict(size=(2.9, 0.1, 2.0), hand=True),
+    "helado":       dict(size=(1.3, 1.3, 1.5), hand=True),
+    "marco_ventana": dict(size=(0.1, 0.1, 1.0)),
+    "ventana_abierta": dict(size=(0.1, 0.1, 1.0)),
+    "regalos":      dict(size=(4.2, 1.8, 1.7)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
@@ -119,6 +130,9 @@ SEATS["classroom_festival"] = SEATS["classroom"]
 SEATS["sillones"] = dict({"pacu": (-1.25, 0.0, 0.0, 1.7), "abuela": (1.25, 0.0, 0.0, 1.7), "banquito": (8.6, 2.6, 0.0, 1.7)},
                          **{"s%d" % i: (x, y, 0.0, 1.7) for i, (x, y) in enumerate(
                              ((-8.0, -1.0), (8.0, -4.5), (-14.5, -4.5), (14.5, -1.0), (-5.0, -9.0), (2.5, -9.5), (-11.5, -11.5), (10.0, -12.5), (17.0, -9.5)))})
+SEATS["cena_navidad"] = dict(SEATS["dining_room"], sillon=(4.6, 0.6, -12.0, 1.7))
+SURFACES["cena_navidad"] = SURFACES["dining_room"]
+SURFACES["cocina"] = {"mesada": (-3.0, -7.4, 3.0, -4.6, 3.2)}
 SURFACES["classroom_festival"] = SURFACES["classroom"]
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 

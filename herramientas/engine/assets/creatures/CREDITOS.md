@@ -1,0 +1,1 @@
+- muneco.glb: "Snowman Monster" de Batuhan13, CC BY 4.0, https://sketchfab.com/3d-models/snowman-monster-e49e299a729e43928b5817b6c28158ad (muneco.npz sale de ese modelo).

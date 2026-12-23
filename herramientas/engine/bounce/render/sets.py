@@ -100,6 +100,9 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
 LOOKS["noche_baile"] = dict(LOOKS["night"], night=True, sun=dict(energy=1.9, elev=50.0, az=35.0, color="#dfe3ff", angle=2.0),
                             ambient=dict(color="#6f78d8", strength=0.62), haze=dict(color="#141a3c", start=45.0, scale=90.0, max=0.7),
                             sky=[(0.0, "#3b2f7a"), (0.25, "#1d2358"), (1.0, "#0a0f2e")])
+LOOKS["cena_oscura"] = dict(LOOKS["room_night"], lights=1.0, exposure=0.25, ambient=dict(color="#6474cc", strength=0.75))
+LOOKS["noche_nieve"] = dict(LOOKS["noche_baile"], sun=dict(energy=1.0, elev=50.0, az=35.0, color="#cfdcff", angle=2.0),
+                            ambient=dict(color="#6f86e0", strength=0.42))
 LOOKS["vacio"] = dict(         # falling through the void under the dancing town: violet dark, warm glow from below
     exposure=0.1, sat=1.15, contrast=0.06, lift=(0.0, 0.0, 0.01),
     bloom=0.6, bloom_threshold=0.85, bloom_size=0.6, haze=None,
@@ -1253,7 +1256,7 @@ def _sign(p, fps):
     rim = box("sign_rim", (0, -0.03, 0), (w + 0.3, 0.2, 1.7 * sz + 0.3), emit_mat("sign_rim", p.get("color", "#facc15"), 1.5),
               bevel=0.4)
     rim.parent = root
-    t = sets_school.text(txt, (0, 0.2, -0.45 * sz), 1.15 * sz, "#ffffff", emit=2.5)
+    t = sets_school.text(txt, (0, 0.2, 0.0), 1.15 * sz, "#ffffff", emit=2.5)
     t.parent = root
     root.location = (x, y, z)
     s0 = p.get("show", 0.0)

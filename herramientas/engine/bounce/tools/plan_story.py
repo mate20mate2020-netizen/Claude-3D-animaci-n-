@@ -894,6 +894,9 @@ def build_beat(plan, i):
         if name in actors:
             for item, part in (b.get("wear") or {}).get(name, items):
                 hold_item(actors[name], "%s@%s" % (item, part), 0.0, dur + 1.0)
+    for name, items in (b.get("prendas") or {}).items():       # timed clothes: {"vec": [["bufanda", "Torso", 0, "w3"]]}
+        for item, part, t0, t1 in items:
+            hold_item(actors[name], "%s@%s" % (item, part), at(t0), dur + 1.0 if t1 == "end" else at(t1))
     add_dancers(S, b, at, cast, i)
     add_turkeys(S, b, at, actors)
     add_followers(S, b, at, actors, cast, i)

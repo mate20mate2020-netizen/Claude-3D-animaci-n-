@@ -60,6 +60,11 @@ class Kit:
                               radius2=r if r2 is None else r2, depth=h)
         return self._ob(bm, color, loc, rot, rough, emit, min(bevel, h * 0.3, r * 0.3), True)
 
+    def ball(self, r, loc, color, rough=0.6, emit=0.0):
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=14, v_segments=9, radius=r)
+        return self._ob(bm, color, loc, (0, 0, 0), rough, emit, 0, True)
+
     def torus(self, R, r, loc, color, rot=(0, 0, 0), seg=28, ring=10, rough=0.6, emit=0.0):
         bm = bmesh.new()
         rows = []
@@ -807,6 +812,137 @@ def luz_rayo(k):
     k.box((0.08, 0.08, 7.0), (0, 0, 0), "#e9d5ff", emit=2.2, bevel=0.0)
 
 
+# ---------------------------------------------------------------- the stealing snowmen (Christmas Eve, 2026-12-23)
+
+def _gorro(k, r, loc, c="#e11d48"):
+    x, y, z = loc
+    k.cyl(r * 1.02, r * 0.5, (x, y, z + r * 0.25), "#ffffff", bevel=r * 0.12)
+    k.cyl(r * 0.96, r * 0.95, (x, y, z + r * 0.9), c, r2=r * 0.45, bevel=r * 0.1)
+    k.ball(r * 0.36, (x, y, z + r * 1.55), "#ffffff")
+
+
+def _bufanda(k, r, loc, tail, c="#16a34a", c2="#facc15"):
+    x, y, z = loc
+    k.torus(r, r * 0.24, (x, y, z), c)
+    for i in range(4):
+        k.box((r * 0.5, r * 0.16, tail / 4 + 0.01), (x + r * 0.5, y + r * 1.16, z - tail * (i + 0.5) / 4), c2 if i % 2 else c, bevel=0.03)
+
+
+def _cara_pacu(k, w, loc):
+    """A sheet of paper with Pacu's face drawn on it."""
+    x, y, z = loc
+    k.box((w, 0.05, w * 0.95), (x, y, z), "#ffffff", bevel=0.02)
+    for s in (-1, 1):
+        k.torus(w * 0.17, w * 0.018, (x + s * w * 0.2, y + 0.05, z + w * 0.08), "#111111", rot=(90, 0, 0))
+        k.ball(w * 0.045, (x + s * w * 0.17, y + 0.05, z + w * 0.06), "#111111")
+        k.box((w * 0.07, 0.03, w * 0.16), (x + s * w * 0.42, y + 0.03, z + w * 0.42), "#facc15", rot=(0, 45 * s, 0), bevel=0)
+    k.box((w * 0.34, 0.04, w * 0.035), (x, y + 0.04, z - w * 0.24), "#111111", bevel=0)
+    for s in (-1, 1):
+        k.box((w * 0.12, 0.04, w * 0.035), (x + s * w * 0.2, y + 0.04, z - w * 0.205), "#111111", rot=(0, -s * 40, 0), bevel=0)
+
+
+def _pantalones(k, r, loc, h):
+    """Pacu's white shorts with red hearts, pulled up around a snowman."""
+    x, y, z = loc
+    k.cyl(r * 1.45, h, (x, y, z + h / 2), "#ffffff", r2=r * 1.2, bevel=0.05)
+    k.cyl(r * 1.24, h * 0.14, (x, y, z + h * 0.97), "#cbd5e1", bevel=0.03)
+    for j, zz in enumerate((0.24, 0.52, 0.78)):
+        for i in range(12):
+            a = math.radians(i * 30 + (15 if j % 2 else 0))
+            rr = r * (1.45 - 0.25 * zz) + 0.02
+            px, py = x + math.sin(a) * rr, y + math.cos(a) * rr
+            d = -math.degrees(a)
+            for s in (-1, 1):
+                k.box((h * 0.075, 0.05, h * 0.13), (px + math.cos(a) * s * h * 0.026, py - math.sin(a) * s * h * 0.026, z + h * zz), "#dc2626", rot=(0, s * 40, d), bevel=0)
+
+
+def _carta(k, u, loc):
+    import sets_school
+    x, y, z = loc
+    k.box((2.9 * u, 0.06, 1.9 * u), (x, y, z), "#fffdf5", bevel=0.02)
+    for body, dz, size, c in (("NUNCA ME", 0.42, 0.5, "#1f2937"), ("INVITARON", -0.08, 0.5, "#1f2937"), ("A CENAR", -0.58, 0.5, "#dc2626")):
+        t = sets_school.text(body, (x, y + 0.06, z + (dz - 0.05) * u), size * u, c, extrude=0.01)
+        t.parent = k.root
+
+
+def gorro(k):
+    _gorro(k, 0.78, (0, 0, 0.82))
+
+
+def bufanda(k):
+    _bufanda(k, 0.72, (0, 0, 1.95), 1.5)
+
+
+def bota(k):
+    k.box((1.12, 1.12, 1.05), (0, 0, 0.55), "#92400e", bevel=0.08)
+    k.box((1.14, 1.5, 0.45), (0, 0.18, 0.24), "#92400e", bevel=0.12)
+    k.box((1.2, 1.2, 0.28), (0, 0, 1.12), "#fff7ed", bevel=0.1)
+
+
+def abrigo(k):
+    c = "#f97316"
+    for i in range(4):
+        k.box((2.2, 1.24, 0.53), (0, 0, 0.28 + i * 0.5), c, bevel=0.14)
+    k.box((0.08, 0.05, 2.0), (0, 0.63, 1.0), "#1f2937", bevel=0)
+
+
+def manga(k):
+    for i in range(3):
+        k.box((1.14, 1.14, 0.52), (0, 0, 0.6 + i * 0.5), "#f97316", bevel=0.14)
+
+
+def papel_carta(k):
+    _carta(k, 1.0, (0, 0, 1.0))
+
+
+def helado(k):
+    k.cyl(0.42, 0.5, (0, 0, 0.27), "#38bdf8", r2=0.62)
+    for x, y, z, c in ((-0.25, 0, 0.66, "#f9a8d4"), (0.27, 0.05, 0.66, "#fef3c7"), (0, 0, 1.02, "#a7f3d0")):
+        k.ball(0.36, (x, y, z), c)
+    k.ball(0.12, (0, 0, 1.4), "#dc2626")
+
+
+def marco_ventana(k):
+    """A window frame right in front of the lens side of someone (seen from the snowy street)."""
+    w, h = 6.4, 5.6
+    for x in (-w / 2, 0, w / 2):
+        k.box((0.4 if x else 0.16, 0.4, h), (x, 0, h / 2 + 1.0), "#ffffff")
+    for z in (1.0, h + 1.0):
+        k.box((w + 0.8, 0.5, 0.4), (0, 0, z), "#ffffff")
+    k.box((w, 0.16, 0.16), (0, 0, h / 2 + 1.0), "#ffffff")
+    k.box((w + 1.0, 0.9, 0.35), (0, 0.2, 1.35), "#f4f9ff", bevel=0.15)
+    for s in (-1, 1):
+        k.box((12, 0.3, 14), (s * (w / 2 + 6.2), -0.1, 5), "#9f3a2f", rough=0.8, bevel=0)
+    k.box((w + 0.4, 0.3, 8), (0, -0.1, h + 5.2), "#9f3a2f", rough=0.8, bevel=0)
+    k.box((w + 0.4, 0.3, 2), (0, -0.1, 0), "#9f3a2f", rough=0.8, bevel=0)
+    for i in range(9):
+        k.ball(0.16, (-w / 2 + i * w / 8, 0.35, h + 1.35 - 0.2 * (i % 2)), ("#ef4444", "#facc15", "#22c55e", "#3b82f6")[i % 4], emit=2.5)
+
+
+def ventana_abierta(k):
+    """The dining room window thrown open: night, snow blowing in."""
+    k.box((4.8, 0.1, 4.2), (0, 0, 2.1), "#16224f", emit=0.5, bevel=0)
+    for s in (-1, 1):
+        for z in (0.1, 2.1, 4.1):
+            k.box((2.4, 0.2, 0.22), (s * 3.0, 1.0, z), "#ffffff", rot=(0, 0, s * 58))
+        for d in (0.0, 2.3):
+            k.box((0.22, 0.2, 4.2), (s * (2.45 + d * 0.5), 0.1 + d * 0.85, 2.1), "#ffffff")
+    k.box((5.6, 1.4, 0.4), (0, 0.6, -0.1), "#f4f9ff", bevel=0.18)
+    import random
+    r = random.Random(4)
+    for i in range(70):
+        y = r.uniform(0.2, 8.0)
+        k.ball(r.uniform(0.05, 0.12), (r.uniform(-2.4, 2.4) * (1 + y * 0.12), y, r.uniform(0.0, 4.4)), "#ffffff", emit=0.8)
+
+
+def regalos(k):
+    for x, y, s, c, c2 in ((0, 0, 1.6, "#dc2626", "#facc15"), (1.7, 0.3, 1.2, "#16a34a", "#ffffff"), (-1.6, 0.4, 1.1, "#2563eb", "#facc15")):
+        k.box((s, s, s), (x, y, s / 2), c, bevel=0.05)
+        k.box((s * 1.02, s * 0.2, s * 1.02), (x, y, s / 2), c2, bevel=0)
+        k.box((s * 0.2, s * 1.02, s * 1.02), (x, y, s / 2), c2, bevel=0)
+        k.ball(s * 0.16, (x, y, s * 1.06), c2)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -814,7 +950,8 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
-    "sillon_doble banquito bisturi pozo_pared luz_rayo").split()}
+    "sillon_doble banquito bisturi pozo_pared luz_rayo gorro bufanda bota abrigo manga papel_carta helado marco_ventana "
+    "ventana_abierta regalos").split()}
 
 
 def build(name, parent=None):

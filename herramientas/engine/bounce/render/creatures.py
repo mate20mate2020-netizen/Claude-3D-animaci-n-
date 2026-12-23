@@ -17,7 +17,7 @@ import os
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "largo")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "largo", "muneco")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -321,6 +321,118 @@ def largo(k, opts):
             arm.keyframe_insert("location", frame=f)
 
 
+MUNECO_S = 7.0 / 2.44          # the snowman monster: 7 studs tall with its hat at scale 1
+
+
+def muneco(k, opts):
+    """The snowman monster ("Snowman Monster" by Batuhan13, CC BY 4.0), faces +y, 7 studs tall. Poses baked by
+    herramientas/make_muneco.py: quieto, garra (claws forward), papel, abrazo, fiesta, mesa, idle, walk, derrite
+    ("derrite:0.5" starts melting at 0.5 s). Worn: gorro, bufanda, cara (Pacu's face on a sheet), pantalones, carta."""
+    import bpy
+    import numpy as np
+    from mathutils import Matrix, Vector
+    S, fps = MUNECO_S, 24
+    D = np.load(LARGO_GLB.replace("largo.glb", "muneco.npz"))
+    pose = next((o for o in opts if o in D.files and o not in ("hat", "head")), "quieto")
+    num = next((float(o) for o in opts if o.replace(".", "", 1).isdigit()), 1.0 if pose != "derrite" else 0.0)
+    Q = D[pose][:, :, [0, 2, 1]] * np.array([-S, S, S], np.float32)              # glTF y-up facing +z -> z-up facing +y
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=LARGO_GLB.replace("largo.glb", "muneco.glb"))
+    new = [o for o in bpy.data.objects if o not in before]
+    src = next(o for o in new if o.type == "MESH" and len(o.data.vertices) == Q.shape[1])
+    me = src.data.copy()
+    for o in new:
+        bpy.data.objects.remove(o, do_unlink=True)
+    me.vertices.foreach_set("co", Q[0].ravel())
+    for p in me.polygons:
+        p.use_smooth = True
+    if "gorro" in opts:                                                           # Pacu's hat replaces the witch hat
+        pass
+    ob = bpy.data.objects.new(k.name + "_muneco", me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.vertex_groups.clear()
+    ob.parent = k.root
+    NF, END = len(Q), 260
+
+    def phase(f):
+        """-> [(key, weight)] at frame f"""
+        t = (f - 1) / fps
+        if pose == "derrite":
+            u = min(1.0, max(0.0, (t - num) / 2.2)) * (NF - 1)
+        else:
+            per = {"walk": 0.76, "idle": 1.56}.get(pose, 1.5) / num
+            u = (t / per * NF) % NF if NF > 2 else (0.5 - 0.5 * math.cos(2 * math.pi * t / per))
+        a = int(u) % NF
+        return a, (a + 1) % NF if pose != "derrite" else min(a + 1, NF - 1), u - int(u)
+    ob.shape_key_add(name="Basis", from_mix=False)
+    keys = []
+    for i in range(NF):
+        kb = ob.shape_key_add(name="p%d" % i, from_mix=False)
+        kb.data.foreach_set("co", Q[i].ravel())
+        keys.append(kb)
+    last = None
+    for f in range(0, END):
+        a, c, u = phase(f)
+        ws = [0.0] * NF
+        ws[a] += 1 - u
+        ws[c] += u
+        for i, kb in enumerate(keys):
+            if last is None or ws[i] or last[i]:
+                kb.value = ws[i]
+                kb.keyframe_insert("value", frame=f)
+        last = ws
+    if "gorro" in opts:
+        vg = ob.vertex_groups.new(name="hat")
+        vg.add([int(i) for i in np.nonzero(D["hat"])[0]], 1.0, "REPLACE")
+        md = ob.modifiers.new("sin_sombrero", "MASK")
+        md.vertex_group = "hat"
+        md.invert_vertex_group = True
+    for ms in me.materials:
+        if ms and ms.use_nodes:
+            nt = ms.node_tree
+            bs = nt.nodes.get("Principled BSDF")
+            if not bs or not bs.inputs["Base Color"].links:
+                continue
+            nt.links.new(bs.inputs["Base Color"].links[0].from_socket, bs.inputs["Emission Color"])
+            bs.inputs["Emission Strength"].default_value = 0.22
+            bs.inputs["Metallic"].default_value = 0.0
+            for l in list(bs.inputs["Metallic"].links):
+                nt.links.remove(l)
+    # clothes hang from a holder that follows the head (rigid fit of the head's vertices, frame by frame)
+    ref = D["quieto"].mean(0)[:, [0, 2, 1]] * np.array([-S, S, S])
+    hd = np.nonzero(D["head"])[0][::9]
+    R0, c0 = ref[hd], ref[hd].mean(0)
+    fits = []
+    for q in Q:
+        A = q[hd]
+        ca = A.mean(0)
+        U, _, Vt = np.linalg.svd((R0 - c0).T @ (A - ca))
+        d = np.sign(np.linalg.det(Vt.T @ U.T))
+        R = Vt.T @ np.diag([1, 1, d]) @ U.T
+        fits.append((R, ca - R @ c0))
+    h = proplib.Kit(k.name + "_ropa")
+    h.root.parent = k.root
+    h.root.rotation_mode = "QUATERNION"
+    if "gorro" in opts:
+        proplib._gorro(h, 0.40 * S, (0, 0.42 * S, 1.74 * S))
+    if "cara" in opts:
+        proplib._cara_pacu(h, 0.70 * S, (0, 0.99 * S, 1.56 * S))
+    if any(o in opts for o in ("gorro", "cara")):
+        for f in range(0, END):
+            a, c, u = phase(f)
+            m = [Matrix.Translation(Vector(x[1])) @ Matrix(x[0].tolist()).to_4x4() for x in (fits[a], fits[c])]
+            h.root.location = m[0].to_translation().lerp(m[1].to_translation(), u)
+            h.root.rotation_quaternion = m[0].to_quaternion().slerp(m[1].to_quaternion(), u)
+            h.root.keyframe_insert("location", frame=f)
+            h.root.keyframe_insert("rotation_quaternion", frame=f)
+    if "bufanda" in opts:
+        proplib._bufanda(k, 0.375 * S, (0, 0.08 * S, 1.17 * S), 0.62 * S)
+    if "pantalones" in opts:
+        proplib._pantalones(k, 0.40 * S, (0, 0.05 * S, 0.0), 0.60 * S)
+    if "carta" in opts:
+        proplib._carta(k, 1.2, (0, 0.98 * S, 1.08 * S))
+
+
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     style, _, arg = str(style_spec).partition(":")
     k = proplib.Kit("bug_" + style)
@@ -341,6 +453,8 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
     elif style == "largo":                           # "largo[:walk|stand|reach|sit|hug|happy|scream|lie][:shake]"
         largo(k, arg.split(":") if arg else [])
+    elif style == "muneco":                          # "muneco:walk:gorro:bufanda" (see muneco)
+        muneco(k, arg.split(":") if arg else [])
     else:
         raise ValueError("unknown creature style %r" % style_spec)
     k.root.location = loc
