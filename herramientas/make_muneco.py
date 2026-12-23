@@ -101,6 +101,7 @@ hatj = np.array(["hat" in nm for nm in names])
 headj = np.array(["spine_03" in nm for nm in names])
 HAT = (w * hatj[jo]).sum(1) > 0.5
 HEAD = (w * headj[jo]).sum(1) > 0.6
+L = 0.76                                                  # ramas más cortas: no atraviesan a los personajes
 SHY = (1.0, 0.665, 0.32)
 
 
@@ -123,8 +124,8 @@ def pose(rows):
             sh, el = np.array([sg * 0.33, SHY[r], 0.06]), np.array([sg * 0.88, SHY[r], 0.0])
             R1 = rot((sg, 0, 0), (sg * up[0], up[1], up[2]))
             R2 = rot((sg, 0, 0), (sg * fo[0], fo[1], fo[2]))
-            e2 = R1 @ (el - sh) + sh
-            P += WA[a][:, None] * ((T - sh) @ R1.T + sh - T) + WF[a][:, None] * ((T - el) @ R2.T + e2 - T)
+            e2 = R1 @ ((el - sh) * L) + sh
+            P += WA[a][:, None] * ((T - sh) * L @ R1.T + sh - T) + WF[a][:, None] * ((T - el) * L @ R2.T + e2 - T)
     return P
 
 

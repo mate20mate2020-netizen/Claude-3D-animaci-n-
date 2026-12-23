@@ -67,7 +67,7 @@ def TODOS(face="joy"):
 B = [
     # 0 gancho: el muñeco se le tira encima al vecino y le arranca la bufanda
     dict(DIA, place={"vec": [2.3, 2.2, 0]}, prendas={"vec": [["bufanda", "Torso", 0, "w7"]]},
-         turkeys=[M("a", [-5.2, -1.2, -45], "garra", hide="w7", walk=[[0, -1.2, 1.3]], speed=5.5), M("b", [-1.2, 1.3, -22], "garra:bufanda", show="w7")],
+         turkeys=[M("a", [-5.2, -1.2, -45], "garra", hide="w7", walk=[[0, -1.2, 1.3]], speed=5.5), M("b", [-2.3, 0.7, -12], "garra:bufanda", show="w7")],
          do=[F("vec", "terror"), D("vec", "hop", 0.0), D("vec", "look", 0.1, turn=30), F("vec", "scream", "w7"), D("vec", "pose", "w7", pose="hands_on_head", keep=True, face="scream")],
          frames=[FR("robo", 0.6, 1.6, 0, 7.4, 7.6)], shots=[WS(0, "prop:robo", "medium", "chest", 8, amount=0.5, kick=0.15), WS("w6", "prop:robo", "medium", "chest", -14, punch="w7")],
          sfx=[["thud", 0.05, 0.7], OV("shriek_0", 0.05, 0.3), ["cloth", "w7", 0.8], ["whoosh", "w7", 0.7]]),
@@ -76,7 +76,7 @@ B = [
          do=[SIT("nora", "chair4", "shock", recline=0), SIT("nene", "chair2", "terror", recline=0), F("vec", "shock"), D("vec", "point", 0.3, xy=[0, -9]), D("nora", "look", 0.1, turn=30), D("nene", "look", 0.1, turn=-30)],
          frames=[FR("mesa", 0, -8, 2.6, 11.0, 6.4), FR("cara", 0, -9, 3.6, 4.6, 5.4)], shots=[WS(0, "prop:mesa", "medium", "chest", -8), WS("w3", "prop:cara", "medium", "chest", 8, punch="w5")], sfx=[OV("sting_0", "w3", 0.35)]),
     # 2 y el mío ya tiene mi gorro
-    dict(DIA, place={"pacu": [2.6, 2.4, 0]}, turkeys=[M("a", [-1.9, 0.6, -10], "quieto:gorro")], frames=[FR("los dos", 0.5, 1.6, 0, 8.0, 7.4)],
+    dict(DIA, place={"pacu": [2.9, 2.4, 0]}, turkeys=[M("a", [-2.1, 0.6, -10], "quieto:gorro")], frames=[FR("los dos", 0.5, 1.6, 0, 8.0, 7.4)],
          do=[F("pacu", "shock"), D("pacu", "point", 0.1, xy=[-1.9, 0.6]), F("pacu", "terror", "w4"), D("pacu", "pose", "w5", pose="hands_on_head", keep=True, face="terror")],
          shots=[WS(0, "prop:los dos", "medium", "chest", -10, kick="w6")], sfx=[["boing", "w6", 0.5]]),
     # 3+4 soy Pacu, me mudé con mi abuela
@@ -92,7 +92,7 @@ B = [
          do=[F("pacu", "blank"), D("pacu", "look", 0, turn=0)], frames=[FR("ojos", 0.4, 0.4, 0, 9.0, 10.0)],
          shots=[WS(0, "prop:ojos", "medium", "chest", -6), SH("w7", "pacu", "close", az=10)], sfx=[["ding", "w5", 0.5]]),
     # 8 si parpadeas, se acerca
-    dict(DIA, place={"pacu": [2.6, 3.0, -8]}, turkeys=[M("a", [-3.8, -5.2, -20], "quieto:gorro", hide="w2"), M("b", [-1.4, 1.2, -20], "garra:gorro", show="w2")],
+    dict(DIA, place={"pacu": [2.9, 3.0, -8]}, turkeys=[M("a", [-3.8, -5.2, -20], "quieto:gorro", hide="w2"), M("b", [-2.0, 0.6, -14], "garra:gorro", show="w2")],
          do=[F("pacu", "blank"), F("pacu", "sleep", "w1"), F("pacu", "terror", "w2 + 0.1"), D("pacu", "shock", "w2 + 0.1")], frames=[FR("cerca", 0.5, 1.6, 0, 8.4, 7.8)],
          shots=[WS(0, "prop:cerca", "medium", "chest", -4, kick="w2")], sfx=[["ui_toggle", "w1", 0.5], ["thud", "w2", 0.9]]),
     # 9 el vecino parpadeó
@@ -103,11 +103,11 @@ B = [
          do=[F("vec", "shock"), D("vec", "pose", 0.05, pose="hands_on_head", keep=True, face="shock"), D("vec", "look", "w3", nod=20), F("vec", "blank", "w5"), F("vec", "sleep", "w6")], frames=[FR("vecino", 0.4, 1.4, 0, 8.4, 7.4)],
          shots=[WS(0, "prop:vecino", "medium", "chest", 8, kick=0.1), SH("w5", "vec", "close", az=-8)], sfx=[["cloth", 0, 0.9], ["thud", 0.05, 0.8], ["ui_toggle", "w6", 0.5]]),
     # 13+14 zas, las botas
-    dict(DIA, merge=2, place={"vec": [2.4, 2.6, 0]}, props=[P("bota", -0.2, 3.2, n="botas"), P("bota", -1.6, 3.5, n="bota2", yaw=20)], turkeys=[M("a", [-1.5, 0.9, -20], "garra:bufanda")],
+    dict(DIA, merge=2, place={"vec": [2.4, 2.6, 0]}, props=[P("bota", -0.2, 3.2, n="botas"), P("bota", -1.6, 3.5, n="bota2", yaw=20)], turkeys=[M("a", [-2.2, 0.0, -14], "garra:bufanda")],
          do=[F("vec", "terror"), D("vec", "hop", 0.1), D("vec", "loop", 0.2, kind="shake"), D("vec", "look", "w3", nod=26)], frames=[FR("vecino", 0.4, 1.8, 0, 8.4, 7.4), FR("pies", 1.4, 2.8, 0, 6.2, 4.2)],
          shots=[WS(0, "prop:vecino", "medium", "chest", -10, kick=0.1), WS("w2", "prop:pies", "medium", "high", 12)], sfx=[["cloth", 0, 0.9], ["thud", 0.05, 0.9]]),
     # 15+16 a la tercera faltaba el vecino
-    dict(DIA, merge=2, place={"vec": [2.4, 2.6, 0]}, props=[P("bota", 1.6, 3.0, n="bota", yaw=-30)], turkeys=[M("a", [-0.9, 1.8, -30], "garra:bufanda", hide="w3")],
+    dict(DIA, merge=2, place={"vec": [2.4, 2.6, 0]}, props=[P("bota", 1.6, 3.0, n="bota", yaw=-30)], turkeys=[M("a", [-2.0, 0.5, -14], "garra:bufanda", hide="w3")],
          do=[F("vec", "terror"), F("vec", "sleep", "w1"), D("vec", "hide", "w3")], frames=[FR("lugar", 0.8, 2.2, 0, 7.4, 7.4)],
          shots=[WS(0, "prop:lugar", "medium", "chest", 6), WS("w3", "prop:lugar", "medium", "high", -8, kick="w3")], sfx=[OV("heartbeat_0", 0, 0.4), ["whoosh", "w3", 0.8], OV("creak_1", "w5", 0.4)]),
     # 17 cenando con su familia
@@ -169,16 +169,16 @@ B = [
     # 42 quería un lugar: solo en la nieve, mirando la casa
     dict(NOCHE, place={}, turkeys=[M("a", [1.0, 1.5, 155], "quieto", scale=1.15)], frames=[FR("solo", 0, -2, 0, 14, 11)], shots=[WS(0, "prop:solo", "medium", "chest", -10, move="pull", amount=0.5)], sfx=[["sparkle", 0.3, 0.3]]),
     # 43+44 el vecino estaba en la cocina sirviendo helado
-    dict(set="cocina", life=[0, 0], merge=2, place={"vec": [2.4, 0.8, -15]}, turkeys=[M("a", [-2.2, 0.2, -25], "mesa:bufanda", hide="w12"), M("b", [-2.2, 0.2, -25], "fiesta:bufanda", show="w12")],
+    dict(set="cocina", life=[0, 0], merge=2, place={"vec": [2.9, 0.9, -15]}, turkeys=[M("a", [-2.2, 0.2, -25], "mesa:bufanda", hide="w12"), M("b", [-2.2, 0.2, -25], "fiesta:bufanda", show="w12")],
          props=[P("banquito", -1.4, 3.1, 0, n="banquito"), P("helado", -1.4, 3.1, 1.7, n="helado2")],
          do=[F("vec", "joy"), D("vec", "wave", 0.2), F("vec", "happy", "w8"), D("vec", "look", "w9", turn=-25), F("vec", "joy", "w11")], frames=[FR("cocina", 0.5, 1.2, 0, 9.8, 8.2)],
          shots=[SH(0, "vec", "medium", az=8), WS("w6", "prop:cocina", "medium", "chest", -6), WS("w10", "prop:cocina", "medium", "chest", 10, punch="w12")], sfx=[["ding", 0.1, 0.5], ["plate", "w10", 0.4], ["ui_pop", "w12", 0.5]]),
     # 45 un abrazo
-    dict(CENA, place={"abuela": [1.7, 2.7, 125], "pacu": [5.2, 1.6, -15]}, turkeys=[M("a", [-1.0, 1.2, -52], "abrazo:gorro")], do=[D("abuela", "pose", 0, pose={"arms.swing": [86, 86], "arms.raise": [14, 14]}, keep=True, face="love"), F("pacu", "love")],
+    dict(CENA, place={"abuela": [1.9, 2.8, 125], "pacu": [5.4, 1.6, -15]}, turkeys=[M("a", [-1.0, 1.2, -52], "abrazo:gorro")], do=[D("abuela", "pose", 0, pose={"arms.swing": [86, 86], "arms.raise": [14, 14]}, keep=True, face="love"), F("pacu", "love")],
          frames=[FR("abrazo", 0.8, 1.8, 0, 8.4, 7.8)], shots=[WS(0, "prop:abrazo", "medium", "chest", 10, amount=0.4)], sfx=[OV("hug_0", "w4", 0.3), ["sparkle", "w6", 0.4]]),
     # 46 empezó a derretirse
-    dict(CENA, place={"abuela": [2.9, 1.2, -30], "pacu": [6.3, 2.4, -30]}, turkeys=[M("a", [-1.0, 1.2, -10], "derrite:0.4:gorro")], props=[P("puddle", -1.0, 1.6, 0.02, n="charco", show="w3")],
-         do=[F("abuela", "shock"), F("pacu", "shock"), F("abuela", "terror", "w3"), F("pacu", "terror", "w3"), D("abuela", "pose", "w3", pose="hands_on_head", keep=True, face="terror")], frames=[FR("muñeco", -1.0, 1.4, 0, 6.0, 7.6), FR("todos", 1.6, 1.6, 0, 10.0, 7.6)],
+    dict(CENA, place={"abuela": [3.3, 0.6, -30], "pacu": [6.6, 2.0, -30]}, turkeys=[M("a", [-1.5, 1.2, -4], "derrite:0.4:gorro")], props=[P("puddle", -1.5, 1.6, 0.02, n="charco", show="w3")],
+         do=[F("abuela", "shock"), F("pacu", "shock"), F("abuela", "terror", "w3"), F("pacu", "terror", "w3"), D("abuela", "pose", "w3", pose="hands_on_head", keep=True, face="terror")], frames=[FR("muñeco", -1.5, 1.4, 0, 6.0, 7.6), FR("todos", 1.6, 1.6, 0, 10.0, 7.6)],
          shots=[WS(0, "prop:todos", "medium", "chest", -6), WS("w3", "prop:muñeco", "medium", "chest", 8)], sfx=[["fall", "w3", 0.5], OV("hug_1", "w5", 0.4)]),
     # 47 abran las ventanas
     dict(CENA, place={"pacu": [2.6, 1.6, 0], "abuela": [-2.6, 1.2, 0]}, props=[dict(VENT, show="w2")], do=[D("pacu", "hide", "w2"), D("abuela", "hide", "w2"), F("pacu", "scream"), D("pacu", "pose", 0, pose={"arms.swing": [150, 150], "arms.raise": [20, 20]}, keep=True, face="scream"), D("pacu", "loop", 0, kind="shake"), F("abuela", "scream"), D("abuela", "pose", 0.1, pose="both_arms_up", keep=True, face="shock")],
