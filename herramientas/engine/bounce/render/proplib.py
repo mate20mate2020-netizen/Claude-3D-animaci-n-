@@ -788,6 +788,16 @@ def banquito(k):
         k.cyl(0.13, 1.5, (0.52 * math.cos(a), 0.52 * math.sin(a), 0.74), "#8a5a2b", rot=(12 * math.sin(a), -12 * math.cos(a), 0), sides=8)
 
 
+def mesa_alcalde(k):
+    """Glorp's desk (top z 2.7): red cloth front with a gold band, so whoever is behind shows from the waist up."""
+    k.box((5.8, 2.4, 0.3), (0, 0, 2.55), "#8a5a2b", bevel=0.06)
+    k.box((5.4, 0.16, 2.4), (0, 1.0, 1.2), "#b91c1c", bevel=0.02)
+    k.box((5.4, 0.2, 0.28), (0, 1.03, 2.2), "#facc15", bevel=0.02)
+    for x in (-2.6, 2.6):
+        k.box((0.24, 2.0, 2.4), (x, 0, 1.2), "#6b4220", bevel=0.03)
+    k.cyl(0.75, 0.12, (0, 1.12, 1.15), "#facc15", rot=(90, 0, 0), sides=24, bevel=0.03)
+
+
 def bisturi(k):
     k.box((0.2, 1.1, 0.14), (0, -0.2, 0.07), "#38bdf8", bevel=0.03)
     k.box((0.07, 0.8, 0.24), (0, 0.7, 0.1), "#f1f5f9", rough=0.15, bevel=0.0)
@@ -952,7 +962,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
     "sillon_doble banquito bisturi pozo_pared luz_rayo gorro bufanda bota abrigo manga papel_carta helado marco_ventana "
-    "ventana_abierta regalos").split()}
+    "ventana_abierta regalos mesa_alcalde").split()}
 
 
 def meme(k, name):
@@ -980,7 +990,7 @@ def meme(k, name):
     nt.links.new(tx.outputs["Color"], b.inputs["Base Color"])
     nt.links.new(tx.outputs["Color"], b.inputs["Emission Color"])
     nt.links.new(tx.outputs["Alpha"], b.inputs["Alpha"])
-    b.inputs["Emission Strength"].default_value = 0.45          # que se lea también de noche
+    b.inputs["Emission Strength"].default_value = 0.2 if "glorp" in name else 0.45          # que se lea también de noche
     b.inputs["Roughness"].default_value = 0.9
     m.surface_render_method = "DITHERED"
     me.materials.append(m)

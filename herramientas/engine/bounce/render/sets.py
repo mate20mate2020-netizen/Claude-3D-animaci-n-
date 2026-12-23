@@ -1282,6 +1282,13 @@ def prop(p, fps=24):
         if p.get("kind") == "lib":                    # prop library (render/proplib.py, core/propinfo.py)
             import proplib
             r = proplib.build(p["prop"])
+            if p["prop"].startswith("meme_vid_"):     # the clip starts to play when the prop shows up
+                t0 = next((t for t, v in p.get("vis") or [] if v), 0.0)
+                for o in _all_children(r):
+                    for m in (o.data.materials if o.type == "MESH" else []):
+                        for n in m.node_tree.nodes:
+                            if n.type == "TEX_IMAGE":
+                                n.image_user.frame_start = int(round(t0 * fps)) + 1
             r.location = (x, y, z)
             r.rotation_euler = (0, 0, math.radians(p.get("yaw", 0)))
             sc = p.get("scale", 1.0)

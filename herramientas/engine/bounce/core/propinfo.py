@@ -13,6 +13,10 @@ Use in plan.json:
 PROPS = {
     # memes recortados (assets/memes), 1 stud de alto: el tamaño va en "scale"
     "meme_vid_esqueleto": dict(size=(1.30, 0.1, 1.0)),          # con movimiento
+    "meme_vid_glorp_repitan": dict(size=(1.40, 0.1, 1.0)),
+    "meme_vid_glorp_golpe": dict(size=(1.75, 0.1, 1.0)),
+    "meme_vid_glorp_tranqui": dict(size=(1.49, 0.1, 1.0)),
+    "mesa_alcalde": dict(size=(5.8, 2.4, 2.7)),
     "meme_vid_aplauso": dict(size=(0.70, 0.1, 1.0)),
     "meme_vid_patryk": dict(size=(0.54, 0.1, 1.0)),
     "meme_aplauso": dict(size=(0.83, 0.1, 1.0)),
