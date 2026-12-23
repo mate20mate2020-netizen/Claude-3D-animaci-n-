@@ -107,7 +107,7 @@ TARIMA = [dict(pos=[0, -3.4, 0], size=[15.4, 3.0, 4.4], color="#7f1d1d", name="t
 
 def TODOS(show=None):
     q = [("esqueleto", MV, 5.3, -3.0, 4.4, 4.0), ("gucci_morty", MV, 2.6, -3.0, 4.2, 5.4), ("medidor", MV, -0.1, -3.0, 5.0, 2.9), ("folk", MF, -2.9, -3.0, 4.4, 4.2),
-         ("jimothy", MF, -5.9, -3.0, 4.4, 2.8), ("patryk", MV, -6.7, 0.6, 0, 5.2), ("auto", MF, 7.4, 0.4, 0, 3.4)]
+         ("jimothy", MF, -5.9, -3.0, 4.4, 2.8), ("patryk", MV, -6.7, 0.6, 0, 5.2), ("auto", MV, 7.4, 0.4, 0, 3.6)]
     return TARIMA + [fn(m, x, y, z, s, m, **(dict(show=show[j]) if show else {})) for j, (m, fn, x, y, z, s) in enumerate(q)]
 
 
@@ -177,10 +177,10 @@ B = [
     dict(CALLE, place={"pacu": [2.3, 1.0, 20]}, props=[MV("gucci_morty", -1.3, 1.2, -0.22, 6.6, "morty", hide=0.12), MF("gucci_zapas", -1.3, 1.2, -0.22, 6.6, "zapatillas", show=0.12)],
          do=[PUF(0.12, -1.3, 1.6), F("pacu", "shock"), D("pacu", "look", 0.05, turn=35), D("pacu", "look", 0.5, turn=35, nod=16)], frames=[FR("todo", 0.45, 1, 0, 7.4, 7.0), FR("pies", -1.35, 1.2, -1.3, 1.9, 1.7, 1.0)], shots=[W(0, "todo", kick=0.12), W("w3", "pies")]),
     # 19 septiembre: el auto detrás del poste
-    dict(CALLE, place={"pacu": [2.6, 1.4, 20]}, signs=[MES("SEPTIEMBRE", x=-1.0, y=2.2, z=9.6, c="#2dd4bf", hide="w13")], props=[MF("auto", -3.8, 0.4, 0, 4.4, path=[[0, -4.6, 0.4, 0, 0], ["w8", -4.2, 0.4, 0, 0], ["w8 + 0.12", -4.2, 0.4, 0, 0.3], ["w8 + 0.24", -4.2, 0.4, 0, 0], ["w10", -4.0, 0.4, 0, 0], ["w13", -0.5, 0.4, 0, 0]]), P("poste", -0.5, 1.6)],
+    dict(CALLE, place={"pacu": [2.6, 1.4, 20]}, signs=[MES("SEPTIEMBRE", x=-1.0, y=2.2, z=9.6, c="#2dd4bf", hide="w13")], props=[MV("auto", -3.8, 0.4, 0, 4.8, "auto", path=[[0, -4.6, 0.4, 0, 0], ["w8", -4.2, 0.4, 0, 0], ["w8 + 0.12", -4.2, 0.4, 0, 0.3], ["w8 + 0.24", -4.2, 0.4, 0, 0], ["w10", -4.0, 0.4, 0, 0], ["w13", -0.5, 0.4, 0, 0]]), P("poste", -0.5, 1.6)],
          do=[F("pacu", "blank"), D("pacu", "look", 0.2, turn=40), F("pacu", "sus", "w14")], frames=[FR("todo", -1.0, 1.0, 0, 11.4, 8.2), FR("poste cerca", -0.5, 1.0, 0, 5.4, 5.0)], shots=[W(0, "todo"), W("w13", "poste cerca")], sfx=[["whoosh", "w10", 0.5]]),
     # 20 casi funciona
-    dict(CALLE, place={"pacu": [3.0, 1.4, 20]}, props=[MF("auto", -0.5, 0.4, 0, 4.4, hide="w1 + 0.15"), P("poste", -0.5, 1.6)], do=[F("pacu", "sus"), D("pacu", "look", 0, turn=35), PUF("w1 + 0.15", -0.5, 1.9, 2.4), F("pacu", "shock", "w1 + 0.15")],
+    dict(CALLE, place={"pacu": [3.0, 1.4, 20]}, props=[MV("auto", -0.5, 0.4, 0, 4.8, "auto", hide="w1 + 0.15"), P("poste", -0.5, 1.6)], do=[F("pacu", "sus"), D("pacu", "look", 0, turn=35), PUF("w1 + 0.15", -0.5, 1.9, 2.4), F("pacu", "shock", "w1 + 0.15")],
          frames=[FR("todo", 0.6, 1.0, 0, 8.0, 7.4)], shots=[W(0, "todo", kick="w1 + 0.15")]),
     # 21 octubre: el gato que aplaude
     dict(PLAZA, place={"pacu": [3.4, 1.0, 20]}, signs=[MES("OCTUBRE", c="#fb923c", hide="i")], props=[MF("pollito", 0.9, 2.6, 0, 2.2, hide="w8"), MV("aplauso", -1.5, 1.4, -0.05, 6.5, "gato", hide="i"), MV("aplauso", -1.5, 1.4, -0.05, 6.5, "gato2", show="i")],
