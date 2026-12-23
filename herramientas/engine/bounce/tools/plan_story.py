@@ -921,7 +921,8 @@ def build_beat(plan, i):
             vis.append([at(sg["hide"]), False])
         S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
                             size=sg.get("size", 1.0), name="sign"))
-        S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
+        if sg.get("sfx", "ding"):
+            S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=sg.get("gain", 0.5))
     for h in b.get("holes", []):                     # "holes": [[x, y, "w3", radius], ...]
         hole(S, h[0], h[1], at(h[2]), h[3] if len(h) > 3 else 1.0)
     for pr in b.get("props", []):
@@ -933,7 +934,7 @@ def build_beat(plan, i):
             nm = pr.get("name", pr["prop"])
             said = any(w and re.search(r"\b%s" % re.escape(w), b["text"].lower()) for w in nm.lower().split())
             lp = dict(kind="lib", prop=pr["prop"], name=nm, said=said, pos=(px, py, pz),
-                      yaw=pr.get("yaw", 0), scale=pr.get("scale", 1.0),
+                      yaw=pr.get("yaw", 0), scale=pr.get("scale", 1.0), seek=pr.get("seek", 0.0),
                       size=tuple(v * pr.get("scale", 1.0) for v in propinfo.size(pr["prop"])))
             if pr.get("path"):          # moving prop: [[t, x, y, yaw(, z, pitch, scale)], ...], t = seconds or "wN"
                 lp["path"] = [tuple([at(k[0]) if isinstance(k[0], str) else at(k[0])] + [float(v) for v in k[1:]])

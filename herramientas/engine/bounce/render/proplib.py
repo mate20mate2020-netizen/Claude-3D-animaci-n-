@@ -816,6 +816,60 @@ def gorro_huss(k):
                   "#facc15", rot=(0, -math.degrees(a) - s * 15, 0), emit=0.3, bevel=0)
 
 
+def _reloj(k, z, r, h=0.0, m=0.0):
+    """Clock face looking at +y, centre at height z; h / m = hand angles (degrees clockwise from 12)."""
+    k.cyl(r * 1.12, 0.3, (0, 2.12, z), "#caa23a", rot=(90, 0, 0), sides=40, bevel=0.05)
+    k.cyl(r, 0.3, (0, 2.2, z), "#fff7e0", rot=(90, 0, 0), sides=40, bevel=0.02, emit=0.9)
+    for i in range(12):
+        a = math.radians(30 * i)
+        s = 0.3 if i % 3 == 0 else 0.16
+        k.box((s * 0.45, 0.06, s), (-math.sin(a) * r * 0.82, 2.38, z + math.cos(a) * r * 0.82), "#1f2937", rot=(0, -30 * i, 0), bevel=0)
+    for a, l, w in ((h, 0.5, 0.2), (m, 0.74, 0.12)):
+        q = math.radians(a)
+        k.box((w, 0.07, r * l), (-math.sin(q) * r * l / 2, 2.42, z + math.cos(q) * r * l / 2), "#111827", rot=(0, -a, 0), bevel=0)
+    k.cyl(0.16, 0.12, (0, 2.45, z), "#b91c1c", rot=(90, 0, 0), sides=16)
+
+
+def _torre(k, h, m):
+    k.box((5.4, 4.8, 0.8), (0, 0, 0.4), "#6b7280", bevel=0.1)
+    k.box((4.4, 4.0, 11.6), (0, 0, 6.4), "#9a5b3f", bevel=0.08)
+    k.box((5.0, 4.6, 0.5), (0, 0, 6.4), "#e8dcc3", bevel=0.05)
+    k.box((5.0, 4.6, 0.5), (0, 0, 12.3), "#e8dcc3", bevel=0.05)
+    for x in (-1.9, 1.9):
+        for y in (-1.7, 1.7):
+            k.box((0.5, 0.5, 2.6), (x, y, 13.8), "#e8dcc3", bevel=0.03)
+    k.cyl(3.5, 2.4, (0, 0, 16.3), "#374151", r2=0.1, sides=4, rot=(0, 0, 45), bevel=0)
+    k.cyl(1.0, 1.3, (0, 0, 13.8), "#eab308", r2=0.45, sides=28, bevel=0.05)
+    k.ball(0.25, (0, 0, 13.0), "#a16207")
+    k.box((1.6, 0.2, 2.6), (0, 2.0, 2.0), "#5b3a1e", bevel=0.04)
+    _reloj(k, 9.3, 1.75, h, m)
+
+
+def reloj_torre(k):
+    _torre(k, 0, 0)
+
+
+def reloj_torre_antes(k):
+    _torre(k, -4, -30)
+
+
+def poste(k):
+    k.cyl(0.28, 8.4, (0, 0, 4.2), "#374151", sides=20)
+    k.cyl(0.5, 0.5, (0, 0, 0.25), "#1f2937", sides=20)
+    k.box((0.24, 1.6, 0.2), (0, 0.6, 8.3), "#374151")
+    k.box((0.7, 1.0, 0.3), (0, 1.3, 8.15), "#fff3b0", emit=2.0)
+
+
+def mesa_rota(k):
+    """The mayor's desk snapped in two: a V with the crack in the middle."""
+    for s in (-1, 1):
+        k.box((2.9, 2.4, 0.3), (s * 1.6, 0, 1.15), "#8a5a2b", rot=(0, -s * 38, 0), bevel=0.06)
+        k.box((2.5, 0.16, 1.5), (s * 1.75, 1.0, 0.75), "#b91c1c", rot=(0, -s * 38, 0), bevel=0.02)
+        k.box((0.24, 2.0, 1.9), (s * 2.7, 0, 0.95), "#6b4220", bevel=0.03)
+    for i, (x, y, r) in enumerate(((0.3, 1.9, 20), (-0.7, 2.3, 70), (1.2, 2.2, -35), (-1.5, 1.8, 10))):
+        k.box((0.8, 0.2, 0.12), (x, y, 0.08), "#a16b3a", rot=(0, 0, r), bevel=0)
+
+
 def bisturi(k):
     k.box((0.2, 1.1, 0.14), (0, -0.2, 0.07), "#38bdf8", bevel=0.03)
     k.box((0.07, 0.8, 0.24), (0, 0.7, 0.1), "#f1f5f9", rough=0.15, bevel=0.0)
@@ -980,7 +1034,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
     "sillon_doble banquito bisturi pozo_pared luz_rayo gorro bufanda bota abrigo manga papel_carta helado marco_ventana "
-    "ventana_abierta regalos mesa_alcalde basketball gorro_huss").split()}
+    "ventana_abierta regalos mesa_alcalde basketball gorro_huss reloj_torre reloj_torre_antes poste mesa_rota").split()}
 
 
 def meme(k, name):
@@ -1008,7 +1062,7 @@ def meme(k, name):
     nt.links.new(tx.outputs["Color"], b.inputs["Base Color"])
     nt.links.new(tx.outputs["Color"], b.inputs["Emission Color"])
     nt.links.new(tx.outputs["Alpha"], b.inputs["Alpha"])
-    b.inputs["Emission Strength"].default_value = 0.2 if "glorp" in name or "gucci" in name else 0.45          # que se lea también de noche
+    b.inputs["Emission Strength"].default_value = 0.2 if "glorp" in name or "gucci" in name or name == "pacu" else 0.45          # que se lea también de noche
     b.inputs["Roughness"].default_value = 0.9
     m.surface_render_method = "DITHERED"
     me.materials.append(m)
