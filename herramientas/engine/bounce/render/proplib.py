@@ -4,6 +4,7 @@ core/propinfo.py. Every builder makes its parts around a root empty: base at z =
     root = build("cookie_jar")            # -> empty with the parts parented to it
 """
 import math
+import os
 import random
 
 import bmesh
@@ -954,9 +955,39 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "ventana_abierta regalos").split()}
 
 
+def meme(k, name):
+    """Meme recortado (assets/memes/<name>.png) de pie como un cartón: mira a +y, 1 stud de alto (el tamaño va en "scale")."""
+    img = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "memes", name + ".png"), check_existing=True)
+    w = img.size[0] / img.size[1] / 2
+    me = bpy.data.meshes.new("meme_" + name)
+    me.from_pydata([(w, 0, 0), (-w, 0, 0), (-w, 0, 1), (w, 0, 1)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        uv.data[i].uv = c
+    m = bpy.data.materials.new("meme_" + name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    tx = nt.nodes.new("ShaderNodeTexImage")
+    tx.image, tx.extension = img, "CLIP"
+    nt.links.new(tx.outputs["Color"], b.inputs["Base Color"])
+    nt.links.new(tx.outputs["Color"], b.inputs["Emission Color"])
+    nt.links.new(tx.outputs["Alpha"], b.inputs["Alpha"])
+    b.inputs["Emission Strength"].default_value = 0.45          # que se lea también de noche
+    b.inputs["Roughness"].default_value = 0.9
+    m.surface_render_method = "DITHERED"
+    me.materials.append(m)
+    o = bpy.data.objects.new("meme_" + name, me)
+    bpy.context.scene.collection.objects.link(o)
+    o.parent = k.root
+
+
 def build(name, parent=None):
     k = Kit("prop_" + name)
-    BUILDERS[name](k)
+    if name.startswith("meme_"):
+        meme(k, name[5:])
+    else:
+        BUILDERS[name](k)
     if parent is not None:
         k.root.parent = parent
     return k.root

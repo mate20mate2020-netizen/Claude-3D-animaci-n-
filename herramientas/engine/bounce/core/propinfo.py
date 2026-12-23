@@ -11,6 +11,18 @@ Use in plan.json:
 # hold: the right arm points forward and the item sits upright in the fist, its front (+y) pointing away from the
 # body (grip computed by grip()). Optional per-item "grip" (x, y, z in arm space) / "hold_rot" overrides.
 PROPS = {
+    # memes recortados (assets/memes), 1 stud de alto: el tamaño va en "scale"
+    "meme_aplauso": dict(size=(0.83, 0.1, 1.0)),
+    "meme_chile": dict(size=(0.81, 0.1, 1.0)),
+    "meme_cortisol": dict(size=(1.33, 0.1, 1.0)),
+    "meme_esqueleto": dict(size=(1.25, 0.1, 1.0)),
+    "meme_folk": dict(size=(1.05, 0.1, 1.0)),
+    "meme_glorp": dict(size=(0.96, 0.1, 1.0)),
+    "meme_jimothy": dict(size=(1.09, 0.1, 1.0)),
+    "meme_patryk": dict(size=(0.44, 0.1, 1.0)),
+    "meme_pollito": dict(size=(1.30, 0.1, 1.0)),
+    "meme_punch": dict(size=(1.49, 0.1, 1.0)),
+    "meme_saxofon": dict(size=(0.90, 0.1, 1.0)),
     # hand props
     "controller":   dict(size=(1.4, 0.8, 0.45), hand=True),
     "mug":          dict(size=(0.9, 0.7, 0.9), hand=True),
