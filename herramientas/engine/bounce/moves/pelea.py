@@ -92,7 +92,7 @@ def rafaga(S, a, t, pos, yaw, dur, paso=3):
         av = 0.18 * (k > 0)
         return {"root.x": pos[0] + fx * av, "root.y": pos[1] + fy * av, "root.z": pos[2] + 0.10 * math.sin(f * 1.3), "root.yaw": yaw, "root.ground": 0.0 if pos[2] > 0.3 else 1.0, "root.pivot": 0,
                 "torso.pitch": 13, "torso.twist": s * (40 if k else 26), "torso.roll": -s * 3, "head.nod": -4, "head.turn": -s * (36 if k else 22), "head.tilt": 0,
-                pega + ".swing": 104, pega + ".raise": -4, pega + ".twist": -s * -34 if k else 0, otro + ".swing": 34, otro + ".raise": 16, otro + ".twist": 0,
+                pega + ".swing": 104, pega + ".raise": -4, pega + ".twist": -34 if k else 0, otro + ".swing": 34, otro + ".raise": 16, otro + ".twist": 0,
                 "lleg.swing": 34 + 4 * s, "rleg.swing": -14 - 4 * s, "lleg.raise": 5, "rleg.raise": 7}
     _fijar(a, t, t + dur, fn)
     for n, f in enumerate(range(0, int(dur * FPS), paso)):
@@ -118,7 +118,7 @@ def remate(S, a, t, pos, yaw, carga=0.5, sigue=0.8):
             return {"root.x": pos[0] - fx * 0.9 * u + tem, "root.y": pos[1] - fy * 0.9 * u, "root.z": pos[2], "root.yaw": yaw, "root.ground": 0.0, "root.pivot": 0, "torso.pitch": -8 * u, "torso.twist": -58 * u, "torso.roll": 0,
                     "head.nod": 0, "head.turn": 50 * u, "head.tilt": 0, "rarm.swing": -72 * u, "rarm.raise": 30 * u, "larm.swing": 84 * u, "larm.raise": 6, "lleg.swing": 62 * u, "rleg.swing": -34 * u, "lleg.raise": 4, "rleg.raise": 8, "rarm.twist": 0, "larm.twist": 0}
         return {"root.x": pos[0] + fx * 0.9, "root.y": pos[1] + fy * 0.9, "root.z": pos[2], "root.yaw": yaw, "root.ground": 0.0, "root.pivot": 0, "torso.pitch": 26, "torso.twist": 46, "torso.roll": 0, "head.nod": -14, "head.turn": -40, "head.tilt": 0,
-                "rarm.swing": 114, "rarm.raise": -2, "rarm.twist": 36, "larm.swing": -58, "larm.raise": 24, "larm.twist": 0, "lleg.swing": 48, "rleg.swing": -58, "lleg.raise": 4, "rleg.raise": 8}
+                "rarm.swing": 114, "rarm.raise": -2, "rarm.twist": -36, "larm.swing": -58, "larm.raise": 24, "larm.twist": 0, "lleg.swing": 48, "rleg.swing": -58, "lleg.raise": 4, "rleg.raise": 8}
     _fijar(a, t, th + sigue, fn)
     _ocultar(a, th, 1, ["Right Arm"])
     p = (pos[0] + fx * 1.0, pos[1] + fy * 1.0, pos[2] + 3.5)

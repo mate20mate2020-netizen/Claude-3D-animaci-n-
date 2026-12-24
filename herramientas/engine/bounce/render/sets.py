@@ -1510,7 +1510,10 @@ def build_effects(data):
     for e in data.get("effects", []):
         kind = e["kind"]
         f0 = int(round(e["t"] * fps)) + 1
-        if kind == "dust":
+        if kind == "vfx":
+            import vfx_pelea
+            vfx_pelea.add(e, f0)
+        elif kind == "dust":
             n, size = e.get("n", 7), e.get("size", 0.55)
             spread = e.get("spread", 2.0)
             dur = max(4, int(round(e.get("dur", 0.45) * fps)))
