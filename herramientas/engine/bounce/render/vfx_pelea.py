@@ -212,6 +212,85 @@ def _luz(pos, col, energia, f0, n, radio=1.0):
         d.keyframe_insert("energy", frame=f)
 
 
+def _mat_aura(nombre, semilla, colores, frente, f0, n):
+    """Energía que fluye hacia arriba, dibujada con ruido animado sobre un plano de x en [-1, 1], y en [0, 1]."""
+    m = bpy.data.materials.new(nombre)
+    m.use_nodes = True
+    if hasattr(m, "surface_render_method"):
+        m.surface_render_method = "BLENDED"
+    m.use_backface_culling = False
+    N, L = m.node_tree.nodes, m.node_tree.links
+    N.clear()
+
+    def M(op, *v):
+        q = N.new("ShaderNodeMath")
+        q.operation = op
+        for i, x in enumerate(v):
+            if isinstance(x, (int, float)):
+                q.inputs[i].default_value = x
+            else:
+                L.new(x, q.inputs[i])
+        return q.outputs[0]
+
+    def R(x, a, b):                                           # rampa suave 0..1
+        q = N.new("ShaderNodeMapRange")
+        q.interpolation_type = "SMOOTHSTEP"
+        q.inputs[1].default_value, q.inputs[2].default_value = a, b
+        L.new(x, q.inputs[0])
+        return q.outputs[0]
+
+    def ruido(ex, ey, vel, z):
+        c = N.new("ShaderNodeCombineXYZ")
+        L.new(M("MULTIPLY", x, ex), c.inputs[0])
+        L.new(M("SUBTRACT", M("MULTIPLY", y, ey), M("MULTIPLY", t, vel)), c.inputs[1])
+        c.inputs[2].default_value = z + semilla
+        q = N.new("ShaderNodeTexNoise")
+        q.inputs["Scale"].default_value, q.inputs["Detail"].default_value = 1.0, 1.0
+        L.new(c.outputs[0], q.inputs["Vector"])
+        return M("SUBTRACT", q.outputs[0], 0.5)
+
+    sep = N.new("ShaderNodeSeparateXYZ")
+    L.new(N.new("ShaderNodeTexCoord").outputs["Object"], sep.inputs[0])
+    x, y = sep.outputs[0], sep.outputs[1]
+    v = N.new("ShaderNodeValue")
+    t = v.outputs[0]
+    for f in (f0, f0 + n):
+        t.default_value = (f - f0) / 24
+        t.keyframe_insert("default_value", frame=f)
+    ac = m.node_tree.animation_data.action
+    try:
+        curvas = ac.fcurves
+    except AttributeError:
+        curvas = ac.layers[0].strips[0].channelbags[0].fcurves
+    for c in curvas:
+        for k in c.keyframe_points:
+            k.interpolation = "LINEAR"
+    n1, n2, n3 = ruido(1.8, 1.5, 2.2, 0.0), ruido(5.0, 2.6, 4.2, 7.0), ruido(6.5, 0.9, 2.6, 15.0)
+    x2 = M("ADD", x, M("MULTIPLY", M("ADD", M("MULTIPLY", n1, 0.62), M("MULTIPLY", n2, 0.30)), M("ADD", y, 0.18)))
+    y2 = M("ADD", y, M("MULTIPLY", n3, M("ADD", 0.12, M("MULTIPLY", y, 0.95))))          # lenguas verticales
+    y2 = M("MAXIMUM", y2, M("SUBTRACT", 1.0, M("POWER", M("MULTIPLY", M("MAXIMUM", M("SUBTRACT", M("ADD", 0.97, M("MULTIPLY", n1, 0.35)), y), 0.0001), 2.0), 2.0)))   # siempre termina en punta
+    w = M("MULTIPLY", 0.80, M("POWER", M("MAXIMUM", M("SUBTRACT", 1.0, y2), 0.0001), 0.80))
+    w = M("MULTIPLY", w, M("ADD", 0.62, M("MULTIPLY", R(y, 0.0, 0.22), 0.38)))
+    I = M("ADD", M("SUBTRACT", 1.0, M("DIVIDE", M("ABSOLUTE", x2), w)), M("MULTIPLY", M("ADD", n2, n3), 0.55))
+    cr = N.new("ShaderNodeValToRGB")
+    cr.color_ramp.interpolation = "EASE"
+    e = cr.color_ramp.elements
+    for i, (pos, c) in enumerate(zip((0.02, 0.24, 0.52, 0.98), colores)):
+        q = e[i] if i < 2 else e.new(pos)
+        q.position, q.color = pos, B.hexcol(c)
+    L.new(I, cr.inputs[0])
+    al = M("MULTIPLY", R(I, 0.0, 0.07), M("ADD", 0.62, M("MULTIPLY", R(I, 0.10, 0.45), 0.30)))
+    al = M("MULTIPLY", M("MULTIPLY", al, R(y, 0.0, 0.05)), M("SUBTRACT", 1.0, R(y, 0.86, 0.99)))
+    if frente:                                                # capa de adelante: solo unas lenguas finitas sobre las piernas y los costados
+        al = M("MULTIPLY", M("MULTIPLY", R(n2, 0.02, 0.16), R(I, 0.0, 0.10)), M("MULTIPLY", M("SUBTRACT", 1.0, R(y, 0.16, 0.36)), 0.55))
+    em, tr, mx, out = (N.new("ShaderNode" + k) for k in ("Emission", "BsdfTransparent", "MixShader", "OutputMaterial"))
+    L.new(cr.outputs[0], em.inputs[0])
+    L.new(M("ADD", 0.95, M("MULTIPLY", R(I, 0.3, 1.0), 0.45)), em.inputs[1])
+    for a, b in ((al, mx.inputs[0]), (tr.outputs[0], mx.inputs[1]), (em.outputs[0], mx.inputs[2]), (mx.outputs[0], out.inputs[0])):
+        L.new(a, b)
+    return m
+
+
 def _corona(r, N, alto, abre):
     """Pared en redondo con borde de llamas, para salpicaduras de aire y auras."""
     V, F = [], []
@@ -486,6 +565,94 @@ def add(e, f0):
                 ob = _ob(V, [tuple(range(M_))], [_mat("aura" + c, c, 1.7, al)], padre=p)
                 ob.scale = (s,) * 3
                 B._key_life(ob, f0 + k, f0 + k + 1)
+    elif t == "aura_viva":                                    # aura grande: energía que fluye, luz sobre el cuerpo, rayos, chispas y piedritas que levitan
+        cols = e.get("colores", ("#0a3cff", "#1f9bff", "#7fe4ff", "#f2feff"))
+        previa = e.get("previa", 0)                                # cuadros de "junta fuerza" antes del estallido
+        g0 = f0 + previa
+        for frente in (0, 1):
+            V, F = [(-1, 0, 0), (1, 0, 0), (1, 1, 0), (-1, 1, 0)], [(0, 1, 2, 3)]
+            p = _pivote(pos + Vector((0, 0, 3.0 * s)))
+            ob = _ob(V, F, [_mat_aura("aura_viva%d" % frente, 3.0 + 20 * frente + e.get("seed", 0), cols, frente, f0, n)], padre=p)
+            ob.location = (0, -3.5 * s, (2.0 if frente else -1.9) * s)
+            claves = [(g0, 1.30, 0.80), (g0 + 1, 1.25, 1.40), (g0 + 3, 1.12, 1.30), (g0 + 8, 1.0, 1.0)]
+            claves = ([(f0, 0.45, 0.05), (g0 - 1, 0.70, 0.42)] if previa else []) + claves + [(f, 1 + 0.03 * math.sin(f), 1 + 0.05 * math.sin(f * 1.7)) for f in range(g0 + 11, f0 + n + 1, 3)]
+            for f, a, h in claves:
+                ob.scale = (6.2 * s * a, 11.0 * s * h, 1)
+                ob.keyframe_insert("scale", frame=f)
+            B._key_life(ob, f0, f0 + n)
+        for dx, dy, dz, k in ((-4.2, 2.2, 4.6, 1.0), (4.2, 2.2, 4.6, 1.0), (0, -3.6, 0.7, 0.55)):      # la luz del aura le pinta los bordes
+            d = bpy.data.lights.new("aura_luz", "POINT")
+            d.color, d.shadow_soft_size = B.hexcol("#2f9dff")[:3], 0.8 * s
+            ob = bpy.data.objects.new("aura_luz", d)
+            bpy.context.scene.collection.objects.link(ob)
+            ob.location = pos + Vector((dx, dy * e.get("atras", 1), dz)) * s
+            for f in range(f0 - 1, f0 + n + 1):
+                u = 0 if f < f0 else 0.12 * (f - f0 + 1) / max(1, previa) if f < g0 else (1.9 if f < g0 + 3 else 1.0 + 0.18 * math.sin(f * 2.3))
+                d.energy = e.get("luz", 1500) * k * u * s * s
+                d.keyframe_insert("energy", frame=f)
+        ray, bl = _mat("aura_rayo", "#9fe8ff", 3.2), _mat("aura_rayo_b", "#ffffff", 4.0)
+        for f in range(g0, f0 + n, 2):                               # rayitos que saltan por el cuerpo
+            for _ in range(3 if f < g0 + 6 else r.choice((1, 2, 2))):
+                p = _pivote(pos + Vector((0, 0, 3.0 * s)))
+                lado = r.choice((-1, 1))
+                q, V, dire = Vector((lado * r.uniform(1.6, 3.3), r.uniform(-2.6, 2.2), 0)), [], Vector((lado * r.uniform(0.1, 0.8), r.choice((-1, 1)), 0)).normalized()
+                P = [q]
+                for _k in range(r.randrange(4, 7)):
+                    q = q + dire * r.uniform(0.35, 0.75) + Vector((r.uniform(-0.45, 0.45), r.uniform(-0.2, 0.2), 0))
+                    P.append(q)
+                for m, g, dz in ((ray, 0.085, 0.0), (bl, 0.035, 0.03)):
+                    V = []
+                    for i, a in enumerate(P):
+                        d = (P[min(i + 1, len(P) - 1)] - P[max(0, i - 1)]).normalized()
+                        w = g * (1 - 0.85 * i / (len(P) - 1))
+                        V += [a + Vector((-d.y * w, d.x * w, dz)), a + Vector((d.y * w, -d.x * w, dz))]
+                    ob = _ob([v * s + Vector((0, 0, 1.6 * s)) for v in V], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(P) - 1)], [m], padre=p)
+                    B._key_life(ob, f, min(f + 1, f0 + n))
+        for _ in range(e.get("n", 34)):                              # chispas alargadas que suben
+            a, R0, fa, vel = r.uniform(0, 6.283), s * r.uniform(1.8, 5.0), r.uniform(0, 1), r.uniform(9, 17)
+            bpy.ops.mesh.primitive_cube_add(size=1)
+            ob = bpy.context.object
+            ob.data.materials.append(r.choice((ray, ray, bl)))
+            ob.visible_shadow = False
+            w = s * r.uniform(0.025, 0.055)
+            ob.scale = (w, w, w * r.uniform(5, 12))
+            alto = 10.0 * s
+            for f in range(g0, f0 + n + 1):
+                u = (fa + vel * (f - g0) / 24 / alto) % 1.0
+                ob.location = pos + Vector((math.cos(a) * R0 * (1 - 0.35 * u), math.sin(a) * R0 * (1 - 0.35 * u) + 0.6, u * alto))
+                ob.keyframe_insert("location", frame=f)
+            B._key_life(ob, g0, f0 + n)
+        pie = _mat("aura_piedra", "#6a4a50", 0.35)
+        for _ in range(16):                                          # piedritas que se despegan del piso y flotan
+            a, R0 = r.uniform(0, 6.283), s * r.uniform(2.6, 6.0)
+            me = _bola(r).copy()
+            me.materials.clear()
+            me.materials.append(pie)
+            ob = bpy.data.objects.new("aura_piedra", me)
+            bpy.context.scene.collection.objects.link(ob)
+            w, h, g = s * r.uniform(0.08, 0.24), s * r.uniform(1.2, 5.5), r.uniform(1, 4)
+            for f in range(g0 - 1, f0 + n + 1, 2):
+                u = max(0, (f - g0) / 24)
+                ob.location = pos + Vector((math.cos(a) * R0, math.sin(a) * R0, 0.05 + h * (1 - math.exp(-1.5 * u)) + 0.1 * math.sin(f * 0.3 + g)))
+                ob.rotation_euler = (g * u, g * u * 0.7, a)
+                ob.scale = (w, w * 0.8, w * 0.7)
+                for c in ("location", "rotation_euler", "scale"):
+                    ob.keyframe_insert(c, frame=f)
+            B._key_life(ob, f0, f0 + n)
+        for k, (R1, dur, w) in enumerate(((15, 13, 0.16), (9, 16, 0.10), (5.2, n, 0.05))):   # aros de luz en el piso
+            V, F = [], []
+            for i in range(65):
+                a = 6.283 * i / 64
+                V += [Vector((math.cos(a), math.sin(a), 0)), Vector((math.cos(a) * (1 - w), math.sin(a) * (1 - w), 0))]
+            m = _fade(("#d8f6ff", "#4fbcff", "#3fa8ff")[k], 2.2, g0, dur, 0.85, 0.15 if k < 2 else 0.95)
+            ob = _ob(V, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(64)], [m])
+            ob.location = pos + Vector((0, 0, 0.07 + 0.02 * k))
+            for i in range(0, min(dur, f0 + n - g0) + 1):
+                u = 1 - (1 - min(1, i / min(dur, 13))) ** 3
+                q = R1 * s * (0.12 + 0.88 * u) * (1 + (0.03 * math.sin(i * 1.3) if k == 2 else 0))
+                ob.scale = (q, q, 1)
+                ob.keyframe_insert("scale", frame=g0 + i)
+            B._key_life(ob, g0, min(g0 + dur, f0 + n))
     elif t == "carga":                                        # luz rosa que se junta antes de la explosión
         p = _pivote(pos + Vector((0, 0, 0.55 * s)))
         ros, bl = _mat("rosa", "#ff4fae", 2.4), _mat("blanco", "#ffffff", 3.0)

@@ -9,7 +9,7 @@ exec("def pon(" + _src.split("def pon(")[1].split('pon(ruido(0.5, 200')[0])   # 
 TRAMOS = ["1", "2", "3", "4", "5", "6a", "6b", "7", "8"]
 CENTRO = {"3": (0.5, 0.42), "6b": (0.35, 0.55), "8": (0.5, 0.5)}
 FX = {("3", 5): (["blanco", "tinta", "tinta"], 3), ("3", 6): (None, 3), ("3", 48): (["geo", "tinta", "blanco"], 3), ("3", 49): (None, 2),
-      ("6b", 0): (["loco", "tinta", "tinta", "blanco"], 4), ("6b", 2): (None, 3), ("8", 18): (["blanco"], 1), ("8", 19): (None, 2)}
+      ("6b", 0): (["loco", "tinta", "tinta", "blanco"], 4), ("6b", 2): (None, 3), ("8", 19): (["blanco", "geo", "blanco"], 3), ("8", 20): (None, 3)}
 
 
 def ambiente(im, t, f):
@@ -24,7 +24,9 @@ def ambiente(im, t, f):
     luz = np.asarray(Image.fromarray((np.clip((a - 0.72) / 0.28, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(12))).astype(float) / 255
     a = 1 - (1 - np.clip(a, 0, 1)) * (1 - 0.30 * luz)
     a = np.clip(a * 1.08 + 0.10 * (a - 0.5) * (1 - abs(2 * a - 1)), 0, 1) * (1 - np.clip(v - 0.28, 0, 1) * 0.55)
-    q = max([1 - (f - g) / 5 for g in {"3": (5, 48), "6b": (0,), "8": (18,)}.get(t, ()) if 0 <= f - g < 5] + [0])
+    if t == "8" and f >= 19:                                          # el aura tiñe todo de azul
+        a = a * np.array([0.90, 0.97, 1.06])
+    q = max([1 - (f - g) / 5 for g in {"3": (5, 48), "6b": (0,), "8": (19,)}.get(t, ()) if 0 <= f - g < 5] + [0])
     if q:
         n = int(round(q * 8)); a = np.stack([np.roll(a[..., 0], n, 1), a[..., 1], np.roll(a[..., 2], -n, 1)], 2)
     return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
@@ -72,7 +74,11 @@ for f in range(3, 54, 4): pon(wav(f"step_concrete_{f % 5}"), "5", f, 0.3)
 pon(fuego(8.4), "5", 20, 0.26)
 pon(fiu(0.4, 200, 1500), "6a", 5, 0.8); pon(explota(2.0), "6b", 0, 1.1); pon(bum(1.8, 120, 24, 2), "6b", 0, 1.0); pon(piedritas(1.6), "6b", 5, 0.6)
 pon(rugido(2.4, 50), "7", 2, 0.6)
-pon(carga(0.75), "8", 0, 0.5); pon(explota(1.2), "8", 18, 0.7); pon(ruido(0.9, 200, 2600, lambda u: 1 - u), "8", 18, 0.4)
+pon(carga(0.8), "8", 0, 0.6); pon(explota(1.6), "8", 19, 0.9); pon(bum(1.6, 120, 28, 2.2), "8", 19, 0.9); pon(ruido(1.0, 200, 2600, lambda u: 1 - u), "8", 19, 0.4)
+def zumba(d):                                                          # el aura encendida: zumbido grave que ondula + aire
+    t = T(d); y = sum(np.sin(2 * np.pi * h * t + 2 * np.sin(2 * np.pi * 5.5 * t)) / k for k, h in ((1, 82), (1.6, 123), (2.4, 246))); return (0.5 * y * (0.75 + 0.25 * np.sin(2 * np.pi * 9 * t)) + 0.5 * ruido(d, 300, 3000, lambda u: np.ones_like(u))) * np.minimum(1, t / 0.08)
+pon(zumba(38 / 24 + 0.2), "8", 20, 0.42)
+for f in (22, 27, 31, 36, 40, 47, 52): pon(ruido(0.11, 2500, 9000, lambda u: (1 - u) * (rng.random(len(u)) > 0.6)), "8", f, 0.35)
 mix = np.tanh(mix * 0.85)[:N]; j = int(0.3 * SR); mix[-j:] *= np.linspace(1, 0, j)
 wavfile.write(tmp + "/a.wav", SR, (mix / abs(mix).max() * 0.8 * 32767).astype(np.int16))
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-framerate", "24", "-i", tmp + "/%04d.jpg", "-i", tmp + "/a.wav", "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], check=True)

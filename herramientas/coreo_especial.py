@@ -141,18 +141,18 @@ T.c(0, (3.0, 27, 9.5), (0, -14, 10.6), 54, 0).c(63, (0.4, 22.0, 3.2), (-0.4, -14
 T.tiembla = [(0, 64, 0.05)]
 
 # ---------------------------------------------------------------- 8: la cara de Pacu, con el fuego atrás
-T = E["8"] = Tramo(40, RUINAS)
+T = E["8"] = Tramo(58, RUINAS)
 p = T.act["pacu"] = Tr("pacu", x=0, y=4.0, yaw=180)
-p.k(0, dict(PUNOS, **{"head.nod": 24.0})).k(12, dict(PUNOS, **{"head.nod": 24.0})).k(18, dict(PUNOS, **{"head.nod": -4.0}), "back").k(39, dict(PUNOS, **{"head.nod": -5.0}), "lin")
+p.k(0, dict(PUNOS, **{"head.nod": 24.0})).k(12, dict(PUNOS, **{"head.nod": 24.0})).k(18, dict(PUNOS, **{"head.nod": -4.0}), "back").k(57, dict(PUNOS, **{"head.nod": -5.0}), "lin")
 p.caras = [(0, "sad"), (15, "decidido")]
 T.e(0, "luz", pos=(3.5, -7, 8), color="#fff0e0", energia=1500, frames=900, radio=2)
 for i, (x, y, s) in enumerate(((-13, 48, 11), (12, 48, 12), (0, 50, 9), (-30, 50, 12), (30, 50, 12))):
-    T.e(0, "llamas", pos=(x, y, 3), s=s * 1.6, ancho=s * 1.7, frames=42, seed=i + 13)
-T.e(0, "brasas", pos=(0, 6, 0), s=9, frames=42, n=50, seed=5)
-aura(T, p, 18, 40, AZUL)
-T.e(18, "corona", pos=(0, 4, 0), s=5, frames=12, color="#8fdcff")
-T.c(0, (1.6, -7.5, 4.6), (0, 4, 4.4), 44, 4).c(16, (1.0, -6.2, 4.6), (0, 4, 4.5), 44, 2, "lin").c(20, (0.2, -7.8, 3.2), (0, 4, 4.4), 46, -3, "out").c(39, (0.0, -7.0, 3.0), (0, 4, 4.5), 46, -4, "lin")
-T.tiembla = [(18, 10, 0.12)]
+    T.e(0, "llamas", pos=(x, y, 3), s=s * 1.6, ancho=s * 1.7, frames=18, seed=i + 13)
+    T.e(19, "llamas", pos=(x, y, 2), s=s * 0.8, ancho=s * 1.7, frames=41, seed=i + 13)      # el estallido achica el fuego
+T.e(0, "brasas", pos=(0, 6, 0), s=9, frames=60, n=50, seed=5)
+T.e(6, "aura_viva", pos=(0, 4, 0), s=1.0, previa=12, frames=54, seed=2)
+T.c(0, (1.6, -7.5, 4.6), (0, 4, 4.4), 44, 4).c(17, (1.0, -6.0, 4.6), (0, 4, 4.5), 44, 2, "lin").c(22, (0.5, -12.0, 2.4), (0, 4, 5.0), 48, -4, "out").c(57, (-0.3, -8.6, 2.8), (0, 4, 4.9), 48, -2, "lin")
+T.tiembla = [(18, 14, 0.22), (32, 26, 0.035)]
 
 if __name__ == "__main__":
     for k, T in E.items():
