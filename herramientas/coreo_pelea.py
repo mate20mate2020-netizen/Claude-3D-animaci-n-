@@ -308,7 +308,7 @@ p.caras = [(0, "angry"), (24, "furious")]
 T.c(0, (2.8, 12.5, 2.7), (-0.3, 0, 3.7), 42, 5).c(22, (0.8, 11.0, 2.9), (-0.6, 0, 3.9), 42, 0).c(36, (-0.4, 8.6, 3.2), (-1.0, 0, 4.1), 42, -3).c(37, (1, 21, 2.2), (-0.5, 0, 3.2), 42, 0, corte=True)
 
 estela(T, p, 10, 26, "Right Arm", AZUL, 0.55)
-aura(T, p, 0, 37, AZUL)
+aura(T, p, 0, 36, AZUL)
 T.e(25, "chispas", pos=(-1.4, 0.8, 4.6), s=1.2, frames=11, n=12, seed=2)
 
 # ---------------------------------------------------------------- H: el rojo sale disparado, carga rosa y hongo gigante; Pacu camina sin mirar
