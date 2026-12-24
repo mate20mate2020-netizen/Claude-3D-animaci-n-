@@ -816,35 +816,87 @@ def gorro_huss(k):
                   "#facc15", rot=(0, -math.degrees(a) - s * 15, 0), emit=0.3, bevel=0)
 
 
-def _reloj(k, z, r, h=0.0, m=0.0):
+def _reloj(k, z, r, h=0.0, m=0.0, y=2.12):
     """Clock face looking at +y, centre at height z; h / m = hand angles (degrees clockwise from 12)."""
-    k.cyl(r * 1.12, 0.3, (0, 2.12, z), "#caa23a", rot=(90, 0, 0), sides=40, bevel=0.05)
-    k.cyl(r, 0.3, (0, 2.2, z), "#fff7e0", rot=(90, 0, 0), sides=40, bevel=0.02, emit=0.9)
+    k.cyl(r * 1.12, 0.3, (0, y, z), "#caa23a", rot=(90, 0, 0), sides=40, bevel=0.05)
+    k.cyl(r, 0.3, (0, y + 0.08, z), "#fff7e0", rot=(90, 0, 0), sides=40, bevel=0.02, emit=0.9)
     for i in range(12):
         a = math.radians(30 * i)
-        s = 0.3 if i % 3 == 0 else 0.16
-        k.box((s * 0.45, 0.06, s), (-math.sin(a) * r * 0.82, 2.38, z + math.cos(a) * r * 0.82), "#1f2937", rot=(0, -30 * i, 0), bevel=0)
+        s = (0.3 if i % 3 == 0 else 0.16) * r / 1.75
+        k.box((s * 0.45, 0.06, s), (-math.sin(a) * r * 0.82, y + 0.26, z + math.cos(a) * r * 0.82), "#1f2937", rot=(0, -30 * i, 0), bevel=0)
     for a, l, w in ((h, 0.5, 0.2), (m, 0.74, 0.12)):
         q = math.radians(a)
-        k.box((w, 0.07, r * l), (-math.sin(q) * r * l / 2, 2.42, z + math.cos(q) * r * l / 2), "#111827", rot=(0, -a, 0), bevel=0)
-    k.cyl(0.16, 0.12, (0, 2.45, z), "#b91c1c", rot=(90, 0, 0), sides=16)
+        k.box((w, 0.07, r * l), (-math.sin(q) * r * l / 2, y + 0.3, z + math.cos(q) * r * l / 2), "#111827", rot=(0, -a, 0), bevel=0)
+    k.cyl(0.16, 0.12, (0, y + 0.33, z), "#b91c1c", rot=(90, 0, 0), sides=16)
 
 
 def _torre(k, h, m):
-    k.box((5.4, 4.8, 0.8), (0, 0, 0.4), "#6b7280", bevel=0.1)
-    k.box((4.4, 4.0, 11.6), (0, 0, 6.4), "#c4694c", bevel=0.08)
-    k.box((5.0, 4.6, 0.5), (0, 0, 6.4), "#f1ead8", bevel=0.05)
-    k.box((5.0, 4.6, 0.5), (0, 0, 12.3), "#f1ead8", bevel=0.05)
-    for x in (-1.9, 1.9):
-        for y in (-1.7, 1.7):
-            k.box((0.5, 0.5, 2.6), (x, y, 13.8), "#f1ead8", bevel=0.03)
-    k.cyl(3.5, 2.4, (0, 0, 16.3), "#35558f", r2=0.1, sides=4, rot=(0, 0, 45), bevel=0)
-    k.cyl(1.0, 1.3, (0, 0, 13.8), "#eab308", r2=0.45, sides=28, bevel=0.05)
-    k.ball(0.25, (0, 0, 13.0), "#a16207")
-    k.box((1.6, 0.2, 2.6), (0, 2.0, 2.0), "#5b3a1e", bevel=0.04)
-    _reloj(k, 9.3, 1.75, h, m)
-    k.box((0.12, 0.12, 2.6), (0, 0, 18.8), "#23262e", bevel=0)
-    k.box((1.7, 0.08, 1.0), (0.9, 0, 19.5), "#d33a35", bevel=0)
+    """Torre grande de la plaza, 29 de alto. La campana va aparte (campana_torre) para que se balancee: su eje está en z = 19.6."""
+    L, L2, CR, CR2, PI, PI2, OR = "#c4694c", "#a9553c", "#f1ead8", "#d9cfb6", "#7c8494", "#5f6675", "#eab308"
+    for i, (w, z) in enumerate(((8.8, 0.25), (8.0, 0.75))):                   # escalones
+        k.box((w, w - 0.7, 0.5), (0, 0, z), PI2 if i else PI, bevel=0.06)
+    k.box((7.0, 6.2, 2.4), (0, 0, 2.1), PI, bevel=0.08)                       # zócalo de piedra
+    k.box((7.3, 6.5, 0.35), (0, 0, 3.4), CR, bevel=0.05)
+    k.box((6.2, 5.4, 11.2), (0, 0, 8.6), L, bevel=0.06)
+    for z in range(4, 14):                                                     # hiladas y ladrillos
+        k.box((6.24, 5.44, 0.07), (0, 0, z + 0.35), L2, bevel=0)
+    for x, z in ((-2.0, 4.8), (1.6, 5.8), (-1.5, 12.9), (2.0, 12.7), (0.5, 4.6), (-2.1, 6.9), (2.1, 7.3)):
+        k.box((0.8, 0.06, 0.34), (x, 2.73, z), "#d98a68", bevel=0.02)
+    for sx in (-1, 1):                                                         # esquinas crema de sillares
+        for sy in (-1, 1):
+            for j in range(11):
+                w = 1.15 if j % 2 else 0.8
+                k.box((w, 0.7, 0.9), (sx * (3.22 - w / 2), sy * 2.5, 4.05 + j * 0.98), CR if j % 2 else CR2, bevel=0.05)
+    k.box((7.0, 6.2, 0.4), (0, 0, 14.2), CR2, bevel=0.05)                      # cornisa
+    k.box((7.8, 7.0, 0.45), (0, 0, 14.6), CR, bevel=0.06)
+    for i in range(7):
+        k.box((0.36, 0.5, 0.4), (-2.85 + i * 0.95, 3.2, 14.15), CR, bevel=0.03)
+    k.box((2.5, 0.3, 3.5), (0, 3.1, 2.6), CR, bevel=0.05)                      # puerta con arco
+    k.cyl(1.25, 0.3, (0, 3.1, 4.3), CR, rot=(90, 0, 0), sides=32)
+    k.box((1.8, 0.34, 3.4), (0, 3.18, 2.5), "#5b3a1e", bevel=0.03)
+    k.cyl(0.9, 0.34, (0, 3.18, 4.2), "#5b3a1e", rot=(90, 0, 0), sides=32)
+    k.box((0.07, 0.4, 4.2), (0, 3.18, 2.9), "#3b2512", bevel=0)
+    for sx in (-1, 1):
+        k.ball(0.11, (sx * 0.25, 3.4, 2.5), OR)
+        k.box((0.5, 0.45, 0.8), (sx * 2.2, 3.35, 3.6), "#fff0b0", emit=2.0, bevel=0.06)
+        k.box((0.62, 0.55, 0.14), (sx * 2.2, 3.35, 4.07), "#23262e", bevel=0.03)
+    k.cyl(3.05, 0.3, (0, 2.68, 10.4), CR, rot=(90, 0, 0), sides=48, bevel=0.06)     # marco del reloj
+    k.box((7.2, 6.4, 0.35), (0, 0, 15.0), CR2, bevel=0.04)                     # campanario: piso, baranda, columnas y arcos
+    for sy in (-1, 1):
+        k.box((5.6, 0.16, 0.2), (0, sy * 2.75, 16.1), CR, bevel=0.03)
+        for i in range(8):
+            k.box((0.18, 0.16, 0.95), (-2.1 + i * 0.6, sy * 2.75, 15.6), CR, bevel=0.02)
+    for sx in (-1, 1):
+        k.box((0.16, 4.8, 0.2), (sx * 3.05, 0, 16.1), CR, bevel=0.03)
+        for sy in (-1, 1):
+            k.box((0.95, 0.95, 5.6), (sx * 2.85, sy * 2.5, 17.9), CR, bevel=0.05)
+            k.box((1.2, 1.2, 0.35), (sx * 2.85, sy * 2.5, 15.3), CR2, bevel=0.04)
+            k.box((1.2, 1.2, 0.35), (sx * 2.85, sy * 2.5, 20.0), CR2, bevel=0.04)
+            k.box((1.3, 0.5, 0.4), (sx * 2.05, sy * 2.6, 19.9), CR, rot=(0, sx * 45, 0), bevel=0.03)
+    k.box((6.0, 0.5, 0.5), (0, 0, 19.9), "#6b4220", bevel=0.05)                # viga de la campana
+    k.box((4.6, 3.8, 0.12), (0, 0, 20.32), "#ffe39a", emit=1.6, bevel=0)      # luz cálida de adentro
+    k.box((7.4, 6.6, 0.5), (0, 0, 20.6), CR, bevel=0.06)                       # techo de dos caídas de punta alta
+    k.box((8.0, 7.2, 0.3), (0, 0, 20.98), CR2, bevel=0.05)
+    k.cyl(5.5, 1.6, (0, 0, 21.9), "#35558f", r2=3.5, sides=4, rot=(0, 0, 45), bevel=0)
+    k.cyl(3.5, 4.4, (0, 0, 24.9), "#3f66ab", r2=0.12, sides=4, rot=(0, 0, 45), bevel=0)
+    k.ball(0.42, (0, 0, 27.2), OR)
+    k.box((0.14, 0.14, 3.2), (0, 0, 28.7), "#23262e", bevel=0)
+    k.box((2.1, 0.08, 1.2), (1.1, 0, 29.6), "#d33a35", bevel=0)
+    _reloj(k, 10.4, 2.6, h, m, 2.8)
+
+
+def campana_torre(k):
+    """La campana dorada: el origen es el eje del que cuelga."""
+    OR, OS = "#f2b91d", "#c98a10"
+    k.box((1.5, 0.7, 0.4), (0, 0, 0), "#6b4220", bevel=0.05)
+    k.cyl(0.32, 0.5, (0, 0, -0.35), OS, sides=20)
+    k.cyl(0.95, 0.35, (0, 0, -0.72), OR, r2=0.45, sides=40, rough=0.25, emit=0.12, bevel=0.05)
+    k.cyl(1.25, 1.2, (0, 0, -1.48), OR, r2=0.95, sides=40, rough=0.25, emit=0.12, bevel=0.02)
+    k.cyl(1.85, 0.95, (0, 0, -2.52), OR, r2=1.25, sides=40, rough=0.25, emit=0.12, bevel=0.02)
+    k.torus(1.27, 0.09, (0, 0, -2.05), OS, seg=40)
+    k.torus(1.82, 0.16, (0, 0, -3.0), OS, seg=40)
+    k.cyl(0.09, 1.6, (0, 0, -2.6), "#6b4a12", sides=12)
+    k.ball(0.42, (0, 0, -3.45), OS)
 
 
 def reloj_torre(k):
@@ -1036,7 +1088,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
     "sillon_doble banquito bisturi pozo_pared luz_rayo gorro bufanda bota abrigo manga papel_carta helado marco_ventana "
-    "ventana_abierta regalos mesa_alcalde basketball gorro_huss reloj_torre reloj_torre_antes poste mesa_rota").split()}
+    "ventana_abierta regalos mesa_alcalde basketball gorro_huss reloj_torre reloj_torre_antes campana_torre poste mesa_rota").split()}
 
 
 def meme(k, name):

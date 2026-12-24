@@ -2,6 +2,7 @@
 # "i", "i + 0.5"... = instante en que se frena la voz para que suene el meme de esa escena (inserts.json, ver voz_memes.py)
 # Uso (desde town-story-engine): python3 ../herramientas/plan_memes_ano_nuevo.py bounce/clips/memes_ano_nuevo
 import json
+import math
 import re
 import sys
 
@@ -63,6 +64,19 @@ CALLES = {2: "calle_amarilla", 5: "calle_lila", 6: "calle_lila", 10: "calle_verd
 CALLE = dict(set="calle_amarilla", look=N, life=[0, 0])
 FUERA = {"huss": [40, 40, 0]}
 TORRE = P("reloj_torre", 0, -7.0, n="reloj")
+
+
+def CAMPANA(tramos=((0, 14, 9),), extra=None):
+    """La campana de la torre balanceandose: tramos (instante, segundos, grados); extra = saltos de la torre [(t, dz)]."""
+    if extra:
+        return P("campana_torre", 0, -7.0, 19.6, n="campana", path=[[t, 0, -7, 90, 19.6 + z, g] for t, z, g in extra])
+    k = [[0, 0, -7, 90, 19.6, 0]] if tramos[0][0] != 0 else []
+    for t0, dur, g in tramos:
+        for j in range(int(dur / 0.1) + 1):
+            k.append([(t0 + " + %.2f" % (0.1 * j)) if isinstance(t0, str) else round(t0 + 0.1 * j, 2), 0, -7, 90, 19.6, round(g * math.sin(2 * math.pi * j / 13) * min(1, j / 4), 2)])
+    return P("campana_torre", 0, -7.0, 19.6, n="campana", path=k)
+
+
 ARR = dict(arms_swing=[168, 168], arms_raise=[16, 16])
 REIR = dict(torso_pitch=-10, head_nod=-14, arms_swing=[40, 40], arms_raise=[-18, -18])
 
@@ -113,12 +127,12 @@ def TODOS(show=None):
 
 B = [
     # 0 gancho: desaparecen uno por uno alrededor de Pacu
-    dict(PLAZA, place={"pacu": [0, 2.6, 0]}, props=[TORRE, MV("esqueleto", 5.0, 1.6, 0, 4.4, hide=0.35), MV("gucci_morty", 3.3, 0.6, -0.2, 6.6, hide="w4"), MV("aplauso", -3.2, 0.8, 0, 6.2, hide="w5 + 0.25"), MV("patryk", -6.0, -1.0, 0, 6.4, hide="w7")],
+    dict(PLAZA, place={"pacu": [0, 2.6, 0]}, props=[TORRE, CAMPANA(((0, 5, 26),)), MV("esqueleto", 5.0, 1.6, 0, 4.4, hide=0.35), MV("gucci_morty", 3.3, 0.6, -0.2, 6.6, hide="w4"), MV("aplauso", -3.2, 0.8, 0, 6.2, hide="w5 + 0.25"), MV("patryk", -6.0, -1.0, 0, 6.4, hide="w7")],
          do=[F("pacu", "shock"), D("pacu", "hop", 0.35), PUF(0.35, 5.0, 2.2), PUF("w4", 3.3, 1.2), PUF("w5 + 0.25", -3.2, 1.2), PUF("w7", -5.6, 0), D("pacu", "look", "w4", turn=-35), D("pacu", "look", "w5 + 0.25", turn=35), F("pacu", "scream", "w7"), D("pacu", "pose", "w7", pose="hands_on_head", keep=True, face="scream")],
-         frames=[FR("plaza", 0, 1.6, 0, 11.2, 8.4)], shots=[W(0, "plaza", amount=0.7, kick=0.35), W("w7", "pacu", "close", punch="w8")], sfx=[["campana", 0.0, 0.9], ["thud", 0.35, 0.8]]),
+         frames=[FR("plaza", 0, 1.6, 1.3, 12.4, 8.4)], shots=[W(0, "plaza", amount=0.7, kick=0.35), W("w7", "pacu", "close", punch="w8")], sfx=[["campana", 0.0, 0.9], ["thud", 0.35, 0.8]]),
     # 1 todos mis vecinos son memes
-    dict(PLAZA, place={}, props=[TORRE, MV("esqueleto", 3.6, 0.4, 0, 4.6), MV("gucci_morty", 1.3, -0.4, -0.2, 6.6), MV("patryk", -0.9, -0.2, 0, 6.2), MF("folk", -3.5, 0.4, 0, 4.8)],
-         frames=[FR("vecinos", -0.3, 0.4, 0, 13.2, 8.4)], shots=[W(0, "vecinos", az=-8, amount=0.6)]),
+    dict(PLAZA, place={}, props=[TORRE, CAMPANA(((0, 4, 18),)), MV("esqueleto", 3.6, 0.4, 0, 4.6), MV("gucci_morty", 1.3, -0.4, -0.2, 6.6), MV("patryk", -0.9, -0.2, 0, 6.2), MF("folk", -3.5, 0.4, 0, 4.8)],
+         frames=[FR("vecinos", -0.3, 0.4, 1.5, 13.8, 8.4)], shots=[W(0, "vecinos", az=-8, amount=0.6)]),
     # 2 soy Pacu, me mudé con mi abuela
     dict(CALLE, not_shown={"mud": "falso aviso: mudé = mudanza"}, place={"pacu": [-2.0, 2.4, 0], "abuela": [2.2, 1.8, 0]}, props=[P("moving_box", 5.4, 0.8, n="caja"), P("moving_box", 5.4, 0.8, 1.8, n="caja2", yaw=12), P("moving_box", -5.2, 0.8, n="caja3", yaw=-15)],
          do=[D("pacu", "wave", 0.05), F("pacu", "happy"), F("abuela", "joy"), D("abuela", "wave", "w5")], shots=[W(0, "pacu", az=8), W("w4", ["pacu", "abuela"], az=-10)]),
@@ -126,9 +140,9 @@ B = [
     dict(PLAZA, place={"pacu": [1.6, 2.6, 0], "abuela": [-1.6, 2.6, 0]}, props=[MV("aplauso", 4.2, 0.0, 0, 6.2), MV("gucci_morty", 0, -1.6, -0.2, 7.0), MV("esqueleto", -4.8, -0.4, 0, 4.6)],
          do=[F("pacu", "blank"), F("abuela", "blank"), D("pacu", "look", "w2", turn=-30), D("abuela", "look", "w2", turn=30)], frames=[FR("normales", 0, 1.6, 0, 11.0, 8.0)], shots=[W(0, "normales")]),
     # 4 la regla: el reloj
-    dict(PLAZA, place={"pacu": [2.6, 1.0, 180], "abuela": [-2.6, 1.0, 180]}, props=[P("reloj_torre_antes", 0, -7.0, n="reloj", hide="w4"), P("reloj_torre", 0, -7.0, n="reloj2", show="w4"), MF("pollito", -4.3, 1.2, 0, 2.8, hide="w9")],
-         signs=[dict(text="12:00", pos=[0, -3.2, 13.6], show="w5", color="#facc15", size=1.3)], do=[PUF("w9", -4.3, 2.0, 1.6), F("pacu", "worried"), D("pacu", "look", 0.1, nod=-18), D("abuela", "look", 0.1, nod=-18), D("pacu", "look", "w9", turn=-40)],
-         frames=[FR("reloj cerca", 0, -4.6, 6.6, 6.2, 5.6), FR("torre", 0, -4, 0, 11, 14)], shots=[W(0, "torre", amount=0.6), W("w4", "reloj cerca", punch="w5"), W("w6", "torre", az=8)], sfx=[["metal", "w4", 0.6]]),
+    dict(PLAZA, place={"pacu": [2.6, 1.0, 180], "abuela": [-2.6, 1.0, 180]}, props=[P("reloj_torre_antes", 0, -7.0, n="reloj", hide="w4"), P("reloj_torre", 0, -7.0, n="reloj2", show="w4"), CAMPANA((("w7", 2.6, 34),)), MF("pollito", -4.3, 1.2, 0, 2.8, hide="w9")],
+         signs=[dict(text="12:00", pos=[0, -2.9, 13.7], show="w5", hide="w7", color="#facc15", size=0.75)], do=[PUF("w9", -4.3, 2.0, 1.6), F("pacu", "worried"), D("pacu", "look", 0.1, nod=-18), D("abuela", "look", 0.1, nod=-18), D("pacu", "look", "w9", turn=-40)],
+         frames=[FR("reloj cerca", 0, -3.6, 7.6, 6.6, 6.4), FR("campana", 0, -3.4, 14.4, 7.4, 7.4), FR("torre", 0, -4, 1.0, 10.4, 19)], shots=[W(0, "torre", amount=0.6), W("w4", "reloj cerca", punch="w5"), W("w7", "campana", az=6, kick="w8"), W("w9", "torre", az=8)], sfx=[["metal", "w4", 0.6], ["campana", "w8", 0.55]]),
     # 5 enero: esqueleto
     dict(CALLE, place={"pacu": [3.1, 1.6, 20]}, signs=[MES("ENERO", show="w1", hide="i - 0.05")], props=[MV("esqueleto", -1.3, 0.8, 0, 5.2, "esqueleto", hide="i"), MV("esqueleto", -1.3, 0.8, 0, 5.2, "esqueleto2", show="i")],
          do=[F("pacu", "blank"), D("pacu", "look", 0.2, turn=35), F("pacu", "shock", "i + 0.3"), D("pacu", "hop", "i + 0.33"), D("pacu", "hop", "i + 0.93")], frames=[FR("todo", -0.2, 1.0, 0, 9.6, 7.6), FR("golpe", -1.3, 0.8, 0.4, 6.4, 5.4)],
@@ -164,8 +178,8 @@ B = [
          frames=[FR("todo", 0.35, 1, 0, 10.6, 7.4), FR("cara", -1.0, -0.6, 3.5, 5.4, 4), FR("golpe", 0.35, 1, 0, 9.8, 7.4)],
          shots=[W(0, "todo"), W("w5", "cara"), W("i", "todo"), W("i + 1.5", "cara"), W("i + 3.17", "golpe", kick="i + 4.37")], sfx=[["bodyfall", "i + 4.35", 1.6], ["hit_soft", "i + 4.35", 1.6], ["wood_knock", "i + 4.35", 1.4], ["metal", "i + 4.82", 0.5]]),
     # 15 el reloj se lo saltó
-    dict(PLAZA, place={"pacu": [3.4, 1.4, 170]}, props=[P("reloj_torre", 0, -7.0, n="reloj", path=[[0, 0, -7, 0, 0], ["w3", 0, -7, 0, 0], ["w3 + 0.12", 0, -7, 3, 1.0], ["w3 + 0.26", 0, -7, -3, 0], ["w3 + 0.36", 0, -7, 2, 0.4], ["w3 + 0.46", 0, -7, 0, 0], ["w5", 0, -7, 0, 0], ["w6 + 0.2", 0, -7, 0, 3.0], ["w6 + 0.45", 0, -7, 0, 0]])],
-         do=[F("pacu", "shock"), D("pacu", "look", 0.1, nod=-18)], frames=[FR("torre", 0.4, -4, 0, 11, 14)], shots=[W(0, "torre", kick="w6 + 0.45")], sfx=[["boing", "w3", 0.6], ["boing", "w6", 0.6], ["thud", "w6 + 0.45", 1.0]]),
+    dict(PLAZA, place={"pacu": [3.4, 1.4, 170]}, props=[P("reloj_torre", 0, -7.0, n="reloj", path=[[0, 0, -7, 0, 0], ["w3", 0, -7, 0, 0], ["w3 + 0.12", 0, -7, 3, 1.0], ["w3 + 0.26", 0, -7, -3, 0], ["w3 + 0.36", 0, -7, 2, 0.4], ["w3 + 0.46", 0, -7, 0, 0], ["w5", 0, -7, 0, 0], ["w6 + 0.2", 0, -7, 0, 3.0], ["w6 + 0.45", 0, -7, 0, 0]]), CAMPANA(extra=[(0, 0, 0), ("w3", 0, 0), ("w3 + 0.12", 1.0, 20), ("w3 + 0.26", 0, -20), ("w3 + 0.36", 0.4, 14), ("w3 + 0.46", 0, -8), ("w3 + 0.7", 0, 0), ("w5", 0, 0), ("w6 + 0.2", 3.0, 30), ("w6 + 0.45", 0, -34), ("w6 + 0.75", 0, 28), ("w6 + 1.05", 0, -18), ("w6 + 1.35", 0, 8)])],
+         do=[F("pacu", "shock"), D("pacu", "look", 0.1, nod=-18)], frames=[FR("torre", 0.4, -4, 1.0, 10.4, 19)], shots=[W(0, "torre", kick="w6 + 0.45")], sfx=[["boing", "w3", 0.6], ["boing", "w6", 0.6], ["thud", "w6 + 0.45", 1.0]]),
     # 16 julio: Jimothy rodando
     dict(JUEGOS, place={"pacu": [2.9, 0.2, 10]}, signs=[MES("JULIO", c="#38bdf8", hide="w3")], props=[MF("jimothy", -1.0, 1.6, 0, 3.8, hide="w6"), MV("jimothy_rueda", -1.0, 1.6, -0.6, 5.0, "rueda", show="w6", path=[["w6", -1.0, 1.6, 0, -0.6], ["w7 + 0.55", -8.0, 1.6, 0, -0.6]])],
          do=[F("pacu", "love"), D("pacu", "look", 0.2, turn=35), F("pacu", "shock", "w6")], frames=[FR("todo", 0.4, 1.0, 0, 8.8, 7.4), FR("cara", -1.0, 1.6, 0.2, 5.0, 4.0)], shots=[W(0, "todo"), W("w3", "cara"), W("w5 + 0.1", "todo")], sfx=[["boing", "w6", 0.5], ["whoosh", "w7", 0.6]]),
@@ -196,12 +210,12 @@ B = [
     dict(CALLE, place={"pacu": [2.9, 0.4, 20]}, props=[P("basketball", -2.5, 2.4, 0, n="pelota", path=[[0, -2.5, 2.4, 0, 0], [0.24, -1.8, 2.4, 0, 1.6], [0.48, -1.1, 2.4, 0, 0], [0.68, -0.6, 2.4, 0, 1.0], [0.88, 0.0, 2.4, 0, 0], [1.02, 0.4, 2.4, 0, 0.4], [1.16, 0.7, 2.4, 0, 0], [2.0, 2.0, 2.4, 90, 0]])],
          do=[F("pacu", "shock"), D("pacu", "look", 0, turn=35), D("pacu", "look", 0.9, turn=8, nod=22), F("pacu", "teary", 1.0)], frames=[FR("todo", 0.6, 1, 0, 8.0, 6.8)], shots=[W(0, "todo", az=4)], sfx=[["hit_soft", 0.48, 0.8], ["hit_soft", 0.88, 0.6], ["hit_soft", 1.16, 0.4]]),
     # 25 diciembre: Patryk
-    dict(PLAZA, place={"pacu": [2.7, 1.8, 15]}, signs=[MES("DICIEMBRE", c="#f87171", hide="i")], props=[TORRE, MV("patryk", -1.6, 1.4, 0, 6.2, "conejo")], do=[F("pacu", "worried"), D("pacu", "look", 0.2, turn=35), F("pacu", "shock", "i + 0.1")],
+    dict(PLAZA, place={"pacu": [2.7, 1.8, 15]}, signs=[MES("DICIEMBRE", c="#f87171", hide="i")], props=[TORRE, CAMPANA(((0, 5, 7),)), MV("patryk", -1.6, 1.4, 0, 6.2, "conejo")], do=[F("pacu", "worried"), D("pacu", "look", 0.2, turn=35), F("pacu", "shock", "i + 0.1")],
          frames=[FR("todo", 0.4, 1, 0, 8.4, 8.0), FR("cara", -1.6, 1.4, 2.0, 4.6, 4.2)], shots=[W(0, "todo"), W("i", "cara", punch="i + 0.2")]),
     # 26 no me olvides
     dict(PLAZA, place={"pacu": [2.0, 2.2, -35]}, props=[MV("patryk", -1.4, 1.4, 0, 6.2, "conejo")], do=[F("pacu", "teary"), D("pacu", "look", 0, turn=0)], frames=[FR("todo", 0.2, 1.4, 0, 7.0, 7.2)], shots=[W(0, "todo", amount=0.5), W("w6", "pacu", "close", az=-14)]),
     # 27 faltaba una campanada
-    dict(PLAZA, place={}, props=[P("reloj_torre", 0, -7.0, n="reloj", path=[[0, 0, -7, 0, 0]] + [["w2 + %.2f" % (0.06 * j), 0, -7, (-1) ** j * 0.9, 0] for j in range(1, 14)])], frames=[FR("reloj cerca", 0, -4.6, 6.4, 6.4, 7.6), FR("torre", 0, -4, 0, 11, 15)], shots=[W(0, "torre"), W("w2", "reloj cerca", amount=0.6)], sfx=[["ui_toggle", 0.1, 0.5], ["ui_toggle", 0.6, 0.5], ["ui_toggle", 1.1, 0.5]]),
+    dict(PLAZA, place={}, props=[P("reloj_torre", 0, -7.0, n="reloj", path=[[0, 0, -7, 0, 0]] + [["w2 + %.2f" % (0.06 * j), 0, -7, (-1) ** j * 0.9, 0] for j in range(1, 14)]), CAMPANA((("w2", 2, 14),))], frames=[FR("campana", 0, -3.4, 8.6, 9.0, 13.0), FR("torre", 0, -4, 0, 13.5, 22)], shots=[W(0, "torre"), W("w2", "campana", amount=0.6)], sfx=[["ui_toggle", 0.1, 0.5], ["ui_toggle", 0.6, 0.5], ["ui_toggle", 1.1, 0.5]]),
     # 28 Glorp rompe la mesa
     dict(CALLE, place={"pacu": [3.9, 1.0, 20]}, props=[MV("glorp_golpe", -1.7, -0.6, 2.45, 4.8, "glorp", seek=1.08, hide=1.15), MV("glorp_tranqui", -1.4, -0.6, 2.4, 4.4, "glorp2", show=1.15, hide="w9"), MV("glorp_tranqui", -1.4, -0.8, 0.0, 4.4, "glorp3", show="w9", hide="i"), MV("glorp_tranqui", -1.4, -0.8, 0.0, 4.4, "glorp4", show="i", hide="i + 1.3"), MV("glorp_tranqui", -1.4, -0.8, 0.0, 4.4, "glorp5", show="i + 1.3", seek=2.18),
                 dict(MESA("w0 + 0.12"), hide="w9"), P("mesa_rota", -1.1, 0.8, n="mesa rota", show="w9")],
@@ -222,15 +236,15 @@ B = [
     # 33 entonces lo entendí
     dict(CALLE, place={"pacu": [0, 2.4, 0]}, signs=[dict(text="!", pos=[0, 2.4, 7.2], show="w2", color="#facc15", size=1.6)], do=[F("pacu", "blank"), F("pacu", "shock", "w2")], shots=[W(0, "pacu", "medium", az=8, punch="w2")]),
     # 34 los memes mueren cuando nadie se ríe: lo que quedó de cada uno
-    dict(PLAZA, place={"pacu": [0, 1.2, 0]}, props=[TORRE] + RESTOS, do=[F("pacu", "teary"), D("pacu", "look", 0.2, turn=25, nod=18), D("pacu", "look", "w4", turn=-25, nod=18), D("pacu", "look", "w8", nod=0, turn=0), F("pacu", "sad", "w8")],
-         frames=[FR("restos", 0, 2.0, 0, 9.6, 8.0), FR("piso", -2.4, 2.6, -0.5, 4.8, 2.4)], shots=[W(0, "restos", amount=0.5), W("w4", "piso", amount=0.6), W("w8", "pacu", "close")]),
+    dict(PLAZA, place={"pacu": [0, 1.2, 0]}, props=[TORRE, CAMPANA(((0, 6, 5),))] + RESTOS, do=[F("pacu", "teary"), D("pacu", "look", 0.2, turn=25, nod=18), D("pacu", "look", "w4", turn=-25, nod=18), D("pacu", "look", "w8", nod=0, turn=0), F("pacu", "sad", "w8")],
+         frames=[FR("restos", 0, 2.0, 2.0, 9.8, 8.0), FR("piso", -2.4, 2.6, -0.5, 4.8, 2.4)], shots=[W(0, "restos", amount=0.5), W("w4", "piso", amount=0.6), W("w8", "pacu", "close")]),
     # 35 ríanse todos
-    dict(PLAZA, place={"pacu": [2.1, 2.6, 0], "abuela": [-2.1, 2.6, 0]}, props=[TORRE, MV("aplauso", -4.9, -0.6, 0, 6.2, "gato"), MV("glorp_tranqui", 4.9, -1.0, 0, 4.4, "glorp", show="w1")], do=[F("pacu", "scream"), POSE("pacu", 0.05, "scream", **ARR), F("abuela", "joy"), F("pacu", "joy", "w3"), D("pacu", "loop", "w3", kind="shake"), D("abuela", "loop", "w1", kind="shake"), POSE("abuela", "w1", "joy", **REIR)],
-         frames=[FR("todos", 0, 1.6, 0, 12.6, 8.8)], shots=[W(0, "pacu", "close", punch=0.1), W("w1", "todos", kick="w3")]),
+    dict(PLAZA, place={"pacu": [2.1, 2.6, 0], "abuela": [-2.1, 2.6, 0]}, props=[TORRE, CAMPANA(((0, 4, 24),)), MV("aplauso", -4.9, -0.6, 0, 6.2, "gato"), MV("glorp_tranqui", 4.9, -1.0, 0, 4.4, "glorp", show="w1")], do=[F("pacu", "scream"), POSE("pacu", 0.05, "scream", **ARR), F("abuela", "joy"), F("pacu", "joy", "w3"), D("pacu", "loop", "w3", kind="shake"), D("abuela", "loop", "w1", kind="shake"), POSE("abuela", "w1", "joy", **REIR)],
+         frames=[FR("todos", 0, 1.6, 2.4, 12.6, 8.8)], shots=[W(0, "pacu", "close", punch=0.1), W("w1", "todos", kick="w3")]),
     # 36 volvieron uno por uno
-    dict(PLAZA, place={"pacu": [1.4, 1.8, 0], "abuela": [-2.0, 1.6, 0], "huss": [4.8, 0.8, 0]}, props=[TORRE, MV("aplauso", -4.6, 0.4, 0, 5.2, "gato")] + TODOS(["w1", "w2", "w4 + 0.1", "i + 0.4", "i + 1.0", "i + 1.6", "i + 2.2"]),
+    dict(PLAZA, place={"pacu": [1.4, 1.8, 0], "abuela": [-2.0, 1.6, 0], "huss": [4.8, 0.8, 0]}, props=[TORRE, CAMPANA(((0, 7, 26),)), MV("aplauso", -4.6, 0.4, 0, 5.2, "gato")] + TODOS(["w1", "w2", "w4 + 0.1", "i + 0.4", "i + 1.0", "i + 1.6", "i + 2.2"]),
          do=[F("pacu", "shock"), F("abuela", "joy"), F("huss", "joy"), D("huss", "show", "i + 0.1")] + [PUF(t, x, y, 6.5 if y < 0 else 3) for t, x, y in (("w1", 5.3, -2.4), ("w2", 2.6, -2.4), ("w4 + 0.1", -0.1, -2.4), ("i + 0.4", -2.9, -2.4), ("i + 1.0", -5.9, -2.4), ("i + 1.6", -6.7, 1.2), ("i + 2.2", 7.4, 1.0))] + [F("pacu", "joy", "w4"), D("pacu", "loop", "i", kind="dance_pump"), D("abuela", "loop", "i", kind="dance_disco"), D("huss", "loop", "i + 0.2", kind="dance_up")],
-         frames=[FR("izq", 2.9, 0, 0, 8.6, 9.0), FR("der", -3.4, 0, 0, 8.6, 9.0), FR("todos", 0, 0.6, 0, 18.0, 11.0)], shots=[W(0, "izq"), W("i + 0.35", "der"), W("i + 1.5", "todos", amount=0.6)]),
+         frames=[FR("izq", 2.9, 0, 1.5, 8.6, 9.0), FR("der", -3.4, 0, 1.5, 8.6, 9.0), FR("todos", 0, 0.6, 2.4, 18.0, 11.0)], shots=[W(0, "izq"), W("i + 0.35", "der"), W("i + 1.5", "todos", amount=0.6)]),
     # 37 la estrella de Punch
     dict(PLAZA, place={"pacu": [1.6, 2.0, 180], "abuela": [-1.6, 2.0, 180]}, props=[MV("punch_estrella", 0, -6.0, 13.0, 4.0, "estrella", path=[[0, 0, -6, 0, 12.0, 0, 2.6], ["w6", 0, -6, 0, 11.8, 0, 3.0], ["w6 + 0.3", 0, -6, 0, 8.6, 0, 10.4], ["w8", 0, -6, 0, 9.0, 0, 9.4], ["w9 + 0.2", 0, -6, 0, 8.4, 0, 10.8]])],
          do=[D("pacu", "look", 0, nod=-22), D("abuela", "look", 0, nod=-22), D("pacu", "puf", "w6 + 0.2", pos=[0, -5, 13.5])], frames=[FR("cielo", 0, 0, 0, 10.5, 15)], shots=[W(0, "cielo", amount=0.5)], sfx=[["sparkle", "w6 + 0.1", 0.7], ["rise", "w6", 0.4]]),

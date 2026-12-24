@@ -359,7 +359,7 @@ def plaza(rng, lk):
                                (44, -20, "#a5d69a", "#5a6b80", "alero", -50), (-44, -20, "#c3aeec", "#4a6fae", "alero", 50)):
         k.casa(x, y, 17, 14, 14, c, t, yaw=-yaw, frente=f)
     for i, (x, c, t) in enumerate(((-48, "#f0a9b4", "#8a4636"), (-28, "#a5d69a", "#5a6b80"), (-8, "#f4c08a", "#a03c32"), (12, "#86bdea", "#3f5f94"), (32, "#f2dd8c", "#b8433a"), (52, "#c3aeec", "#4a6fae"))):
-        k.casa(x, 48, 16, 13, 13.5, c, t, yaw=180, frente=("punta", "alero")[i % 2])
+        k.casa(x, 60, 16, 13, 13.5, c, t, yaw=180, frente=("punta", "alero")[i % 2])
     for s in (-1, 1):
         k.casa(s * 52, 8, 18, 14, 13.5, ("#f4c08a", "#f0a9b4")[s > 0], "#a03c32", yaw=s * 90, frente="punta")
         k.farol(s * 12.5, -12.0)
