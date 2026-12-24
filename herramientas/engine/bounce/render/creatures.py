@@ -17,7 +17,7 @@ import os
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "largo", "muneco", "bestia")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "largo", "muneco", "bestia", "devorador")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -455,6 +455,13 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
         largo(k, arg.split(":") if arg else [])
     elif style == "muneco":                          # "muneco:walk:gorro:bufanda" (see muneco)
         muneco(k, arg.split(":") if arg else [])
+    elif style == "devorador":                       # "devorador:rugido" (see devorador.py)
+        import devorador
+        devorador.build(k, arg.split(":") if arg else [])
+        import bpy
+        for o in bpy.data.objects:                   # la luz del fuego crece con la bestia
+            if o.name.startswith("devorador_luz") and not o.data.get("lista"):
+                o.data["lista"], o.data.energy, o.data.shadow_soft_size = True, o.data.energy * scale * scale, scale
     elif style == "bestia":                          # "bestia:rugido" (see bestia.py)
         import bestia
         bestia.build(k, arg.split(":") if arg else [])
