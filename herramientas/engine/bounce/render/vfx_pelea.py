@@ -337,6 +337,17 @@ def add(e, f0):
             L.append((r, pos + d * 0.1 * s, pos + d * r.uniform(0.25, 0.68) * s, s * r.uniform(0.28, 0.50)))
         _nubes(L, m, f0, n, 0.35, 0.8)
         _luz(pos, "#ffb050", 260 * s * s, f0, max(3, n // 2), 0.3 * s)
+    elif t == "sol":                                          # luz de relleno pareja, para que la cámara no vea el lado en sombra
+        d = bpy.data.lights.new("vfx_sol", "SUN")
+        d.energy, d.color, d.use_shadow = e.get("energia", 1.6), B.hexcol(e.get("color", "#fff4e4"))[:3], False
+        ob = bpy.data.objects.new("vfx_sol", d)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.rotation_euler = (-Vector(e["desde"])).to_track_quat("-Z", "Y").to_euler()
+    elif t == "humito":                                       # columnita de humo que sale de algo quemado
+        m = _mat("humito", "#4b4650", 0.7, 0.75)
+        for k in range(e.get("n", 7)):
+            a = f0 + k * max(1, n // 10)
+            _nubes([(r, pos, pos + Vector((r.uniform(-0.5, 0.5), r.uniform(-0.5, 0.5), r.uniform(2.4, 3.8) * s)), s * r.uniform(0.28, 0.5))], m, a, n * 2 // 3, 1.0, 0.95)
     elif t == "luz":
         _luz(pos, e.get("color", "#ffffff"), e.get("energia", 800), f0, n, e.get("radio", 0.6))
     elif t == "piedras":                                      # el piso salta en pedazos, con peso
@@ -414,8 +425,8 @@ def add(e, f0):
                     a = 6.283 * i / M_
                     x, z = math.sin(a), -math.cos(a)                  # empieza abajo
                     pico = (r.uniform(1.0, 1.55) if i % 2 else r.uniform(0.80, 0.95)) if z > -0.55 else 1.0
-                    V.append(Vector((x * 2.0 * g * (pico ** 0.6) * (1 - 0.25 * max(0, z)), (z * 3.1 + 0.35) * g * (pico if z > 0 else 1.0), 0.05 * j)))
-                p = _pivote(Vector(P[k]) + Vector((0, -1.5, 3.0)))
+                    V.append(Vector((x * 2.0 * g * (pico ** 0.6) * (1 - 0.25 * max(0, z)), (z * 3.1 + 0.35) * g * (pico if z > 0 else 1.0), 0.05 * j - 1.7)))
+                p = _pivote(Vector(P[k]) + Vector((0, 0, 3.0)))
                 ob = _ob(V, [tuple(range(M_))], [_mat("aura" + c, c, 1.7, al)], padre=p)
                 ob.scale = (s,) * 3
                 B._key_life(ob, f0 + k, f0 + k + 1)

@@ -12,6 +12,7 @@ FX = {("a", 14): (None, 2), ("a", 15): (["loco", "tinta", "tinta", "loco"], 4), 
       ("b", 12): ("loco", 2), ("b", 13): (None, 3), ("c", 9): ("blanco", 1), ("d", 44): ("loco", 1), ("d", 45): ("blanco", 2), ("e", 2): ("neg", 1), ("e", 9): ("loco", 1), ("e", 16): ("neg", 1), ("e", 23): ("loco", 1), ("e", 30): ("neg", 1), ("e", 38): (["geo", "geo", "tinta", "loco"], 4),
       ("e", 47): ("claro1", 1), ("e", 48): ("claro2", 1), ("e", 49): ("blanco", 2), ("f", 8): ("neg", 1), ("f", 24): ("neg", 1), ("f", 25): (None, 3), ("f", 38): ("neg", 1), ("f", 39): (None, 2), ("f", 56): ("neg", 1), ("f", 57): (None, 3), ("f", 66): ("neg", 1), ("f", 70): ("neg", 1),
       ("g", 25): ("neg", 1), ("g", 36): ("blanco", 1), ("g", 37): ("silueta", 15), ("h", 0): ("loco", 1), ("h", 1): (None, 3),
+      ("h", 98): (None, 3),
       ("h", 42): (["claro2", "blanco", "geo", "geo", "tinta", "tinta", "geo", "geo", "blanco"], 9)}
 CENTRO = {"a": (0.62, 0.42), "e": (0.5, 0.36), "h": (0.70, 0.52)}                                   # dónde nace cada fogonazo
 rng = np.random.default_rng(3)
@@ -70,8 +71,17 @@ def ambiente(im, t, f):
         a = a * (1 - np.clip(v - 0.25, 0, 1) * u * 1.0)
     if t == "h" and f >= 66:
         a = a * np.array([1.03, 0.97, 0.93]) * (1 - np.clip(v - 0.3, 0, 1) * 0.45)
-    golpes = {"a": (15, 23), "c": (9,), "d": (36, 44), "e": (2, 9, 16, 23, 30, 38), "f": (8, 24, 38, 56, 66), "g": (25,), "h": (0, 42, 68)}.get(t, ())
+    golpes = {"a": (15, 23), "c": (9,), "d": (36, 44), "e": (2, 9, 16, 23, 30, 38), "b": (12,), "f": (8, 24, 38, 56, 66, 70), "g": (25,), "h": (0, 42, 68, 98)}.get(t, ())
     q = max([1 - (f - g) / 5 for g in golpes if 0 <= f - g < 5] + [0])
+    if q > 0.55 and not (t == "h" and f < 46):                 # estirón desde el centro del golpe
+        cx, cy = CENTRO.get(t, (0.55, 0.42)); w, h = im.size; b = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)); suma = a.copy()
+        for k in range(1, 6):
+            z = 1 - 0.012 * k * q; x0, y0 = cx * w * (1 - z), cy * h * (1 - z)
+            suma += np.asarray(b.resize((w, h), Image.BILINEAR, box=(x0, y0, x0 + w * z, y0 + h * z))).astype(float) / 255
+        a = suma / 6
+    luz = np.asarray(Image.fromarray((np.clip((a - 0.80) / 0.20, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9))).astype(float) / 255
+    a = 1 - (1 - np.clip(a, 0, 1)) * (1 - 0.16 * luz)                                                 # brillito suave
+    a = np.clip(a + 0.10 * (a - 0.5) * (1 - abs(2 * a - 1)), 0, 1)                                    # un poco más de contraste
     if q:
         n = int(round(q * 9)); a = np.stack([np.roll(a[..., 0], n, 1), a[..., 1], np.roll(a[..., 2], -n, 1)], 2)
     return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
@@ -162,7 +172,11 @@ pon(pina(0), "g", 37, 1.0); pon(bum(2.0, 140, 24, 2.2), "g", 37, 1.3); pon(explo
 pon(pina(2), "h", 0, 0.9); pon(bum(1.4), "h", 0, 0.9); pon(fiu(0.8, 300, 2600), "h", 1, 0.6); pon(piedritas(), "h", 3, 0.4)
 pon(explota(0.9), "h", 20, 0.35); pon(carga(18 / 24), "h", 24, 0.75)
 pon(ruido(0.4, 2000, 9000, lambda u: np.exp(-u * 9)), "h", 42, 0.6); pon(nuclear(), "h", 42, 1.6, 2); pon(piedritas(2.0), "h", 66, 0.45)
-for f in range(59, 110, 7): pon(wav(f"step_grass_{f % 5}"), "h", f, 0.42)
+for f in range(59, 136, 7): pon(wav(f"step_grass_{f % 5}"), "h", f, 0.42)
+pon(carga(0.5), "a", 33, 0.35); pon(explota(0.9), "a", 36, 0.45); pon(ruido(0.5, 90, 900, lambda u: 1 - u), "a", 37, 0.35)          # el rojo se prende
+t = T(7 / 24); pon(np.sin(2 * np.pi * np.cumsum(1900 - 1100 * t / t[-1]) / SR) * (t / t[-1]) * 0.8, "h", 91, 0.3)                    # silbido de algo que cae
+pon(wav("bodyfall_0"), "h", 98, 1.0); pon(bum(1.0, 120, 30, 5), "h", 98, 0.9); pon(piedritas(1.0), "h", 99, 0.45)
+j0, j1 = int((cuando["h", 42] - 3) / FPS * SR), int(cuando["h", 42] / FPS * SR); mix[j0:j1] *= np.linspace(1, 0, j1 - j0) ** 3          # silencio justo antes de la explosión
 mix = np.tanh(mix * 0.85)[:N]; j = int(0.35 * SR); mix[-j:] *= np.linspace(1, 0, j)
 wavfile.write(tmp + "/a.wav", SR, (mix / abs(mix).max() * 0.8 * 32767).astype(np.int16))
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-framerate", "24", "-i", tmp + "/%04d.jpg", "-i", tmp + "/a.wav", "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], check=True)

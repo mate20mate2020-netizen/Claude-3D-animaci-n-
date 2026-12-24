@@ -67,8 +67,12 @@ class Tr:
             a = b
         return dict(a[1])
 
-    def cuadro(self, f):
+    def cuadro(self, f, cam=None, mira=0):
         p = self.en(f)
+        if cam and mira:                                       # truco de animación: la cabeza se gira un poco hacia la cámara para que se vea la cara
+            net = p["root.yaw"] + p["torso.twist"] + p["head.turn"] + 90
+            d = math.degrees(math.atan2(cam[1] - p["root.y"], cam[0] - p["root.x"])) - net
+            p["head.turn"] = max(-82, min(82, p["head.turn"] + mira * math.sin(math.radians(d))))
         e = anim.joint_eulers(p)
         z = p["root.z"] - (anim.lowest_point(e) if p["g"] > 0.5 else 0)
         st = dict(loc=(p["root.x"], p["root.y"], z), yaw=math.radians(p["root.yaw"]), joints={k: [round(x, 5) for x in v] for k, v in e.items()},
@@ -79,7 +83,7 @@ class Tr:
 
 class Tramo:
     def __init__(self, n, fondo):
-        self.n, self.set, self.act, self.cam, self.fx, self.tiembla = n, fondo, {}, [], [], []
+        self.n, self.set, self.act, self.cam, self.fx, self.tiembla, self.mira = n, fondo, {}, [], [], [], 0
 
     def c(self, f, pos, mira, fov=45, roll=0, ease="io", corte=False):
         self.cam.append((f, list(pos) + list(mira) + [fov, roll], ease, corte))
@@ -110,7 +114,7 @@ class Tramo:
         r, fr = random.Random(5), []
         for f in range(self.n):
             cam, cut = self.camara(f, r)
-            fr.append(dict(t=round(f / FPS, 5), actors={k: a.cuadro(f) for k, a in self.act.items()}, cam=cam, cut=cut))
+            fr.append(dict(t=round(f / FPS, 5), actors={k: a.cuadro(f, cam["pos"], self.mira) for k, a in self.act.items()}, cam=cam, cut=cut))
         return dict(name=nombre, fps=FPS, set=self.set, frames=fr, joint_order=anim.JOINT_ORDER, actors={k: a.avatar for k, a in self.act.items()},
                     captions=[], effects=self.fx, props=[], events=[], held={})
 
@@ -136,8 +140,11 @@ def estela(T, a, f0, f1, brazo, color="#ffffff", ancho=0.5):
     T.e(f0, "cinta", puntos=[mano(a, f, brazo) for f in range(f0, f1 + 1)], color=color, ancho=ancho, seed=f0)
 
 
-def aura(T, a, f0, f1, color, color2="#ffffff", s=1.0):
-    T.e(f0, "aura", puntos=[a.cuadro(f)["loc"][:2] + (max(0.0, a.en(f)["root.z"]),) for f in range(f0, f1)], color=color, color2=color2, s=s, seed=f0)
+def aura(T, a, f0, f1, color, color2="#ffffff", s=1.0, sin=()):
+    """sin = cuadros de impacto donde el aura se apaga, así la silueta queda limpia."""
+    for f in range(f0, f1, 2):
+        if f not in sin:
+            T.e(f, "aura", puntos=[a.cuadro(f)["loc"][:2] + (max(0.0, a.en(f)["root.z"]),)], color=color, color2=color2, s=s, seed=f)
 
 
 AZUL, ROJO = "#48c8ff", "#ff3a4a"
@@ -161,8 +168,8 @@ T = S["a"] = Tramo(48, V)
 p, r = duo(T, 1.75, -1.75)
 HONDA = pose(tp=14, tw=-74, ht=62, hn=-6, la=(84, 6, -40), ra=(-78, 40), ll=(62, 6), rl=(-52, 10))      # carga profunda
 p.k(0, GUARDIA).k(7, HONDA, "out", x=2.1).k(14, dict(HONDA, **{"torso.twist": -80.0}), "lin", x=2.2).k(15, PINA_D, "lin", x=1.35).k(21, PINA_D, x=1.1).k(32, GUARDIA, "io").k(47, GUARDIA)
-r.k(0, GUARDIA).k(8, BLOQUEO, "io").k(15, BLOQUEO).k(17, VOLANDO, x=-3.8, z=1.4).k(20, VOLANDO, "lin", x=-6.4, z=1.0).k(23, MANO_PISO, "in", x=-8.0, z=0).k(33, MANO_PISO, x=-10.4).k(42, GUARDIA, "io").k(47, GUARDIA)
-r.caras += [(9, "shock"), (15, "pain"), (27, "furious")]
+r.k(0, GUARDIA).k(8, BLOQUEO, "io").k(15, BLOQUEO).k(17, VOLANDO, x=-3.8, z=1.4).k(20, VOLANDO, "lin", x=-6.4, z=1.0).k(23, MANO_PISO, "in", x=-8.0, z=0).k(33, MANO_PISO, x=-10.4).k(37, pose(tp=-10, hn=-14, la=(-20, 52), ra=(-20, 52), ll=(16, 14), rl=(-16, 14)), "out").k(47, pose(tp=-14, hn=-18, la=(-26, 58), ra=(-26, 58), ll=(16, 14), rl=(-16, 14)), "lin")
+r.caras += [(9, "shock"), (15, "pain"), (30, "furious")]
 p.sin.append((15, 16, ["Right Arm"]))
 T.e(3, "corona", pos=(2.1, 0, 0), s=2.6, frames=9, color="#bfeaff")
 T.e(4, "chispas", pos=(2.8, 0, 3.0), s=1.3, frames=11, n=9, seed=4)
@@ -174,11 +181,14 @@ T.e(16, "corona", pos=(-0.6, 0, 0), s=5.5, frames=12)
 T.e(16, "piedras", pos=(-0.6, 0, 0), s=1.0, frames=30, n=18, fuerza=8, seed=2)
 T.e(23, "crater", pos=(-8.0, 0, 0), s=1.9, frames=25, seed=6)
 T.e(23, "piedras", pos=(-8.0, 0, 0), s=1.3, frames=25, n=16, fuerza=8, seed=9)
-for f in range(25, 36, 3):
-    T.polvo(f, (r.en(f)["root.x"] + 0.5, 0, 0), dur=0.6)
+T.e(23, "corona", pos=(-8.0, 0, 0), s=4.5, frames=10)
+T.mira = 42
+aura(T, r, 36, 48, ROJO, "#ffc0b0")                                                      # el rojo se enoja y se prende
+T.e(36, "corona", pos=(-10.4, 0, 0), s=5, frames=10, color="#ff8a8a")
+T.e(36, "piedras", pos=(-10.4, 0, 0), s=0.8, frames=20, n=12, fuerza=7, seed=21)
 estela(T, p, 14, 18, "Right Arm", AZUL, 0.6)
-T.c(0, (3.6, 17, 2.8), (0, 0, 3.3)).c(7, (5.6, 13.0, 1.8), (0.7, 0, 3.4), 44, 6, "out").c(14, (5.0, 11.8, 1.8), (0.6, 0, 3.4), 44, 7, "lin").c(15, (3.4, 15, 2.4), (-0.8, 0, 3.4), 46, -4, "lin").c(24, (12.5, 11.5, 4.6), (-3.6, 0, 2.6), 50, -5, "out").c(47, (11.0, 9.0, 4.0), (-4.2, 0, 2.6), 48, -2)
-T.tiembla = [(8, 7, 0.05), (15, 12, 0.6), (23, 8, 0.25)]
+T.c(0, (3.6, 17, 2.8), (0, 0, 3.3)).c(7, (5.6, 13.0, 1.8), (0.7, 0, 3.4), 44, 6, "out").c(14, (5.0, 11.8, 1.8), (0.6, 0, 3.4), 44, 7, "lin").c(15, (3.4, 15, 2.4), (-0.8, 0, 3.4), 46, -4, "lin").c(24, (12.5, 11.5, 4.6), (-3.6, 0, 2.6), 50, -5, "out").c(33, (8.0, 10.0, 3.4), (-5.4, 0, 2.6), 46, -4).c(37, (0.5, 7.5, 1.7), (-10.7, 0, 3.5), 42, 5, "out").c(47, (-0.8, 6.8, 1.6), (-10.9, 0, 3.6), 40, 6, "lin")
+T.tiembla = [(8, 7, 0.05), (15, 12, 0.6), (23, 8, 0.25), (36, 12, 0.10)]
 
 # ---------------------------------------------------------------- B: el rayo y el golpe por la espalda
 T = S["b"] = Tramo(17, V)
@@ -188,11 +198,13 @@ p.caras += [(7, "shock"), (12, "pain")]
 r.k(0, GUARDIA).k(3, AGACHADO, "io").k(5, AGACHADO).k(6, CARGA, "paso", x=4.3, z=0.6, yaw=90).k(9, CARGA, x=4.1).k(12, PINA_D, "in", x=3.7).k(16, PINA_D, x=3.4)
 r.no.append((4, 6))
 T.e(3, "rayo", puntos=[(-10.4, 0, 2.5), (-7.5, -2.5, 6.5), (-3.5, 2.0, 1.2), (0.5, -2.6, 6.0), (4.3, 0, 3.0)], frames=5, s=1.0)
+T.mira = 42
 T.e(5, "chispas", pos=(4.2, 0, 3.4), s=1.8, frames=8, n=10)
 T.e(12, "choque", pos=(1.6, 0.4, 4.4), yaw=90, seed=9, frames=3, s=1.7)
 T.e(12, "fuego", pos=(2.2, -0.6, 4.4), s=1.6, frames=10, seed=9, n=8)
 T.e(6, "luz", pos=(4.0, 2.5, 6), color="#ffd23a", energia=900, frames=8)
 T.e(13, "onda", pos=(1.4, 0, 4.0), yaw=90, seed=5, frames=4, s=6)
+T.e(0, "crater", pos=(-8.0, 0, 0), s=1.9, frames=5, seed=6)
 T.c(0, (11.0, 9.0, 4.0), (-4.2, 0, 2.6), 48, -2).c(5, (11.4, 9.4, 4.0), (-2.4, 0, 3.0), 48).c(6, (-6.4, 5.6, 2.8), (2.2, 0, 3.7), 44, 6, corte=True).c(16, (-7.6, 5.2, 2.6), (1.4, 0, 3.7), 44, 9)
 T.tiembla = [(12, 5, 0.4)]
 
@@ -240,7 +252,12 @@ T.e(39, "rayo", puntos=[(x(41) + 9, 0, 13), (x(42) + 8, 1, 10), (x(43) + 6, 0, 9
 T.e(44, "esfera", pos=(x(44) + 2.6, 1.5, 9.6), s=8, frames=6, seed=2)
 T.e(44, "fuego", pos=(x(44) + 2.6, 1.0, 9.6), s=3.4, frames=8, seed=2, n=10)
 cam = lambda f, d=9.5, z=2.8, m=3.3, a=1.6, b=0.1: ((x(f) + a, -d, z), (x(f) + b, 0, m))
-T.c(0, *cam(0, 11.5), 45, 4).c(22, *cam(22, 13.5), 45, -4, "lin").c(35, *cam(35, 14), 46, 0, "lin").c(41, *cam(41, 18, 3.4, 7.4, 1, 1.8), 48, 5, "lin").c(45, *cam(45, 18, 4.4, 8.6, 1, 2.0), 48, 6, "lin")
+T.mira = 38
+T.e(0, "sol", desde=(0.5, -1, 0.7), energia=2.3)
+fr = lambda f, dx, y, z, m: ((x(f) + dx, y, z), (x(f) - 0.4, 0, m))
+T.c(0, *cam(0, 11.5), 45, 4).c(11, *cam(11, 13), 45, -2, "lin")
+T.c(12, *fr(12, 9.5, -4.6, 2.2, 3.4), 46, -8, corte=True).c(23, *fr(23, 7.6, -5.0, 2.6, 3.3), 46, 8, "lin")          # de frente, los cuchillos pasan al lado
+T.c(24, *cam(24, 15, 1.4, 3.6), 46, 5, corte=True).c(35, *cam(35, 14), 46, 0, "lin").c(41, *cam(41, 18, 3.4, 7.4, 1, 1.8), 48, 5, "lin").c(45, *cam(45, 18, 4.4, 8.6, 1, 2.0), 48, 6, "lin")
 T.tiembla = [(0, 200, 0.05), (44, 2, 0.7)]
 
 # ---------------------------------------------------------------- E: choques en el aire
@@ -275,7 +292,8 @@ p.k(0, GUARDIA).k(5, CARGA, "io").k(8, PINA_D, "in", x=1.35).k(12, PINA_D).k(16,
 r.k(0, GUARDIA).k(4, GUARDIA).k(7, BLOQUEO, "io").k(11, BLOQUEO, x=-2.2).k(14, CARGA, "io").k(18, PINA_D, "in", x=-1.6).k(22, PINA_D).k(24, PINA_D).k(26, DOBLADO, z=0.9, x=-1.9).k(31, DOBLADO, "out", z=1.3, x=-2.3).k(35, CARGA, "io", x=-1.9, z=0)
 hum(8, -0.6, 4.0); hum(24, -0.9, 3.4, 3.2)
 r.k(38, PINA_D, "in", x=-1.5).k(43, PINA_D)                                       # el rojo devuelve
-p.k(37, GUARDIA).k(39, GOLPEADO, "out", x=1.9).k(44, GOLPEADO, "out", x=2.4).k(48, AGACHADO, "io", x=2.0)
+RECIBE = pose(tp=-26, tw=-14, hn=-8, la=(-18, 48), ra=(-26, 56), ll=(34, 8), rl=(-8, 12))
+p.k(37, GUARDIA).k(39, RECIBE, "out", x=1.9).k(44, RECIBE, "out", x=2.4).k(48, AGACHADO, "io", x=2.0)
 hum(38, 1.0, 4.2)
 r.k(46, pose(tp=-20, tw=0, la=(60, 60), ra=(60, 60), rl=(90, 20), ll=(-10, 6)), "io", yaw=90).k(51, pose(tp=-20, la=(60, 70), ra=(60, 70), rl=(96, 40), ll=(-14, 6)), "lin", yaw=270, x=-1.4).k(54, GUARDIA, x=-1.7)  # patada giratoria: pasa de largo
 p.k(53, AGACHADO, x=1.7).k(56, PATADA, "in", x=1.3).k(61, PATADA)
@@ -286,15 +304,22 @@ r.k(66, dict(GOLPEADO, **{"torso.twist": -30, "head.turn": -30}), "out", x=-3.0)
 hum(66, -2.0, 4.1); hum(70, -2.2, 4.3, 3.0)
 p.caras += [(39, "pain"), (45, "furious")]
 r.caras += [(8, "shock"), (14, "furious"), (25, "pain"), (35, "furious"), (57, "pain")]
-aura(T, p, 0, 76, AZUL)
-aura(T, r, 0, 76, ROJO, "#ffc0b0")
+T.mira = 45
+IMP = (8, 24, 38, 56, 66, 70)
+aura(T, p, 0, 76, AZUL, sin=IMP)
+aura(T, r, 0, 76, ROJO, "#ffc0b0", sin=IMP)
 for q, a, b in ((p, 6, 12), (p, 22, 28), (p, 64, 72)):
     estela(T, q, a, b, "Right Arm", AZUL, 0.55)
 for a, b in ((16, 21), (36, 41)):
     estela(T, r, a, b, "Right Arm", ROJO, 0.55)
 estela(T, r, 46, 54, "Right Leg", ROJO, 0.6)
 estela(T, p, 53, 58, "Right Leg", AZUL, 0.6)
-T.c(0, (4.5, 20, 3.4), (0, 0, 3.3), 42).c(24, (-3, 18.5, 2.8), (-0.4, 0, 3.4), 42, -4).c(44, (5, 19, 3.0), (0.1, 0, 3.3), 42, 4).c(75, (0, 18, 2.6), (-1.5, 0, 3.3), 42, 0)
+T.c(0, (3.5, 15.5, 2.2), (0, 0, 3.5), 42, 4).c(12, (2.0, 14.0, 2.0), (-0.3, 0, 3.6), 42, -3, "lin")
+T.c(13, (8.2, 7.4, 2.2), (-0.8, 0, 3.4), 44, -5, corte=True).c(22, (7.6, 6.6, 1.8), (-0.8, 0, 3.4), 44, -7, "lin")              # por atrás de Pacu: el rojo le tira a la cámara
+T.c(23, (2.6, 12.5, 0.8), (-0.7, 0, 4.2), 46, 7, corte=True).c(34, (0.6, 13.0, 0.9), (-0.8, 0, 4.2), 46, 3, "lin")               # desde el piso: gancho
+T.c(35, (-7.6, 8.4, 3.4), (0.6, 0, 3.5), 44, 5, corte=True).c(45, (-7.0, 7.4, 3.0), (1.0, 0, 3.4), 44, 8, "lin")                 # por atrás del rojo: Pacu la recibe
+T.c(46, (3.5, 14.5, 1.6), (0, 0, 3.6), 44, -4, corte=True).c(63, (0.5, 13.5, 1.8), (-0.8, 0, 3.7), 44, 4, "lin")
+T.c(64, (6.6, 9.0, 2.8), (-1.6, 0, 3.6), 44, -6, corte=True).c(75, (5.0, 8.6, 2.6), (-2.0, 0, 3.7), 44, -8, "lin")
 
 # ---------------------------------------------------------------- G: el último golpe en cámara lenta + silueta
 T = S["g"] = Tramo(38, N)
@@ -305,6 +330,7 @@ BR = dict(la=(-24, 22), ra=(-24, 22))
 r.k(0, pose(tp=-20, hn=-20, ll=(24, 8), rl=(-10, 10), **BR), x=-1.75).k(12, pose(tp=-4, hn=0, ht=10, ll=(18, 8), rl=(-12, 10), **BR), "io").k(24, pose(tp=-6, hn=-4, ht=8, ll=(18, 8), rl=(-12, 10), **BR), "lin").k(33, pose(tp=-16, tw=14, hn=-18, ht=42, hl=14, ll=(24, 8), rl=(-4, 12), la=(-10, 40), ra=(-10, 40)), "lin", x=-1.85).k(37, pose(tp=-24, tw=18, hn=-24, ht=46, hl=16, ll=(28, 8), rl=(2, 12), la=(16, 60), ra=(16, 60)), "lin", x=-2.0)
 r.caras = [(0, "pain"), (10, "shock"), (25, "pain")]
 p.caras = [(0, "angry"), (24, "furious")]
+T.mira = 40
 T.c(0, (2.8, 12.5, 2.7), (-0.3, 0, 3.7), 42, 5).c(22, (0.8, 11.0, 2.9), (-0.6, 0, 3.9), 42, 0).c(36, (-0.4, 8.6, 3.2), (-1.0, 0, 4.1), 42, -3).c(37, (1, 21, 2.2), (-0.5, 0, 3.2), 42, 0, corte=True)
 
 estela(T, p, 10, 26, "Right Arm", AZUL, 0.55)
@@ -312,13 +338,27 @@ aura(T, p, 0, 36, AZUL)
 T.e(25, "chispas", pos=(-1.4, 0.8, 4.6), s=1.2, frames=11, n=12, seed=2)
 
 # ---------------------------------------------------------------- H: el rojo sale disparado, carga rosa y hongo gigante; Pacu camina sin mirar
-T = S["h"] = Tramo(110, V)
+T = S["h"] = Tramo(136, V)
 p, r = duo(T, 0.0, -4.0)
+q = T.act["quemado"] = Tr("rival_quemado", x=1.2, y=3.3, yaw=-80)
+TIRADO = pose(tp=86, hn=-72, la=(150, 34), ra=(130, 40), ll=(6, 16), rl=(-4, 14))
+q.k(0, VOLANDO).k(91, dict(VOLANDO, **{"torso.pitch": -200.0}), "paso", z=26).k(98, dict(TIRADO), "lin", z=0).k(100, TIRADO, "out", z=0.7).k(102, TIRADO, "in", z=0)
+for f in range(108, 136, 3):                                   # le tiembla una pierna
+    q.k(f, dict(TIRADO, **{"lleg.swing": -14.0 if f % 2 else 4.0}), "io")
+q.no.append((0, 91))
+q.caras = [(0, "shock")]
+T.e(98, "crater", pos=(1.2, 3.3, 0), s=1.6, frames=40, seed=31)
+T.e(98, "piedras", pos=(1.2, 3.3, 0), s=0.9, frames=38, n=16, fuerza=8, seed=32)
+T.e(98, "corona", pos=(1.2, 3.3, 0), s=3.4, frames=11)
+T.e(101, "humito", pos=(1.6, 3.3, 1.3), s=0.8, frames=34, n=8)
 p.k(0, PINA_D, yaw=90).k(12, PINA_D).k(24, PARADO, "io").k(40, PARADO).k(48, PARADO, "io", yaw=-90)
-for f in range(52, 110):                                       # camina tranquilo hacia la cámara
+for f in range(52, 136):                                       # camina tranquilo hacia la cámara
     c = math.sin((f - 52) * math.pi / 7)
     p.k(f, pose(tp=2, hn=-2, la=(26 * c, 8), ra=(-26 * c, 8), ll=(-30 * c, 3), rl=(30 * c, 3), tw=5 * c), "lin", x=0.0 + 0.085 * (f - 52), yaw=-90)
-p.caras += [(20, "neutral"), (50, "smug")]
+p.caras += [(20, "neutral"), (50, "smug"), (99, "shock"), (112, "smug")]
+for i, (f, k, e) in enumerate(p.keys):                                       # mira de reojo al que cayó
+    if f >= 98:
+        k["head.turn"] = 38 * min(1, (f - 98) / 3) * max(0, min(1, (122 - f) / 5))
 r.k(0, VOLANDO, z=2.0).k(14, dict(VOLANDO, **{"torso.pitch": -62 - 1080}), "lin", x=-70, z=9).k(20, dict(VOLANDO, **{"torso.pitch": -62 - 1440}), "lin", x=-88, z=0)
 r.no.append((21, 999))
 r.caras = [(0, "pain")]
@@ -334,8 +374,11 @@ T.e(43, "corona", pos=(-92, 5, 0), s=52, frames=24)
 T.e(44, "suelo", pos=(-60, 0, 0), s=80, frames=30)
 T.e(43, "piedras", pos=(-70, 0, 0), s=6, frames=60, n=26, fuerza=34, seed=8, vel=0.7)
 T.e(50, "piedras", pos=(-6, -3, 0), s=1.4, frames=40, n=16, fuerza=11, seed=11, vel=0.7)
-T.c(0, (9.5, 3.4, 3.4), (-30, -1.0, 6), 46, -3).c(20, (9.0, 3.0, 2.6), (-30, -1.0, 8), 46, 0, "out").c(42, (9.4, 2.4, 1.8), (-30, -0.6, 12), 50, 0).c(109, (12.0, 1.0, 1.5), (-30, -0.2, 14.5), 50, 0)
-T.tiembla = [(0, 10, 0.4), (20, 6, 0.1), (24, 18, 0.06), (42, 26, 0.45), (68, 42, 0.06)]
+T.c(0, (9.5, 3.4, 3.4), (-30, -1.0, 6), 46, -3).c(20, (9.0, 3.0, 2.6), (-30, -1.0, 8), 46, 0, "out").c(42, (9.4, 2.4, 1.8), (-30, -0.6, 12), 50, 0).c(101, (15.5, 1.3, 2.6), (-30, 1.3, 4.6), 50, 0, "out").c(135, (17.4, 1.3, 2.6), (-30, 1.3, 4.2), 50, 0, "lin")
+for f in range(43, 91):
+    u = EASE["io"]((f - 42) / 67)
+    T.cam.insert(-2, (f, [9.4 + 2.6 * u, 2.4 - 1.4 * u, 1.8 - 0.3 * u, -30, -0.6 + 0.4 * u, 12 + 2.5 * u, 50, 0], "lin", False))
+T.tiembla = [(0, 10, 0.4), (20, 6, 0.1), (24, 18, 0.06), (42, 26, 0.45), (68, 42, 0.06), (98, 8, 0.35)]
 
 if __name__ == "__main__":
     for k, T in S.items():
