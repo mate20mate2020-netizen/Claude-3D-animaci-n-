@@ -77,7 +77,7 @@ for i, a in enumerate(gente(T).values()):
     a.k(0, SUSTO).k(6, SUSTO, z=0.0).k(9, SUSTO, "out", z=0.9).k(13, SUSTO, "in", z=0).k(30, SUSTO, "io", y=a.last["y"] + 1.5).k(50 + i % 4, SUSTO).k(56, pose(tp=-26, hn=-20, la=(110, 40), ra=(110, 40), ll=(26, 8), rl=(-10, 10)), "out", y=a.last["y"] + 2.6)
     a.caras = [(0, "shock")]
 T.e(0, "letrero", texto="2027", s=6.4, frames=48, puntos=[(0, *ANIO, 1.0), (5, *ANIO, 1.0), (7, 0, -14.5, 16.2, 1.03), (11, *ANIO, 1.0), (45, *ANIO, 1.0), (48, 0, -19, 15.4, 0.35)])
-T.e(5, "corona", pos=(0, -28, 0), s=34, frames=16)
+T.e(5, "corona", pos=(0, -30, 0), s=15, frames=16)
 T.e(5, "piedras", pos=(0, -24, 0), s=3.2, frames=60, n=34, fuerza=19, seed=4)
 T.e(5, "crater", pos=(0, -22, 0), s=7, frames=74, seed=5)
 T.e(0, "luz", pos=(0, -9, 14), color="#ffcf5a", energia=9000, frames=70, radio=3)
