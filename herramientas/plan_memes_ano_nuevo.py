@@ -140,7 +140,7 @@ B = [
     dict(JUEGOS, place={"pacu": [3.6, 1.0, 20]}, signs=[MES("FEBRERO", c="#f472b6", hide="w4")], props=[MV("punch", 0.6, 1.4, 0, 3.9, "punch", path=[[0, 0.9, 1.4, 0, 0], ["w6 + 0.5", -2.0, 1.4, 0, 0]])],
          do=[F("pacu", "love"), D("pacu", "look", 0.2, turn=35)], frames=[FR("todo", 0.0, 1.0, 0, 10.4, 7.6), FR("cara", -0.9, 1.4, 0, 6.8, 4.8)], shots=[W(0, "todo"), W("w4", "cara")]),
     # 8 estrella
-    dict(JUEGOS, place={"pacu": [2.6, 1.6, 150]}, props=[MF("punch_estrella", -0.6, 0.4, 1.0, 3.4, "estrella", path=[[0, -0.6, 0.4, 0, 0.8, 0, 1.6], [0.35, -0.6, 0.2, 0, 2.2, 0, 3.6], [1.5, -0.8, -5.0, 0, 9.0, 0, 3.6]])],
+    dict(JUEGOS, place={"pacu": [2.6, 1.6, 150]}, props=[MV("punch_estrella", -0.6, 0.4, 1.0, 3.4, "estrella", path=[[0, -0.6, 0.4, 0, 0.8, 0, 2.4], [0.35, -0.8, 0.4, 0, 1.8, 0, 6.4], [1.0, -0.8, 0.0, 0, 2.6, 0, 6.8], [1.7, -0.8, -5.0, 0, 9.0, 0, 6.0]])],
          do=[PUF(0.0, -0.6, 1.2, 2.6), F("pacu", "teary"), D("pacu", "look", 0.2, nod=-20)], frames=[FR("cielo", -0.2, 0, 0.6, 8.4, 11.5)], shots=[W(0, "cielo", amount=0.4)], sfx=[["rise", 0.3, 0.5], ["sparkle", 0.05, 0.5]]),
     # 9 marzo: medidor
     dict(PLAZA, place={"pacu": [3.0, 1.6, 15]}, signs=[MES("MARZO", c="#ef4444", hide="w3")], props=[MV("medidor", -1.2, 0.6, 1.0, 4.4, "medidor", hide="i"), MV("medidor", -1.2, 0.6, 1.0, 4.4, "medidor2", show="i", hide="w5 + 0.35", path=[["i + %.2f" % (0.25 * j), -1.2, 0.6, (-1) ** j * 4, 0.25 * (j % 2)] for j in range(11)])],
@@ -232,7 +232,7 @@ B = [
          do=[F("pacu", "shock"), F("abuela", "joy"), F("huss", "joy"), D("huss", "show", "i + 0.1")] + [PUF(t, x, y, 6.5 if y < 0 else 3) for t, x, y in (("w1", 5.3, -2.4), ("w2", 2.6, -2.4), ("w4 + 0.1", -0.1, -2.4), ("i + 0.4", -2.9, -2.4), ("i + 1.0", -5.9, -2.4), ("i + 1.6", -6.7, 1.2), ("i + 2.2", 7.4, 1.0))] + [F("pacu", "joy", "w4"), D("pacu", "loop", "i", kind="dance_pump"), D("abuela", "loop", "i", kind="dance_disco"), D("huss", "loop", "i + 0.2", kind="dance_up")],
          frames=[FR("izq", 2.9, 0, 0, 8.6, 9.0), FR("der", -3.4, 0, 0, 8.6, 9.0), FR("todos", 0, 0.6, 0, 18.0, 11.0)], shots=[W(0, "izq"), W("i + 0.35", "der"), W("i + 1.5", "todos", amount=0.6)]),
     # 37 la estrella de Punch
-    dict(PLAZA, place={"pacu": [1.6, 2.0, 180], "abuela": [-1.6, 2.0, 180]}, props=[MF("punch_estrella", 0, -6.0, 13.0, 4.0, "estrella", path=[[0, 0, -6, 0, 12.0, 0, 2.6], ["w6", 0, -6, 0, 11.8, 0, 3.0], ["w6 + 0.3", 0, -6, 0, 9.8, 0, 7.0], ["w8", 0, -6, 0, 10.2, 0, 6.2], ["w9 + 0.2", 0, -6, 0, 9.8, 0, 7.2]])],
+    dict(PLAZA, place={"pacu": [1.6, 2.0, 180], "abuela": [-1.6, 2.0, 180]}, props=[MV("punch_estrella", 0, -6.0, 13.0, 4.0, "estrella", path=[[0, 0, -6, 0, 12.0, 0, 2.6], ["w6", 0, -6, 0, 11.8, 0, 3.0], ["w6 + 0.3", 0, -6, 0, 8.6, 0, 10.4], ["w8", 0, -6, 0, 9.0, 0, 9.4], ["w9 + 0.2", 0, -6, 0, 8.4, 0, 10.8]])],
          do=[D("pacu", "look", 0, nod=-22), D("abuela", "look", 0, nod=-22), D("pacu", "puf", "w6 + 0.2", pos=[0, -5, 13.5])], frames=[FR("cielo", 0, 0, 0, 10.5, 15)], shots=[W(0, "cielo", amount=0.5)], sfx=[["sparkle", "w6 + 0.1", 0.7], ["rise", "w6", 0.4]]),
     # 38 feliz año nuevo
     dict(PLAZA, place={"pacu": [1.4, 1.8, 0], "abuela": [-2.0, 1.6, 0], "huss": [4.8, 0.8, 0]}, props=FUEGOS + [MV("aplauso", -4.6, 0.4, 0, 5.2, "gato")] + TODOS(), signs=[dict(text="¡FELIZ AÑO NUEVO!", pos=[0, -4.0, 13.0], show=0.0, color="#facc15", size=0.95)],

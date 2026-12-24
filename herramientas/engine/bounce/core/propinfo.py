@@ -26,6 +26,7 @@ PROPS = {
     "meme_auto": dict(size=(0.81, 0.1, 1.0)),
     "meme_vid_punch": dict(size=(1.38, 0.1, 1.0)),
     "meme_vid_auto": dict(size=(0.736, 0.1, 1.0)),
+    "meme_vid_punch_estrella": dict(size=(1.0, 0.1, 1.0)),
     "meme_vid_medidor": dict(size=(1.3, 0.1, 1.0)),
     "meme_vid_jimothy_rueda": dict(size=(1.0, 0.1, 1.0)),
     "meme_vid_fuegos": dict(size=(1.5, 0.1, 1.0)),
