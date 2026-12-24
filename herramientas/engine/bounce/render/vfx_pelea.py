@@ -282,7 +282,7 @@ def _mat_aura(nombre, semilla, colores, frente, f0, n):
     al = M("MULTIPLY", R(I, 0.0, 0.07), M("ADD", 0.62, M("MULTIPLY", R(I, 0.10, 0.45), 0.30)))
     al = M("MULTIPLY", M("MULTIPLY", al, R(y, 0.0, 0.05)), M("SUBTRACT", 1.0, R(y, 0.86, 0.99)))
     if frente:                                                # capa de adelante: solo unas lenguas finitas sobre las piernas y los costados
-        al = M("MULTIPLY", M("MULTIPLY", R(n2, 0.02, 0.16), R(I, 0.0, 0.10)), M("MULTIPLY", M("SUBTRACT", 1.0, R(y, 0.16, 0.36)), 0.55))
+        al = M("MULTIPLY", M("MULTIPLY", R(n2, 0.02, 0.16), R(I, 0.0, 0.10)), M("MULTIPLY", M("MULTIPLY", R(y, 0.04, 0.16), M("SUBTRACT", 1.0, R(y, 0.16, 0.36))), 0.42))
     em, tr, mx, out = (N.new("ShaderNode" + k) for k in ("Emission", "BsdfTransparent", "MixShader", "OutputMaterial"))
     L.new(cr.outputs[0], em.inputs[0])
     L.new(M("ADD", 0.95, M("MULTIPLY", R(I, 0.3, 1.0), 0.45)), em.inputs[1])
@@ -572,7 +572,7 @@ def add(e, f0):
         for frente in (0, 1):
             V, F = [(-1, 0, 0), (1, 0, 0), (1, 1, 0), (-1, 1, 0)], [(0, 1, 2, 3)]
             p = _pivote(pos + Vector((0, 0, 3.0 * s)))
-            ob = _ob(V, F, [_mat_aura("aura_viva%d" % frente, 3.0 + 20 * frente + e.get("seed", 0), cols, frente, f0, n)], padre=p)
+            ob = _ob(V, F, [_mat_aura("aura_viva%d" % frente, 3.0 + 20 * frente + e.get("seed", 0), (cols[0], cols[1], cols[1], cols[2]) if frente else cols, frente, f0, n)], padre=p)
             ob.location = (0, -3.5 * s, (2.0 if frente else -1.9) * s)
             claves = [(g0, 1.30, 0.80), (g0 + 1, 1.25, 1.40), (g0 + 3, 1.12, 1.30), (g0 + 8, 1.0, 1.0)]
             claves = ([(f0, 0.45, 0.05), (g0 - 1, 0.70, 0.42)] if previa else []) + claves + [(f, 1 + 0.03 * math.sin(f), 1 + 0.05 * math.sin(f * 1.7)) for f in range(g0 + 11, f0 + n + 1, 3)]
