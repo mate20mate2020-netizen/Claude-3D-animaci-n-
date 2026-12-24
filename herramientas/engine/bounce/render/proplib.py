@@ -907,6 +907,108 @@ def reloj_torre_antes(k):
     _torre(k, -4, -30)
 
 
+def _remolino(nombre, cols):
+    """Material del centro del portal: niebla que gira en espiral y brilla."""
+    m = bpy.data.materials.get(nombre)
+    if m:
+        return m
+    m = bpy.data.materials.new(nombre)
+    m.use_nodes = True
+    nt = m.node_tree
+    N, L = nt.nodes.new, nt.links.new
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    tc, ln, mu, ro, no, ad, ra = N("ShaderNodeTexCoord"), N("ShaderNodeVectorMath"), N("ShaderNodeMath"), N("ShaderNodeVectorRotate"), N("ShaderNodeTexNoise"), N("ShaderNodeMath"), N("ShaderNodeValToRGB")
+    ln.operation, mu.operation, ad.operation = "LENGTH", "MULTIPLY", "MULTIPLY_ADD"
+    mu.inputs[1].default_value = 1.5                              # cuánto se enrosca
+    ro.rotation_type = "Z_AXIS"
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 1.25, 3.0
+    L(tc.outputs["Object"], ln.inputs[0])
+    L(ln.outputs["Value"], mu.inputs[0])
+    L(tc.outputs["Object"], ro.inputs["Vector"])
+    L(mu.outputs[0], ro.inputs["Angle"])
+    L(ro.outputs["Vector"], no.inputs["Vector"])
+    L(ln.outputs["Value"], ad.inputs[0])                          # más claro en el centro
+    ad.inputs[1].default_value = -0.10
+    L(no.outputs["Fac"], ad.inputs[2])
+    L(ad.outputs[0], ra.inputs["Fac"])
+    e = ra.color_ramp.elements
+    lin = lambda h: tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (1, 3, 5)) + (1,)
+    e[0].position, e[0].color = 0.16, lin(cols[0])
+    e[1].position, e[1].color = 0.62, lin(cols[2])
+    ra.color_ramp.elements.new(0.38).color = lin(cols[1])
+    b.inputs["Base Color"].default_value = (0, 0, 0, 1)
+    L(ra.outputs["Color"], b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = 1.3
+    return m
+
+
+def _portal(k, c1, c3, cols, seed):
+    """Portal mágico redondo, parado: centro en z = 3.6, radio 3.2, mira a +y; gira solo y larga chispas."""
+    r = random.Random(seed)
+    for vel, parte in ((55, "centro"), (-170, "chispas"), (90, "chispas2")):
+        g = bpy.data.objects.new("portal_" + parte, None)
+        bpy.context.scene.collection.objects.link(g)
+        g.parent, g.location = k.root, (0, 0, 3.6)
+        obs = []
+        if parte == "centro":
+            o = k.cyl(3.15, 0.06, (0, -0.10, 0), c1, rot=(-90, 0, 0), sides=64, bevel=0)
+            o.data.materials[0] = _remolino("remolino%d" % seed, cols)
+            obs.append(o)
+        else:
+            dos = parte == "chispas2"
+            obs.append(k.torus(3.18 if dos else 3.3, 0.07 if dos else 0.13, (0, 0.05, 0), c3 if dos else c1, rot=(90, 0, 0), seg=64, emit=2.5))
+            for i in range(60 if dos else 120):                   # chispas finas que salen de costado, como un esmeril
+                a, L = r.uniform(0, 2 * math.pi), r.uniform(0.25, 1.0) * (0.8 if dos else 1.2)
+                R = 3.25 + r.random() ** 2 * 0.75
+                w = r.uniform(0.03, 0.075)
+                obs.append(k.box((L, w, w), (R * math.cos(a), r.uniform(-0.2, 0.5), R * math.sin(a)), c3 if r.random() < 0.35 else c1, rot=(0, -math.degrees(a) + 90 + (1 if dos else -1) * r.uniform(5, 28), 0), emit=3.0, bevel=0))
+        for o in obs:
+            o.parent = g
+        for f in range(1, 262, 20):
+            g.rotation_euler = (0, math.radians(vel * (f - 1) / 24), 0)
+            g.keyframe_insert("rotation_euler", frame=f)
+        for fc in S_fcurves(g):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "LINEAR"
+
+
+def S_fcurves(o):
+    a = o.animation_data.action
+    if hasattr(a, "fcurves"):
+        return list(a.fcurves)
+    return [fc for ly in a.layers for st in ly.strips for bag in st.channelbags for fc in bag.fcurves]
+
+
+def portal_azul(k):
+    _portal(k, "#1e90ff", "#a5f3fc", ("#050a30", "#1546c8", "#8fe9ff"), 1)
+
+
+def portal_dorado(k):
+    _portal(k, "#ff9d14", "#fff1a8", ("#2a0a02", "#c2500a", "#ffe08a"), 2)
+
+
+def pelo_siete(k):
+    """Pelo negro corto con jopo (va en "Head", base en el mentón)."""
+    c = "#1b1413"
+    k.box((1.32, 1.3, 0.42), (0, -0.03, 1.22), c, bevel=0.14)
+    k.box((1.34, 0.42, 0.75), (0, -0.50, 0.88), c, bevel=0.12)
+    for s in (-1, 1):
+        k.box((0.14, 0.7, 0.42), (s * 0.62, -0.18, 0.92), c, bevel=0.05)
+    for i in range(5):
+        k.box((0.24, 0.62, 0.40), (-0.5 + i * 0.25, 0.40, 1.40), c, rot=(28, 0, 0), bevel=0.08)
+
+
+def pelo_diez(k):
+    """Pelo castaño peinado al costado."""
+    c = "#6b3f1d"
+    k.box((1.34, 1.34, 0.46), (0, -0.02, 1.22), c, bevel=0.18)
+    k.box((1.36, 0.45, 0.85), (0, -0.50, 0.84), c, bevel=0.14)
+    for s in (-1, 1):
+        k.box((0.15, 0.8, 0.5), (s * 0.62, -0.14, 0.90), c, bevel=0.05)
+    for i in range(4):
+        k.box((0.46, 0.34, 0.30), (-0.42 + i * 0.28, 0.60, 1.16 + 0.03 * i), c, rot=(0, 24, 0), bevel=0.1)
+
+
 def poste(k):
     k.cyl(0.28, 8.4, (0, 0, 4.2), "#374151", sides=20)
     k.cyl(0.5, 0.5, (0, 0, 0.25), "#1f2937", sides=20)
@@ -1088,7 +1190,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
     "sillon_doble banquito bisturi pozo_pared luz_rayo gorro bufanda bota abrigo manga papel_carta helado marco_ventana "
-    "ventana_abierta regalos mesa_alcalde basketball gorro_huss reloj_torre reloj_torre_antes campana_torre poste mesa_rota").split()}
+    "ventana_abierta regalos mesa_alcalde basketball gorro_huss reloj_torre reloj_torre_antes campana_torre poste mesa_rota portal_azul portal_dorado pelo_siete pelo_diez").split()}
 
 
 def meme(k, name):

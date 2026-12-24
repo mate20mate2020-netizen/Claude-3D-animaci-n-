@@ -17,7 +17,7 @@ import os
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "largo", "muneco")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "largo", "muneco", "bestia")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -455,6 +455,9 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
         largo(k, arg.split(":") if arg else [])
     elif style == "muneco":                          # "muneco:walk:gorro:bufanda" (see muneco)
         muneco(k, arg.split(":") if arg else [])
+    elif style == "bestia":                          # "bestia:rugido" (see bestia.py)
+        import bestia
+        bestia.build(k, arg.split(":") if arg else [])
     else:
         raise ValueError("unknown creature style %r" % style_spec)
     k.root.location = loc
