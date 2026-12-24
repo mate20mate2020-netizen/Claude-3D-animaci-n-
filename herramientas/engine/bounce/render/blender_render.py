@@ -596,6 +596,10 @@ def _apply_frame(scn, *_):
         vis = st.get("vis", True)
         for ob in rigs[name]["collection"].objects:
             ob.hide_render = not vis
+        for part in st.get("oculta", ()):                 # reemplazada por una pincelada en este cuadro
+            limb = rigs[name]["parts"].get(part)
+            if limb:
+                limb.hide_render = True
         t_now = (scn.frame_current - 1) / data["fps"]
         for objs, t0, t1 in HELD.get(name, []):
             show = vis and t0 <= t_now <= t1

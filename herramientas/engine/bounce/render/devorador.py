@@ -9,7 +9,7 @@ from mathutils import Matrix, Vector
 
 GLB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "creatures", "devorador.glb")
 H = 10.0
-POSES = ("quieto", "idle", "camina", "rugido", "golpe", "comer", "caido", "llorar", "feliz")
+POSES = ("quieto", "idle", "camina", "rugido", "golpe", "comer", "caido", "llorar", "feliz", "aturdido", "derribo")
 _n = lambda a, b: ["Bone.%03d" % i for i in range(a, b + 1)]
 GRUPOS = dict(lomo=["Bone_01", "Bone.001", "Bone.002"], cuello=_n(3, 4), cabeza=_n(5, 5), mandibula=_n(6, 7), cola1=_n(13, 17), cola2=_n(18, 22), cola3=_n(23, 27),
               brazoR=_n(30, 31), codoR=_n(44, 45), manoR=_n(47, 48), brazoL=_n(34, 35), codoL=_n(37, 38), manoL=_n(40, 41),
@@ -42,7 +42,7 @@ def _fuego(m):
         nt.links.remove(l)
 
 
-def _pose(p, t):
+def _pose(p, t, T0=0.5):
     s, c = math.sin, math.cos
     r = s(t * 2.0)
     q = dict(lomo=(1.5 * r, 0, 0), cuello=(-2 * r, 0, 3 * s(t * 0.8)), cabeza=(2 * r, 0, 0), mandibula=(3 * r, 0, 0),
@@ -64,6 +64,18 @@ def _pose(p, t):
         a = min(1, u / 0.4) if u < 0.42 else max(0, 1 - (u - 0.42) / 0.13)
         g = 0 if u < 0.42 else min(1, (u - 0.42) / 0.13) if u < 0.9 else max(0, 1 - (u - 0.9) / 0.6)
         q.update(_g=(20 * a - 5 * g, 0, 0), brazoR=(62 * a + 16 * g, -14 * a, 0), codoR=(34 * a, 0, 0), manoR=(24 * a - 10 * g, 0, 0), cuello=(8 * a - 8 * g, 0, 10 * a), mandibula=(-12 * max(a, g), 0, 0), lomo=(0, 0, -8 * a + 8 * g), cola1=(-20 * a, 0, 0))
+    elif p == "aturdido":                                        # recibe una piña cada 3 cuadros
+        f = int(t * 24 + 0.01)
+        d, k = (1 if (f // 3) % 2 else -1), (0.4, 1.0, 0.7)[f % 3]
+        q.update(cuello=(-4 + 2.5 * k, 0, 7 * d * k), cabeza=(-3 + 4 * k, 10 * d * k, 6 * d * k), mandibula=(6 - 12 * k, 0, 0), _g=(-2 + 1.2 * k, 0, 0), _y=-0.12 * k)
+    elif p == "derribo":                                         # golpe final en t0 ("derribo:0.5"): vuela hacia atrás y cae
+        u = max(0.0, t - T0)
+        if u <= 0:
+            q.update(cuello=(-4 + 2 * s(t * 30), 0, 5 * s(t * 22)), mandibula=(8, 0, 0))
+        else:
+            v, w = 1 - (1 - min(1, u / 0.55)) ** 3, min(1, max(0, (u - 0.5) / 0.3))
+            q.update(_g=(34 * v * (1 - w) - 9 * w, 0, 0), _y=-6.5 * min(1, u / 0.8) ** 0.6, _z=2.2 * s(math.pi * min(1, u / 0.72)) - 2.0 * w, cuello=(24 * v * (1 - w) - 6 * w, 0, 16 * v), cabeza=(16 * v * (1 - w) - 6 * w, 14 * v, 10 * v), mandibula=(-14 * v + 26 * w, 0, 0),
+                     brazoR=(50 * v - 12 * w, -20 * v, 0), brazoL=(50 * v - 12 * w, 20 * v, 0), codoR=(28 * v, 0, 0), codoL=(28 * v, 0, 0), piernaR=(26 * w, 0, 0), piernaL=(26 * w, 0, 0), rodillaR=(-26 * w, 0, 0), rodillaL=(-26 * w, 0, 0), cola1=(-26 * v * (1 - w), 0, 0))
     elif p == "comer":
         q.update(_g=(30, 0, 0), cuello=(4 + 4 * s(t * 5), 0, 0), cabeza=(-6, 0, 0), mandibula=(-14 + 12 * s(t * 10), 0, 0), brazoR=(42, 10, 0), brazoL=(42, -10, 0), codoR=(30, 0, 0), codoL=(30, 0, 0), piernaR=(-28, 0, 0), piernaL=(-28, 0, 0), cola1=(-34, 0, 0))
     elif p in ("caido", "llorar"):                               # echado como un perro, con la cabeza baja
@@ -77,6 +89,7 @@ def _pose(p, t):
 
 def build(k, opts):
     pose = next((o for o in opts if o in POSES), "idle")
+    T0 = next((float(o) for o in opts if o.replace(".", "", 1).isdigit()), 0.5)
     sc = bpy.context.scene
     antes, f0 = set(bpy.data.objects), sc.frame_current
     acc = set(bpy.data.actions)
@@ -149,14 +162,14 @@ def build(k, opts):
     pb = ao.pose.bones
     for b in pb:
         b.rotation_mode = "XYZ"
-    for f in range(1, 262, 1 if pose in ("rugido", "golpe", "feliz") else 2):
-        q = _pose(pose, (f - 1) / 24)
+    for f in range(1, 262, 1 if pose in ("rugido", "golpe", "feliz", "aturdido", "derribo") else 2):
+        q = _pose(pose, (f - 1) / 24, T0)
         for g, bs in GRUPOS.items():
             for n in bs:
                 pb[n].rotation_euler = [math.radians(a) / len(bs) for a in q.get(g, (0, 0, 0))]
                 pb[n].keyframe_insert("rotation_euler", frame=f)
         piv.rotation_euler = [math.radians(a) for a in q.get("_g", (0, 0, 0))]
-        piv.location.z = cad.z + q.get("_z", 0)
+        piv.location.z, piv.location.y = cad.z + q.get("_z", 0), cad.y + q.get("_y", 0)
         piv.keyframe_insert("rotation_euler", frame=f)
         piv.keyframe_insert("location", frame=f)
         if pose == "quieto":

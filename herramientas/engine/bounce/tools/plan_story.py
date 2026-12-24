@@ -565,6 +565,10 @@ def build_beat(plan, i):
                         px, py = qx, qy
                     tt += 0.3
                 S.effect(t + 0.1, "sfx", name="whoosh", gain=0.35)
+        elif verb in ("corre", "salta", "rafaga", "remate", "cae"):       # pelea estilo anime (moves/pelea.py)
+            import pelea as PL
+            kw = {k: v for k, v in d.items() if k not in ("who", "do", "at")}
+            getattr(PL, verb)(S, a, t, **kw)
         elif verb == "fall":
             fall_now(S, a, t, face=d.get("face", "love"), direction=d.get("direction", 1))
             S.effect(t, "sfx", name="thud", gain=d.get("gain", 0.8))

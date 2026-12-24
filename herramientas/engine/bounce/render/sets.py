@@ -1409,6 +1409,95 @@ def _ease_out(u):
     return 1 - (1 - u) ** 3
 
 
+def _pincelada(e, f0):
+    """Pinceladas de anime (moves/pelea.py): remolino, pina, estela, choque (estrella), onda. Hechas de tiras finas de largo
+    irregular, que juntas parecen un trazo de pincel seco."""
+    r = random.Random(e.get("seed", 0) * 7 + 3)
+    tipo, n, s = e["tipo"], e.get("frames", 1), e.get("s", 1.0)
+    bl, gr, am, na = (bpy.data.materials.get(q[0]) or emit_mat(*q) for q in (("pincel_b", "#f4f6fb", 1.0), ("pincel_g", "#9aa1b4", 1.0), ("pincel_a", "#ffd84a", 1.6), ("pincel_n", "#ff7a1a", 1.6)))
+    V, F, M = [], [], []
+
+    def tira(pts, anchos, m):                                 # cinta a lo largo de pts [(p, normal_ancho)]
+        i0 = len(V)
+        for (p, w), a in zip(pts, anchos):
+            V.extend([Vector(p) + Vector(w) * a / 2, Vector(p) - Vector(w) * a / 2])
+        for i in range(len(pts) - 1):
+            j = i0 + 2 * i
+            F.append((j, j + 1, j + 3, j + 2))
+            M.append(m)
+    if tipo == "remolino":                                    # anillos abiertos de la cintura al piso, más anchos abajo
+        for z, R, g, ang in ((3.75, 1.35, 1, 62), (3.05, 1.9, 0, 78), (1.75, 1.45, 0, 58), (1.05, 1.8, 0, 74), (0.12, 2.3, 0, 120)):
+            for lado in (0, 180):
+                base = r.uniform(-25, 25) + lado
+                for h in range(4 if z > 0.5 else 1):
+                    if z > 0.5 and h in (0, 3) and r.random() < 0.3:
+                        continue
+                    a0, a1 = base - ang / 2 + r.uniform(-26, 26), base + ang / 2 + r.uniform(-26, 26)
+                    zz, N = z + (h - 1.5) * 0.14, 14
+                    pts = []
+                    for i in range(N + 1):
+                        a = math.radians(a0 + (a1 - a0) * i / N)
+                        rr = R * (1 + 0.05 * h)
+                        pts.append(((rr * math.cos(a), rr * math.sin(a) * 0.9 - (3.0 - zz) * 0.18 + 0.2, zz + 0.10 * math.sin(a * 2)), (0, 0, 1)))
+                    tira(pts, [(0.165 if z > 0.5 else 0.09) * math.sin(math.pi * (0.06 + 0.88 * i / N)) ** 0.5 for i in range(N + 1)], 1 if g else 0)
+    elif tipo == "pina":                                      # brazo hecho pincelada: del hombro al puño (hacia +y)
+        x0 = e.get("lado", 1) * 0.55
+        for cap in range(2):                                  # una capa parada y una acostada: se ve de cualquier lado
+            for h in range(9):
+                o = (h - 4) * 0.115 * s
+                y0, y1 = 0.7 + r.uniform(0, 0.9) * s, (2.4 + r.uniform(0, 1.0)) * s + 0.4
+                ym = y0 + (y1 - y0) * 0.28
+                c = (lambda y: ((x0, y, o), (0, 0, 1))) if cap == 0 else (lambda y: ((x0 + o, y, 0), (1, 0, 0)))
+                tira([c(y0), c(ym)], [0.05 * s, 0.135 * s], 1)
+                tira([c(ym), c((ym + y1) / 2), c(y1)], [0.135 * s, 0.14 * s, 0.03 * s], 0)
+    elif tipo == "estela":
+        for h in range(7):
+            x, z, L = r.uniform(-1.1, 1.1), r.uniform(-1.8, 1.6), r.uniform(1.6, 3.6)
+            for w in ((0, 0, 1), (1, 0, 0)):
+                tira([((x, -0.8, z), w), ((x, -0.8 - L * 0.4, z), w), ((x, -0.8 - L, z), w)], [0.03, 0.11, 0.01], 0)
+    elif tipo == "choque":                                    # estallido de puntas, plano mirando a la cámara (+z local)
+        for m, R in ((3, 1.0), (2, 0.72), (0, 0.42)):
+            c, P, i0 = 11, [], len(V)
+            V.append(Vector((0, 0, 0.02 * (3 - m))))
+            for i in range(c * 2):
+                a, q = math.pi * i / c, R * s * (r.uniform(0.85, 1.35) if i % 2 == 0 else 0.42)
+                V.append(Vector((q * math.cos(a), q * math.sin(a), 0.02 * (3 - m) + 0.05 * (1 - R))))
+            for i in range(c * 2):
+                F.append((i0, i0 + 1 + i, i0 + 1 + (i + 1) % (c * 2)))
+                M.append(m)
+    elif tipo == "onda":                                      # anillo de aire que se abre, perpendicular al golpe
+        N = 64
+        for i in range(N):
+            a, b = 2 * math.pi * i / N, 2 * math.pi * (i + 1) / N
+            if r.random() < 0.16:
+                continue
+            j = len(V)
+            for q in (a, b):
+                k = 1 - 0.07 * r.uniform(0.6, 1.6)
+                V.extend([Vector((math.cos(q), 0, math.sin(q))), Vector((math.cos(q) * k, 0.02, math.sin(q) * k))])
+            F.append((j, j + 1, j + 3, j + 2))
+            M.append(0)
+    me = bpy.data.meshes.new("pincel")
+    me.from_pydata(V, [], F)
+    for m in (bl, gr, am, na):
+        me.materials.append(m)
+    me.polygons.foreach_set("material_index", M)
+    ob = bpy.data.objects.new("pincel", me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.visible_shadow = False
+    ob.location = e["pos"]
+    if tipo == "choque":
+        _billboard(ob)
+    else:
+        ob.rotation_euler = (0, 0, math.radians(e.get("yaw", 0)))
+    _key_life(ob, f0, f0 + n - 1)
+    if tipo in ("onda", "choque"):
+        for f in range(f0, f0 + n):
+            u = (f - f0 + 1) / n
+            ob.scale = ((s * _ease_out(u),) * 3) if tipo == "onda" else ((0.75 + 0.35 * u,) * 3)
+            ob.keyframe_insert("scale", frame=f)
+
+
 def build_effects(data):
     fps = data["fps"]
     rng = random.Random(3)
@@ -1446,6 +1535,8 @@ def build_effects(data):
                     ob.scale = (s, s, s * 0.8)
                     ob.keyframe_insert("location", frame=f)
                     ob.keyframe_insert("scale", frame=f)
+        elif kind == "pincel":
+            _pincelada(e, f0)
         elif kind == "sparkle":
             n = e.get("n", 1)
             area = e.get("area", 0.0)
