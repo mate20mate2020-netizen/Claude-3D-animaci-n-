@@ -144,7 +144,7 @@ T.tiembla = [(0, 64, 0.05)]
 T = E["8"] = Tramo(40, RUINAS)
 p = T.act["pacu"] = Tr("pacu", x=0, y=4.0, yaw=180)
 p.k(0, dict(PUNOS, **{"head.nod": 24.0})).k(12, dict(PUNOS, **{"head.nod": 24.0})).k(18, dict(PUNOS, **{"head.nod": -4.0}), "back").k(39, dict(PUNOS, **{"head.nod": -5.0}), "lin")
-p.caras = [(0, "sad"), (15, "furious")]
+p.caras = [(0, "sad"), (15, "decidido")]
 T.e(0, "luz", pos=(3.5, -7, 8), color="#fff0e0", energia=1500, frames=900, radio=2)
 for i, (x, y, s) in enumerate(((-13, 48, 11), (12, 48, 12), (0, 50, 9), (-30, 50, 12), (30, 50, 12))):
     T.e(0, "llamas", pos=(x, y, 3), s=s * 1.6, ancho=s * 1.7, frames=42, seed=i + 13)
