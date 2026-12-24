@@ -84,6 +84,7 @@ class Tr:
 class Tramo:
     def __init__(self, n, fondo):
         self.n, self.set, self.act, self.cam, self.fx, self.tiembla, self.mira = n, fondo, {}, [], [], [], 0
+        self.props, self.look = [], None
 
     def c(self, f, pos, mira, fov=45, roll=0, ease="io", corte=False):
         self.cam.append((f, list(pos) + list(mira) + [fov, roll], ease, corte))
@@ -115,8 +116,8 @@ class Tramo:
         for f in range(self.n):
             cam, cut = self.camara(f, r)
             fr.append(dict(t=round(f / FPS, 5), actors={k: a.cuadro(f, cam["pos"], self.mira) for k, a in self.act.items()}, cam=cam, cut=cut))
-        return dict(name=nombre, fps=FPS, set=self.set, frames=fr, joint_order=anim.JOINT_ORDER, actors={k: a.avatar for k, a in self.act.items()},
-                    captions=[], effects=self.fx, props=[], events=[], held={})
+        return dict(**(dict(look=self.look) if self.look else {}), name=nombre, fps=FPS, set=self.set, frames=fr, joint_order=anim.JOINT_ORDER, actors={k: a.avatar for k, a in self.act.items()},
+                    captions=[], effects=self.fx, props=self.props, events=[], held={})
 
 
 def duo(T, px=1.7, rx=-1.7, **k):

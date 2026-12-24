@@ -9,7 +9,7 @@ from mathutils import Matrix, Vector
 
 GLB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "creatures", "devorador.glb")
 H = 10.0
-POSES = ("quieto", "idle", "camina", "rugido", "golpe", "comer", "caido", "llorar", "feliz", "aturdido", "derribo")
+POSES = ("quieto", "idle", "camina", "rugido", "golpe", "comer", "caido", "llorar", "feliz", "aturdido", "derribo", "muerde")
 _n = lambda a, b: ["Bone.%03d" % i for i in range(a, b + 1)]
 GRUPOS = dict(lomo=["Bone_01", "Bone.001", "Bone.002"], cuello=_n(3, 4), cabeza=_n(5, 5), mandibula=_n(6, 7), cola1=_n(13, 17), cola2=_n(18, 22), cola3=_n(23, 27),
               brazoR=_n(30, 31), codoR=_n(44, 45), manoR=_n(47, 48), brazoL=_n(34, 35), codoL=_n(37, 38), manoL=_n(40, 41),
@@ -76,6 +76,16 @@ def _pose(p, t, T0=0.5):
             v, w = 1 - (1 - min(1, u / 0.55)) ** 3, min(1, max(0, (u - 0.5) / 0.3))
             q.update(_g=(34 * v * (1 - w) - 9 * w, 0, 0), _y=-6.5 * min(1, u / 0.8) ** 0.6, _z=2.2 * s(math.pi * min(1, u / 0.72)) - 2.0 * w, cuello=(24 * v * (1 - w) - 6 * w, 0, 16 * v), cabeza=(16 * v * (1 - w) - 6 * w, 14 * v, 10 * v), mandibula=(-14 * v + 26 * w, 0, 0),
                      brazoR=(50 * v - 12 * w, -20 * v, 0), brazoL=(50 * v - 12 * w, 20 * v, 0), codoR=(28 * v, 0, 0), codoL=(28 * v, 0, 0), piernaR=(26 * w, 0, 0), piernaL=(26 * w, 0, 0), rodillaR=(-26 * w, 0, 0), rodillaL=(-26 * w, 0, 0), cola1=(-26 * v * (1 - w), 0, 0))
+    elif p == "muerde":                                          # se para con la boca abierta y se traga lo que tiene adelante en t0
+        a = min(1, max(0, (t - T0 + 0.75) / 0.5))
+        a = a * a * (3 - 2 * a) * (1 - min(1, max(0, (t - T0 + 0.13) / 0.13)))              # tomar impulso
+        m = min(1, max(0, (t - T0 + 0.13) / 0.13)) * (1 - min(1, max(0, (t - T0 - 0.35) / 0.6)))  # tarascón
+        ab = min(1, max(0, (t - T0 + 0.75) / 0.4)) * (1 - min(1, max(0, (t - T0) / 0.05)))
+        z = max(0.0, t - T0 - 0.2)
+        mas = -9 * abs(s(z * 11)) if 0 < z < 1.0 else 0                                        # mastica
+        tr = s(math.pi * min(1, max(0, (z - 0.9) / 0.5)))                                     # traga: cabeza arriba
+        q.update(_g=(34 * a - 7 * m, 0, 0), _y=-0.8 * a + 1.3 * m, cuello=(6 * a - 14 * m + 18 * tr, 0, 0), cabeza=(14 * a + 12 * tr, 0, 0), mandibula=(-34 * ab + mas, 0, 0),
+                 brazoR=(34 * a, -12 * a, 0), brazoL=(34 * a, 12 * a, 0), codoR=(24 * a, 0, 0), codoL=(24 * a, 0, 0), piernaR=(-20 * a, 0, 0), piernaL=(-20 * a, 0, 0), cola1=(-26 * a, 0, 0))
     elif p == "comer":
         q.update(_g=(30, 0, 0), cuello=(4 + 4 * s(t * 5), 0, 0), cabeza=(-6, 0, 0), mandibula=(-14 + 12 * s(t * 10), 0, 0), brazoR=(42, 10, 0), brazoL=(42, -10, 0), codoR=(30, 0, 0), codoL=(30, 0, 0), piernaR=(-28, 0, 0), piernaL=(-28, 0, 0), cola1=(-34, 0, 0))
     elif p in ("caido", "llorar"):                               # echado como un perro, con la cabeza baja
@@ -154,7 +164,7 @@ def build(k, opts):
             print("H", n, pa, [round(x, 2) for x in h])
         print("caja", [round(min(v.co[i] for v in me.vertices), 2) for i in range(3)], [round(max(v.co[i] for v in me.vertices), 2) for i in range(3)])
     lu = bpy.data.lights.new("devorador_luz", "POINT")
-    lu.energy, lu.color, lu.shadow_soft_size = 260, (1.0, 0.38, 0.10), 1.0
+    lu.energy, lu.color, lu.shadow_soft_size = 330, (1.0, 0.38, 0.10), 1.0
     lo_ = bpy.data.objects.new("devorador_luz", lu)
     sc.collection.objects.link(lo_)
     lo_.parent, lo_.parent_type, lo_.parent_bone = ao, "BONE", "Bone.006"
@@ -162,8 +172,8 @@ def build(k, opts):
     pb = ao.pose.bones
     for b in pb:
         b.rotation_mode = "XYZ"
-    for f in range(1, 262, 1 if pose in ("rugido", "golpe", "feliz", "aturdido", "derribo") else 2):
-        q = _pose(pose, (f - 1) / 24, T0)
+    for f in range(1, 262, 1 if pose in ("rugido", "golpe", "feliz", "aturdido", "derribo", "muerde") else 2):
+        q = _pose(pose, (f - 1) / 24 + (T0 if pose == "golpe" and len(opts) > 1 else 0.0), T0)
         for g, bs in GRUPOS.items():
             for n in bs:
                 pb[n].rotation_euler = [math.radians(a) / len(bs) for a in q.get(g, (0, 0, 0))]

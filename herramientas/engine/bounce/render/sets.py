@@ -134,6 +134,9 @@ LOOKS["pueblo_noche"] = dict(  # pueblito de noche: azul marino con estrellitas,
     sun=dict(energy=1.9, elev=50.0, az=35.0, color="#dbe5ff", angle=3.0),
     ambient=dict(color="#93a0d4", strength=0.6),
     sky_night=[(0.0, "#3a4f86"), (0.12, "#2a3d74"), (0.4, "#1a2a58"), (1.0, "#101b40")])
+LOOKS["pueblo_fuego"] = dict(LOOKS["pueblo_noche"], exposure=0.16, contrast=0.06,          # el pueblo en llamas: cielo rojo oscuro
+    haze=dict(color="#5a2018", start=45.0, scale=110.0, max=0.6), sun=dict(energy=1.5, elev=42.0, az=35.0, color="#ff9a6a", angle=3.0),
+    ambient=dict(color="#a86a78", strength=0.6), sky_night=[(0.0, "#a83a1c"), (0.12, "#6e2320"), (0.4, "#331526"), (1.0, "#150c1c")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",

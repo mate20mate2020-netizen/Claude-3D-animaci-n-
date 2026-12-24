@@ -348,6 +348,62 @@ def add(e, f0):
         for k in range(e.get("n", 7)):
             a = f0 + k * max(1, n // 10)
             _nubes([(r, pos, pos + Vector((r.uniform(-0.5, 0.5), r.uniform(-0.5, 0.5), r.uniform(2.4, 3.8) * s)), s * r.uniform(0.28, 0.5))], m, a, n * 2 // 3, 1.0, 0.95)
+    elif t == "llamas":                                       # fuego de dibujito que sigue prendido: cambia de forma cada 3 cuadros
+        w, picos = e.get("ancho", s), e.get("n", 9)
+        ms = [_mat("llama%d" % i, c, k, a) for i, (c, k, a) in enumerate((("#e8320c", 1.25, 0.92), ("#ff8a1e", 1.6, 1.0), ("#ffdc5a", 2.0, 1.0)))]
+        alt = [r.uniform(0.55, 1.0) for _ in range(picos)]
+        for c, f in enumerate(range(f0, f0 + n, 3)):
+            p = _pivote(pos)
+            g = min(1.0, 0.35 + c * 0.22)                              # crece al prenderse
+            for j, (kw, kh) in enumerate(((1.0, 1.0), (0.80, 0.66), (0.56, 0.36))):
+                V = [Vector((-w * kw / 2, -0.12 * s, 0.25 * j))]
+                for k in range(picos):
+                    u = (k + 0.5) / picos
+                    env = 0.35 + 0.65 * math.sin(math.pi * u)
+                    h = s * kh * env * alt[k] * r.uniform(0.75, 1.2) * g
+                    x, dx = (u - 0.5) * w * kw, w * kw / picos
+                    vaiven = 0.35 * dx * math.sin(c * 1.3 + k)
+                    V += [Vector((x - 0.36 * dx, 0.42 * h, 0.25 * j)), Vector((x + vaiven, h, 0.25 * j)), Vector((x + 0.26 * dx, 0.50 * h, 0.25 * j)), Vector((x + 0.5 * dx, 0.24 * h, 0.25 * j))]
+                V.append(Vector((w * kw / 2, -0.12 * s, 0.25 * j)))
+                ob = _ob(V, [tuple(range(len(V)))], [ms[j]], padre=p)
+                ob.visible_shadow = False
+                B._key_life(ob, f, min(f + 2, f0 + n))
+        hm = _mat("humo_negro", "#1b1418", 0.55, 0.62)                      # columna de humo
+        for k in range(e.get("humo", 0)):
+            per = 40
+            for a in range(f0 + k * per // 5 - per, f0 + n, per):
+                if a >= f0 - 20:
+                    _nubes([(r, pos + Vector((0, -1.5, s * 0.5)), pos + Vector((r.uniform(-0.3, 0.6) * s, -3, s * r.uniform(1.5, 2.2))), s * r.uniform(0.20, 0.34))], hm, a, per, 1.0, 0.6)
+        if e.get("luz", True):
+            _luz(pos + Vector((0, 0.8 * s, 0.5 * s)), "#ff7a2a", 45 * s * s, f0, n * 40, 0.4 * s)
+    elif t == "brasas":                                       # chispitas de fuego que suben flotando
+        m = _mat("brasa", "#ff9a3a", 4.0)
+        for _ in range(e.get("n", 40)):
+            bpy.ops.mesh.primitive_cube_add(size=1)
+            ob = bpy.context.object
+            ob.data.materials.append(m)
+            ob.visible_shadow = False
+            w = r.uniform(0.05, 0.13)
+            ob.scale = (w, w, w)
+            q, v, fa = pos + Vector((r.uniform(-1, 1) * s, r.uniform(-1, 1) * s * 0.7, 0)), r.uniform(2.5, 6), r.uniform(0, 14)
+            for f in range(f0, f0 + n + 1, 2):
+                x = (f - f0) / 24
+                ob.location = q + Vector((math.sin(x * 2 + fa) * 0.8, 0, (fa + v * x) % 14))
+                ob.keyframe_insert("location", frame=f)
+            B._key_life(ob, f0, f0 + n)
+    elif t == "letrero":                                      # el año en números gigantes de luz; puntos = [(cuadro, x, y, z, escala), ...]
+        import sets_school
+        piv = bpy.data.objects.new("letrero", None)
+        bpy.context.scene.collection.objects.link(piv)
+        for off, sz, c, em, ex in ((0.0, 1.0, "#ffd23f", 2.6, 0.16), (-0.25, 1.0, "#b45309", 0.7, 0.30)):
+            ob = sets_school.text(e["texto"], (0, off * s * 0.3, 0), s, c, extrude=ex * s * 0.5, emit=em)
+            ob.parent = piv
+            ob.visible_shadow = False
+            B._key_life(ob, f0, f0 + n)
+        for f, x, y, z, k in e["puntos"]:
+            piv.location, piv.scale = (x, y, z), (k, k, k)
+            piv.keyframe_insert("location", frame=f0 + f)
+            piv.keyframe_insert("scale", frame=f0 + f)
     elif t == "luz":
         _luz(pos, e.get("color", "#ffffff"), e.get("energia", 800), f0, n, e.get("radio", 0.6))
     elif t == "piedras":                                      # el piso salta en pedazos, con peso
