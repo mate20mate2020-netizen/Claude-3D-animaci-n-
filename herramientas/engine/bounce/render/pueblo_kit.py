@@ -127,8 +127,15 @@ class Kit:
 
     def siding(self, c):
         if c not in self.m:
-            self.m[c] = tablas(c)
+            import realista
+            self.m[c] = realista.pbr("painted_brick", c, 8.0, self.hollin)
         return self.m[c]
+
+    hollin = 0.0
+
+    def teja(self, c):
+        import realista
+        return realista.pbr("clay_roof_tiles_02", c, 7.0, self.hollin)
 
     def color(self, c):
         k = "c" + c
@@ -141,7 +148,7 @@ class Kit:
         B, cs, sn = self.B, math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
         T = lambda p: (x + p[0] * cs - p[1] * sn, y + p[0] * sn + p[1] * cs, p[2])
         bx = lambda p, s, m: B.box(T(p), s, m, yaw)
-        wall, roof = self.siding(c), self.color(techo)
+        wall, roof = self.siding(c), self.teja(techo)
         bx((0, 0, h / 2 + 0.3), (w, d, h), wall)
         bx((0, 0, 0.4), (w + 0.5, d + 0.5, 0.8), self.base)
         for a in (-1, 1):

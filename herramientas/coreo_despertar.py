@@ -3,7 +3,8 @@ Uso (desde town-story-engine): python3 ../herramientas/coreo_despertar.py <carpe
 import sys
 _sal = sys.argv[1]; sys.argv = [sys.argv[0], "/tmp"]
 from coreo_especial5 import *  # noqa: F401,F403
-from coreo_especial5 import AGACHADO, CARGA, GANCHO, HUECO, LADRILLO, MANO_PISO, PARADO, PATADA, PINA_D, PINA_I, PUNOS, RELLENO, Tr, Tramo, diablo, incendio, json, math, meme, os, pose, random
+from coreo_pelea import mano  # noqa: E402
+from coreo_especial5 import VOLANDO, bestia, AGACHADO, CARGA, GANCHO, HUECO, LADRILLO, MANO_PISO, PARADO, PATADA, PINA_D, PINA_I, PUNOS, RELLENO, Tr, Tramo, diablo, incendio, json, math, meme, os, pose, random
 
 E = {}
 IRIS = dict(arcoiris=True, aros=("#ffffff", "#ffd23f", "#ff5cb8"), rayo="#ffffff")
@@ -71,40 +72,91 @@ T.e(1, "suelo", pos=(0, 8, 0), s=9, frames=12); T.e(12, "suelo", pos=(0, 8, 0), 
 T.c(0, (0, 19, 1.0), (0, 8, 5.0), 52, 6).c(7, (1.5, 34, 2.4), (0, 8, 7.2), 52, -3, "out").c(40, (-5.0, 29, 1.6), (0, 8, 6.4), 50, 3, "lin").c(71, (-1.0, 22.0, 1.0), (0, 8, 5.2), 48, -4, "io")
 T.tiembla = [(0, 16, 0.9), (16, 30, 0.12)]
 
-# ---------------------------------------------------------------- 55: los monstruitos se le vienen encima: mano a mano a toda velocidad
-T = E["55"] = Tramo(66, HUECO); incendio(T, 0); RELLENO(T, 0, 26, 2000); RELLENO(T, -8, 22, 1400)
-p = T.act["pacu"] = Tr("pacu", x=8.5, y=8, yaw=90)
-GOLPE = [(14, 3.4, 0, PINA_D), (24, -0.6, 0, PINA_I), (34, -4.2, 0, PATADA)]
-p.k(0, AGACHADO).k(9, AGACHADO)
-xa = 8.5
-for f, x, z, q in GOLPE:
-    p.k(f - 3, dict(CARGA if q is not PINA_I else dict(PINA_I, **{"torso.twist": 40.0}), **{"torso.pitch": 24.0}), "lin", x=xa).k(f, q, "in", x=x + 2.7, z=z).k(f + 4, q, "out", x=x + 2.3); xa = x + 2.3
-p.k(41, AGACHADO, "io", x=-1.6).k(46, GANCHO, "in", x=-1.6, z=2.6).k(52, GANCHO, "out", z=4.6).k(65, GANCHO, "lin", z=4.4); p.caras = [(0, "furious")]
-r = random.Random(4)
-GIG = 1.8
-for i, (f, x, s) in enumerate(((14, 3.4, 1.3), (24, -0.6, 1.5), (34, -4.2, 1.3), (46, -3.6, GIG))):      # cada uno espera, recibe y sale volando
-    v = (-0.55, 0.05, 0.62) if i < 2 else (-0.75, -0.3, 0.40) if i == 2 else (-0.16, -0.1, 0.80)
-    path = []
-    for g in range(0, 67):
-        if g < f:
-            u = ((g + 3 * i) % 8) / 8; q = max(0, 1 - g / 12) if i < 3 else 0
-            path.append((g / 24, x - 5 * q, 8 - (0.4 if i < 3 else 0), -58 + 8 * math.sin(g), 3.2 * u * (1 - u), 8 * math.sin(g * 0.8), s))
-        else:
-            d = max(0, g - f - 2)
-            path.append((g / 24, x + v[0] * d * 1.6 + (0.18 * (-1) ** g if g < f + 2 else 0), 8 + v[1] * d * 3, -58 + 40 * d, max(0, v[2] * d * 1.6 - 0.012 * d * d), 50 * d, s))
-    T.props.append(dict(kind="lib", prop="diablito", pos=[x, 8, 0], scale=s, vis=[(0, True)], path=path))
-    z = 2.0 * s
-    T.e(f, "esfera", pos=(x + 0.7, 9.2, z), s=1.5 + 0.35 * i, frames=6, seed=i, rayos=5); T.e(f, "onda", pos=(x, 9, z), yaw=0, seed=5 + i, frames=9, s=5 + i)
-    T.e(f, "chispas", pos=(x, 9, z), s=1.6, frames=6, n=16, seed=i); T.e(f, "piedras", pos=(x, 8, 0), s=1.0, frames=20, n=14, fuerza=9, seed=20 + i, cols=LADRILLO)
-    T.e(f - 3, "lineas", pos=(x, 8, 2), seed=i, frames=3, n=14)
-for i in range(7): diablo(T, -11 + 3.6 * i, r.uniform(-7, -2), r, 0, r.uniform(0.9, 1.4))
-N = [[p.cuadro(f)["loc"][0], 8, max(0.0, p.en(f)["root.z"])] for f in range(0, 67)]
-T.e(0, "aura_viva", camino=N, pos=(0, 8, 0), s=0.72, frames=66, seed=4, luz=900, n=24, piso=False, **IRIS)
-for j, c in enumerate(("#ff2d55", "#ff9500", "#ffe600", "#34e36a", "#22d3ff", "#c44dff")):              # estela arcoíris que deja al pasar
-    T.e(9, "cinta", puntos=[(q[0], 7.7, q[2] + 1.0 + 0.72 * j) for q in N[9:56]], color=c, ancho=0.40, seed=j)
-T.e(46, "crater", pos=(-2.6, 8, 0), s=2.0, frames=20, seed=9, cols=LADRILLO); T.e(46, "corona", pos=(-2.6, 8, 0), s=3.4, frames=11); T.e(46, "losas", pos=(-2.6, 8, 0), s=0.8, frames=20, cuantas=16, seed=6)
-T.c(0, (7.6, 25, 1.4), (6.6, 8, 4.0), 48, -6).c(10, (6.4, 26, 1.4), (5.2, 8, 4.0), 48, -6, "lin").c(14, (4.6, 24, 1.6), (4.6, 8, 4.0), 50, 6, "out").c(24, (1.0, 24, 1.6), (0.7, 8, 4.0), 50, -6, "io").c(34, (-2.2, 24, 1.4), (-2.6, 8, 4.0), 50, 7, "io").c(42, (-1.8, 25, 1.0), (-2.4, 8, 4.2), 50, 0, "io").c(50, (-1.4, 28, 0.8), (-2.4, 8, 7.4), 54, -8, "out").c(65, (-1.0, 29, 0.8), (-2.6, 8, 8.2), 54, -5, "lin")
-T.tiembla = [(14, 6, 0.35), (24, 6, 0.4), (34, 6, 0.4), (46, 14, 0.85)]
+# ================================================================ la pelea es contra LA BESTIA
+BX, BY = 0, -30
+CAB = (0.0, -17.0, 13.0)                                                # cara de la bestia
+SIETE = ("#ff2d55", "#ff9500", "#ffe600", "#34e36a", "#22d3ff", "#3b6bff", "#c44dff")
+
+
+def estela_iris(T, f0, P, ancho=0.42, alto=0.62):
+    """Estela de siete colores que sigue los puntos P (uno por cuadro)."""
+    for j, c in enumerate(SIETE):
+        T.e(f0, "cinta", puntos=[(q[0], q[1] - 0.4, q[2] + 1.0 + alto * j) for q in P], color=c, ancho=ancho, seed=j)
+
+
+def luces_bestia(T, e=9000):
+    T.e(0, "luz", pos=(9, -4, 14), color="#ffd9c0", energia=e, frames=900, radio=4); T.e(0, "luz", pos=(-12, -8, 22), color="#ff8ad8", energia=e * 0.7, frames=900, radio=4)
+
+
+# ---------------------------------------------------------------- 55: la bestia le tira un zarpazo; Pacu ya no está ahí
+T = E["55"] = Tramo(46, HUECO); incendio(T, 0); RELLENO(T, 0, 26, 1300); luces_bestia(T)
+bestia(T, "golpe:0.0", BX, BY)
+p = T.act["pacu"] = Tr("pacu", x=0, y=2, yaw=180)
+p.k(0, PUNOS).k(8, PUNOS).k(11, dict(AGACHADO), "io").k(16, GANCHO, "out", z=15, x=7.5).k(45, GANCHO, "lin", z=24, x=10); p.caras = [(0, "decidido")]
+N = [[p.cuadro(f)["loc"][0], 2, max(0.0, p.en(f)["root.z"])] for f in range(0, 47)]
+T.e(0, "aura_viva", camino=N, pos=(0, 0, 0), s=0.8, frames=46, seed=4, luz=900, n=26, piso=False, **IRIS)
+estela_iris(T, 10, N[10:34], 0.5)
+T.e(13, "crater", pos=(0, 0, 0), s=3.6, frames=32, seed=9, cols=LADRILLO); T.e(13, "corona", pos=(0, 0, 0), s=6.5, frames=12); T.e(13, "piedras", pos=(0, 0, 0), s=2.2, frames=30, n=34, fuerza=16, seed=8, cols=LADRILLO)
+T.e(13, "losas", pos=(0, 0, 0), s=1.0, frames=32, cuantas=26, seed=6); T.e(14, "suelo", pos=(0, 0, 0), s=9, frames=11)
+T.c(0, (2.5, 25, 1.4), (0, -10, 9.5), 56, -5).c(12, (2.0, 24, 1.3), (0, -10, 9.5), 56, -5, "lin").c(20, (0, 27, 1.6), (1.0, -10, 11.5), 58, 5, "out").c(45, (-1.5, 26, 1.6), (1.0, -10, 12.0), 58, 2, "lin")
+T.tiembla = [(13, 16, 1.0)]
+
+# ---------------------------------------------------------------- 56: ráfaga en la cara, de un lado al otro, tan rápido que solo se ve la estela
+T = E["56"] = Tramo(45, HUECO); incendio(T, 0); luces_bestia(T)
+bestia(T, "aturdido", BX, BY)
+p = T.act["pacu"] = Tr("pacu", x=9, y=CAB[1] + 3, z=CAB[2] - 1, yaw=90); p.last["g"] = 0.0
+r = random.Random(12)
+p.k(0, CARGA)
+GOL = list(range(4, 43, 6))
+for i, f in enumerate(GOL):                                             # entra por un lado, pega y sale por el otro
+    d = 1 if i % 2 == 0 else -1; h = CAB[2] - 2.4 + r.uniform(-1.8, 2.2)
+    p.k(f, (PINA_D, PINA_I, PATADA, GANCHO)[i % 4], "in", x=3.4 * d, z=h, yaw=90 * d).k(f + 2, (PINA_D, PINA_I, PATADA, GANCHO)[i % 4], "lin", x=2.8 * d)
+    p.k(f + 4, VOLANDO, "lin", x=-9.5 * d, z=h + r.uniform(-1, 3), yaw=90 * d)
+    q = (1.6 * d, CAB[1] + 3.0, h + 3.2)
+    T.e(f, "esfera", pos=q, s=2.2 + 0.25 * i, frames=5, seed=i, rayos=5); T.e(f, "onda", pos=q, yaw=0, seed=5 + i, frames=8, s=6 + 0.6 * i); T.e(f, "chispas", pos=q, s=2.4, frames=5, n=14, seed=i)
+    T.e(f, "luz", pos=(q[0], q[1] + 5, q[2]), color=SIETE[i % 7], energia=6000, frames=5, radio=1)
+p.caras = [(0, "furious")]
+N = [[p.en(f)["root.x"], CAB[1] + 3, p.en(f)["root.z"]] for f in range(0, 46)]
+T.e(0, "aura_viva", camino=N, pos=(0, 0, 0), s=0.62, frames=45, seed=4, luz=500, n=8, piso=False, **IRIS)
+estela_iris(T, 0, N, 0.5, 0.66)
+T.c(0, (1.5, 11, 8.0), (0, CAB[1], CAB[2]), 52, -5).c(22, (-2.5, 9, 7.0), (0, CAB[1], CAB[2]), 52, 6, "io").c(44, (1.5, 7, 6.0), (0, CAB[1], CAB[2]), 52, -7, "io")
+T.tiembla = [(f, 5, 0.38 + 0.04 * i) for i, f in enumerate(GOL)]
+
+# ---------------------------------------------------------------- 57: arriba de todo, carga el puño con los siete colores
+T = E["57"] = Tramo(30, HUECO)
+p = T.act["pacu"] = Tr("pacu", x=0, y=8, z=40, yaw=28); p.last["g"] = 0.0
+p.k(0, dict(CARGA, **{"torso.pitch": -14.0})).k(12, dict(CARGA, **{"torso.twist": -64.0, "torso.pitch": -18.0}), "io").k(29, dict(CARGA, **{"torso.twist": -68.0, "torso.pitch": -20.0}), "lin", z=40.6); p.caras = [(0, "furious")]
+T.e(0, "aura_viva", pos=(0, 8, 40), s=0.95, frames=30, seed=4, luz=1500, n=50, piso=False, **IRIS)
+PU = mano(p, 20, "Right Arm")
+for i in range(14):
+    a, f = i * 2.4, i % 10; P = [(PU[0] + math.cos(a + 5 * u) * 5.5 * (1 - u), PU[1] + 0.6, PU[2] + math.sin(a + 5 * u) * 5.5 * (1 - u)) for u in [k / 9 for k in range(10)]]
+    T.e(f, "cinta", puntos=P, color=SIETE[i % 7], ancho=0.30, seed=i)
+for f in range(8, 30, 5): T.e(f, "esfera", pos=(PU[0], PU[1] + 0.5, PU[2]), s=0.7 + 0.05 * f, frames=5, seed=f, rayos=5)
+T.e(0, "luz", pos=(2, 17, 44), color="#fff0e0", energia=900, frames=900, radio=2)
+T.c(0, (3.0, 22, 41.5), (0, 8, 43.4), 50, 8).c(29, (1.6, 18, 41.8), (-0.4, 8, 43.8), 48, -6, "io")
+T.tiembla = [(8, 60, 0.12)]
+
+# ---------------------------------------------------------------- 58: el golpe final: la bestia sale volando para atrás
+T = E["58"] = Tramo(66, HUECO); incendio(T, 0); RELLENO(T, 0, 26, 1300); luces_bestia(T)
+bestia(T, "derribo:0.3333", BX, BY)
+p = T.act["pacu"] = Tr("pacu", x=6, y=6, z=30, yaw=180); p.last["g"] = 0.0
+F = 8
+p.k(0, CARGA).k(F, PINA_D, "in", x=0.8, z=CAB[2] - 3.5, yaw=180); p.keys[-1][1]["root.y"] = CAB[1] + 3.4; p.last["y"] = CAB[1] + 3.4
+p.k(F + 6, PINA_D, "lin").k(F + 16, VOLANDO, "out", z=CAB[2] + 1); p.keys[-1][1]["root.y"] = -6; p.last["y"] = -6
+p.k(F + 30, MANO_PISO, "in", z=0, x=0.8); p.keys[-1][1]["root.y"] = 4; p.last["y"] = 4
+p.k(F + 40, MANO_PISO).k(F + 48, PUNOS, "back").k(65, PUNOS)
+for q in p.keys[-3:]: q[1]["g"] = 1.0
+p.caras = [(0, "furious"), (F + 40, "decidido")]
+N = [[p.en(f)["root.x"], p.en(f)["root.y"], max(0.0, p.en(f)["root.z"])] for f in range(0, 67)]
+T.e(0, "aura_viva", camino=N, pos=(0, 0, 0), s=0.85, frames=66, seed=4, luz=900, n=26, piso=False, **IRIS)
+estela_iris(T, 0, N[:F + 1], 0.6)
+q = (0.4, CAB[1] + 2.4, CAB[2])
+T.e(F, "esfera", pos=q, s=6.5, frames=12, seed=4, rayos=5); T.e(F, "onda", pos=q, yaw=0, seed=8, frames=14, s=18); T.e(F + 3, "onda", pos=q, yaw=0, seed=9, frames=14, s=26); T.e(F, "chispas", pos=q, s=6, frames=10, n=40, seed=2)
+T.e(F, "luz", pos=(q[0], q[1] + 8, q[2]), color="#ffffff", energia=30000, frames=14, radio=3)
+T.e(F + 1, "corona", pos=(0, CAB[1], 0), s=13, frames=14); T.e(F + 1, "losas", pos=(0, CAB[1] + 4, 0), s=1.6, frames=56, cuantas=34, seed=11)
+T.e(F + 19, "piedras", pos=(0, BY - 14, 0), s=4.5, frames=34, n=40, fuerza=18, seed=6, cols=LADRILLO); T.e(F + 19, "corona", pos=(0, BY - 12, 0), s=17, frames=14); T.e(F + 38, "crater", pos=(0.8, 4, 0), s=1.8, frames=20, seed=3, cols=LADRILLO)
+T.c(0, (4.5, 21, 4.0), (0, CAB[1], CAB[2]), 54, 7).c(F, (3.0, 14, 5.0), (0, CAB[1], CAB[2]), 52, 7, "in").c(F + 10, (2.0, 27, 2.6), (0, CAB[1], 11), 58, -6, "out").c(F + 36, (1.5, 29, 1.8), (0.4, -4, 6.6), 56, -2, "io").c(65, (1.0, 25, 1.6), (0.6, 0, 5.6), 54, 0, "lin")
+T.tiembla = [(F, 18, 1.3), (F + 19, 14, 0.8), (F + 30, 8, 0.4)]
 
 if __name__ == "__main__":
     for k, t in E.items():

@@ -548,6 +548,15 @@ def _add(e, f0):
         for k in range(e.get("n", 7)):
             a = f0 + k * max(1, n // 10)
             _nubes([(r, pos, pos + Vector((r.uniform(-0.5, 0.5), r.uniform(-0.5, 0.5), r.uniform(2.4, 3.8) * s)), s * r.uniform(0.28, 0.5))], m, a, n * 2 // 3, 1.0, 0.95)
+    elif t == "derrumbe":                                     # casa real que se rompe (simulada antes con herramientas/simula_casa.py)
+        import realista
+        realista.derrumbe(e["archivo"], pos, e.get("yaw", 0.0), *e.get("cols", ("#f4c08a", "#a03c32")), hollin=e.get("hollin", 0.35), f0=f0, fijo=e.get("fijo"), espejo=e.get("espejo", False))
+    elif t == "polvo_real":
+        import realista
+        realista.polvo(e, r, pos, f0, n, _pivote, B._key_life)
+    elif t == "llamas" and not e.get("dibujo"):
+        import realista
+        realista.fuego(e, r, pos, f0, n, _pivote, B._key_life)
     elif t == "llamas":                                       # fuego de dibujito que sigue prendido: cambia de forma cada 3 cuadros
         w, picos = e.get("ancho", s), e.get("n", 9)
         ms = [_mat("llama%d" % i, c, k, a) for i, (c, k, a) in enumerate((("#e8320c", 1.25, 0.92), ("#ff8a1e", 1.6, 1.0), ("#ffdc5a", 2.0, 1.0)))]

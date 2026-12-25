@@ -2,6 +2,7 @@
 import random
 
 import pueblo_kit as PK
+import realista
 from sets import emit_mat
 
 
@@ -11,25 +12,32 @@ def _negro(c, u=0.62):
 
 
 class Ruina(PK.Kit):
+    hollin = 0.55
+    _i = 0
+
     def __init__(self, night):
         super().__init__(night)
         self.glass = emit_mat("p_vidrio_f", "#ff6a1c", 2.2)
         self.r = random.Random(4)
 
     def escombros(self, x, y, w, d, h, cols, n=46):
+        return realista.derrumbe("monton", (x, y, 0), self.r.choice((0, 90, 180)), "#d8d2c4", "#c9764a", 0.4, fijo=0, escala=max(0.7, w / 9))
         for i in range(n):
             u = self.r.random() ** 0.7
             a, b = x + self.r.uniform(-w, w) * 0.5 * (1.15 - u * 0.5), y + self.r.uniform(-d, d) * 0.5
             s = (self.r.uniform(0.8, 4.6), self.r.uniform(0.4, 1.4), self.r.uniform(0.4, 2.2))
-            self.B.box((a, b, u * h), s, self.color(_negro(self.r.choice(cols), self.r.uniform(0.25, 0.7))), yaw=self.r.uniform(0, 180))
+            self.B.box((a, b, u * h), s, realista.pbr("red_brick_03", None, 3.0, 0.4, brillo=1.4) if i % 3 else realista.pbr("concrete_debris", None, 5.0, 0.4), yaw=self.r.uniform(0, 180))
 
     def casa(self, x, y, w, d, h, c, techo, yaw=0.0, frente="alero", puerta=0.0):
         if (x, y) == (25, -31) and not getattr(PK, "CASA_SANA", False):                                  # a esta le pega el zarpazo
-            return self.escombros(x, y, w + 4, d + 4, 5.5, (c, techo, "#6b4227"), 70)
-        super().casa(x, y, w, d, h, _negro(c), _negro(techo, 0.75), yaw=yaw, frente=frente, puerta=puerta)
+            return realista.derrumbe("ruina_3", (x, y, 0), yaw, c, techo, 0.6, fijo=0, ventana="#ff6a1c", fuerza=1.2)
+        if y < 40 and abs(x) < 50 and (x, y) != (25, -31):          # las que se ven de cerca: rotas de verdad
+            Ruina._i += 1
+            return realista.derrumbe("ruina_%d" % (1 + Ruina._i % 2), (x, y, 0), yaw, c, techo, 0.6, fijo=0, ventana="#ff6a1c", fuerza=1.2)
+        super().casa(x, y, w, d, h, c, techo, yaw=yaw, frente=frente, puerta=puerta)
 
     def municipalidad(self, x, y):
-        self.escombros(x, y - 4, 34, 18, 5.0, ("#f4efe2", "#e8a06c", "#e6dcc6"), 90)
+        realista.derrumbe("ruina_muni", (x, y - 5, 0), 0, "#efe6d2", "#c9764a", 0.5, fijo=0, ventana="#ff6a1c", fuerza=1.2)
 
     def fuente(self, x, y, s=1.0):
         self.escombros(x, y, 7, 5, 1.2, ("#cdced2", "#a9aab0"), 16)
