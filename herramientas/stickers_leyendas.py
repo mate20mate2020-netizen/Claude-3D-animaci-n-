@@ -59,7 +59,7 @@ for i in range(26):
     cuer.paste(cuerpo, B0); man.paste(mano, B0); bt.paste(bate, (P[0] - 45, P[1] - 295)); bt = giro(bt, ang, P)
     for w in (cuer, bt, man): li.alpha_composite(giro(w, cu, pie))
     if bonk > 0:
-        o = Image.new("RGBA", li.size); d = ImageDraw.Draw(o); e = 1.25 if i == 12 else 1.0; C = (235, 330)
+        o = Image.new("RGBA", li.size); d = ImageDraw.Draw(o); e = 1.25 if i == 12 else 1.0; C = (345, 250)
         pt = [(C[0] + e * R * 1.25 * math.cos(g), C[1] + e * R * 0.8 * math.sin(g)) for g, R in ((math.pi * n / 11, 175 if n % 2 else 118) for n in range(22))]
         d.polygon(pt, fill="#ffd21f", outline="#1b1208", width=9); d.text(C, "¡BONK!", font=F.font_variant(size=int(88 * e)) if False else F, fill="#d3121f", stroke_width=9, stroke_fill="white", anchor="mm") if e else None
         o = o.rotate(9, Image.BICUBIC, center=C); o.putalpha(o.getchannel("A").point(lambda v: int(v * bonk))); li.alpha_composite(o)
