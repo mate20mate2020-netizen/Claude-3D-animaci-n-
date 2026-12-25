@@ -4,8 +4,8 @@ import os
 from concurrent.futures import ProcessPoolExecutor
 from vineta import vineta
 aca = os.path.dirname(os.path.abspath(__file__))
-src = open(os.path.join(aca, "armar_especial2.py"), encoding="utf8").read()
-exec(src.split("TRAMOS = [")[0])
+acto2 = open(os.path.join(aca, "armar_especial2.py"), encoding="utf8").read()
+exec(acto2.split('\nTRAMOS = ["9"')[0])
 if __name__ == "__main__":
     base, sfx, out = sys.argv[1:4]
     os.makedirs(base + "/18/f", exist_ok=True)
@@ -18,7 +18,7 @@ if __name__ == "__main__":
     CENTRO = {"17": (0.5, 0.5), "19": (0.5, 0.5)}
     FX = {("17", 73): (["blanco"], 1), ("18", 103): (["blanco", "blanco"], 2), ("19", 0): (["blanco", "geo", "blanco"], 3), ("19", 1): (None, 3)}
     GOLPES = {"19": (0,)}
-    amb = src.split("def ambiente")[1].split("exec(medio)")[0]
+    amb = acto2.split('\ndef ambiente')[1].split('\nexec(medio)')[0]
     exec("def ambiente2" + amb)
     def ambiente(im, t, f):
         if t == "18": return im
