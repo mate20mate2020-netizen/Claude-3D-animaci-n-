@@ -1009,6 +1009,153 @@ def pelo_diez(k):
         k.box((0.46, 0.34, 0.30), (-0.42 + i * 0.28, 0.60, 1.16 + 0.03 * i), c, rot=(0, 24, 0), bevel=0.1)
 
 
+# ---- memes "leyenda" (cuerpos en herramientas/make_leyendas.py). En "Head" la base es el mentón; en "Torso", la cintura; en un brazo, la mano. Frente = +y
+def cabeza_palo(k):
+    """Tronco alto con ojos saltones, nariz y boca (Tung Tung hecho a la manera del pueblo)."""
+    m, o, l = "#b9814a", "#8a5a2c", "#d6a468"
+    k.cyl(0.80, 2.5, (0, 0, 1.15), m, sides=28, rough=0.8, bevel=0.1)
+    k.sphere(0.80, (0, 0, 2.40), m, scale=(1, 1, 0.42), rough=0.8)
+    for z in (0.02, 0.62, 2.32):
+        k.torus(0.80, 0.03, (0, 0, z), o, rough=0.9)
+    for i in range(9):
+        a = math.radians(115 + i * 38)
+        k.box((0.05, 0.05, 1.7), (0.785 * math.cos(a), 0.785 * math.sin(a), 1.25), o, rot=(0, 0, math.degrees(a)), bevel=0.01)
+    for s in (-1, 1):
+        k.ball(0.27, (s * 0.30, 0.66, 1.72), "#ffffff", rough=0.2)
+        k.ball(0.13, (s * 0.29, 0.86, 1.72), "#141414", rough=0.15)
+        k.box((0.46, 0.12, 0.10), (s * 0.32, 0.78, 2.08), o, rot=(0, s * -14, 0), bevel=0.03)
+    k.box((0.20, 0.42, 0.44), (0, 0.88, 1.34), l, rot=(-10, 0, 0), bevel=0.08)
+    k.box((0.72, 0.10, 0.20), (0, 0.76, 0.86), "#3a1c10", bevel=0.05)
+    k.box((0.60, 0.06, 0.07), (0, 0.81, 0.92), "#fff6e0", bevel=0.01)
+
+
+def bate_palo(k):
+    k.cyl(0.13, 1.5, (0, 0.55, 0.10), "#8a5a2c", rot=(-90, 0, 0), rough=0.8)
+    k.cyl(0.17, 1.9, (0, 2.10, 0.10), "#a26c38", rot=(-90, 0, 0), r2=0.32, rough=0.8, bevel=0.05)
+
+
+def bate(k):
+    k.cyl(0.10, 1.4, (0, 0.55, 0.10), "#e2b77a", rot=(-90, 0, 0), rough=0.4)
+    k.cyl(0.14, 1.9, (0, 2.10, 0.10), "#f0c88a", rot=(-90, 0, 0), r2=0.27, rough=0.4, bevel=0.05)
+    k.cyl(0.17, 0.12, (0, -0.16, 0.10), "#c98f4d", rot=(-90, 0, 0))
+
+
+def cabeza_giga(k):
+    """Mandíbula cuadrada enorme, barba corta y pelo peinado para atrás, todo en gris."""
+    p, b, n = "#b9b9bb", "#6d6d72", "#1d1d20"
+    k.box((1.28, 1.20, 1.10), (0, 0, 0.72), p, bevel=0.10)
+    k.box((1.60, 1.24, 0.60), (0, 0.06, 0.12), "#a6a6aa", bevel=0.14)                       # mandíbula de ladrillo, con sombra de barba
+    k.box((0.84, 0.26, 0.40), (0, 0.66, -0.06), "#b4b4b8", bevel=0.10)
+    k.box((0.05, 0.05, 0.22), (0, 0.79, -0.06), b, bevel=0.01)
+    k.box((0.62, 0.08, 0.10), (0, 0.67, 0.30), "#3c3c42", rot=(0, 7, 0), bevel=0.02)
+    k.box((0.24, 0.30, 0.40), (0, 0.66, 0.66), "#c6c6c8", bevel=0.05)
+    for s in (-1, 1):
+        k.box((0.34, 0.08, 0.09), (s * 0.32, 0.61, 0.82), "#f4f4f4", bevel=0.01)
+        k.box((0.12, 0.10, 0.09), (s * 0.30, 0.62, 0.82), "#111113", bevel=0.01)
+        k.box((0.50, 0.20, 0.12), (s * 0.34, 0.62, 0.97), n, rot=(0, s * -9, 0), bevel=0.03)
+        k.box((0.30, 0.22, 0.16), (s * 0.52, 0.52, 0.48), "#cacacc", rot=(0, s * 24, 0), bevel=0.05)
+        k.box((0.10, 0.75, 0.62), (s * 0.66, -0.12, 0.84), n, bevel=0.04)
+    k.box((1.36, 1.34, 0.36), (0, -0.06, 1.38), n, bevel=0.14)
+    for i in range(6):
+        k.box((0.22, 1.20, 0.18), (-0.55 + 0.22 * i, 0.02, 1.58 + 0.03 * (i % 2)), "#2b2b30", rot=(9, 0, 0), bevel=0.06)
+    k.box((1.34, 0.36, 0.9), (0, -0.52, 0.86), n, bevel=0.1)
+
+
+def musculos(k):
+    p = "#bfbfc1"
+    for s in (-1, 1):
+        k.box((0.98, 0.42, 0.74), (s * 0.51, 0.52, 1.50), p, bevel=0.16)
+        k.box((0.66, 0.80, 0.42), (s * 0.62, 0, 2.02), p, rot=(0, s * 16, 0), bevel=0.15)
+        k.box((0.42, 0.86, 1.10), (s * 0.98, -0.12, 1.26), "#adadb0", rot=(0, s * 12, 0), bevel=0.14)
+
+
+def biceps(k):
+    p = "#bfbfc1"
+    k.sphere(0.80, (0, 0, 1.62), p, scale=(0.92, 0.86, 0.74))
+    k.sphere(0.66, (0, 0.14, 1.05), p, scale=(0.94, 0.98, 0.86))
+    k.sphere(0.60, (0, 0, 0.45), "#b4b4b7", scale=(0.98, 0.98, 0.80))
+
+
+def _ojitos(k, x, z, y=0.36, r=0.19, dx=0.24):
+    for s in (-1, 1):
+        k.ball(r, (x + s * dx, y, z), "#ffffff", rough=0.2)
+        k.ball(r * 0.52, (x + s * dx, y + r * 0.72, z), "#141414", rough=0.15)
+
+
+def cabeza_6(k):
+    """El 6 del "67": número gordo con ojitos (la cabeza del muñeco es diminuta y queda adentro)."""
+    c = "#2f80ff"
+    k.torus(0.72, 0.34, (0, 0, 0.98), c, rot=(90, 0, 0), seg=48, ring=16, rough=0.3)
+    for i in range(22):                                          # el rabito: sube por la izquierda de quien mira y termina arriba a la derecha
+        u = i / 21
+        k.ball(0.34, (0.72 - 1.25 * u ** 2.2, 0, 1.0 + 1.75 * math.sin(u * math.pi / 2)), c, rough=0.3)
+    _ojitos(k, 0.10, 1.74, 0.36, 0.22, 0.26)
+    k.box((0.50, 0.10, 0.11), (0, 0.36, 0.30), "#10264f", bevel=0.03)
+
+
+def cabeza_7(k):
+    """El 7 del "67"."""
+    c = "#ff8a1f"
+    k.box((2.10, 0.68, 0.66), (0, 0, 2.55), c, bevel=0.2, rough=0.3)
+    k.box((0.70, 0.66, 2.75), (-0.22, 0, 1.36), c, rot=(0, -23, 0), bevel=0.2, rough=0.3)
+    _ojitos(k, 0.10, 2.60, 0.38, 0.22, 0.28)
+    k.box((0.36, 0.10, 0.11), (-0.42, 0.36, 1.90), "#5a2a05", bevel=0.03)
+
+
+def gorra_dictador(k):
+    """Gorra militar, anteojos de aviador y charreteras: el futbolista dictador (inventado)."""
+    v, o, n = "#4d5b31", "#ffcf3f", "#15151a"
+    k.cyl(0.70, 0.34, (0, 0, 1.16), n, sides=32, bevel=0.04)
+    k.cyl(0.72, 0.42, (0, 0.03, 1.50), v, r2=1.02, sides=32, rot=(6, 0, 0), bevel=0.05)
+    k.cyl(1.02, 0.12, (0, 0.03, 1.75), v, sides=32, rot=(6, 0, 0), bevel=0.05)
+    k.torus(0.71, 0.05, (0, 0, 1.30), o, emit=0.15)
+    k.box((1.06, 0.62, 0.09), (0, 0.78, 1.02), n, rot=(-16, 0, 0), rough=0.15, bevel=0.04)
+    k.ball(0.20, (0, 0.88, 1.52), "#f8f8f8", rough=0.3)
+    for a in (0, 72, 144, 216, 288):
+        k.ball(0.055, (0.12 * math.cos(math.radians(a + 90)), 1.06, 1.52 + 0.12 * math.sin(math.radians(a + 90))), n)
+    k.box((1.24, 0.06, 0.05), (0, 0.64, 0.86), o)
+    for s in (-1, 1):
+        k.sphere(0.27, (s * 0.30, 0.66, 0.72), "#0c0c10", scale=(1, 0.32, 0.84), rough=0.08)
+        k.box((0.05, 0.7, 0.05), (s * 0.64, 0.30, 0.86), o)
+    k.box((0.40, 0.05, 0.07), (0, 0.63, 0.28), "#3a1c14", rot=(0, 7, 0), bevel=0.02)
+
+
+def medallas(k):
+    o = "#ffcf3f"
+    for s in (-1, 1):
+        k.box((0.72, 1.12, 0.16), (s * 1.12, 0, 2.06), o, bevel=0.05, emit=0.1)
+        for i in range(6):
+            k.box((0.09, 0.09, 0.30), (s * 1.46, -0.46 + i * 0.184, 1.90), "#e8b020", bevel=0.02)
+    for i in range(3):
+        for j in range(2):
+            x, z = 0.34 + i * 0.27, 1.62 - j * 0.46
+            k.box((0.18, 0.06, 0.16), (x, 0.53, z), ("#c1121f", "#1d4ed8", "#ffffff")[(i + j) % 3], bevel=0.01)
+            k.cyl(0.11, 0.06, (x, 0.55, z - 0.17), o, rot=(90, 0, 0), emit=0.15)
+
+
+def cabeza_cheems(k):
+    """Shiba con cara de pícaro."""
+    c, w, n = "#dfa45c", "#f7e6c8", "#1a1412"
+    k.sphere(0.92, (0, 0, 0.86), c, scale=(1.05, 0.95, 0.96), rough=0.8)
+    for s in (-1, 1):
+        k.sphere(0.50, (s * 0.42, 0.50, 0.58), w, scale=(1, 0.8, 0.86), rough=0.8)
+        k.cyl(0.36, 0.72, (s * 0.58, -0.02, 1.76), c, r2=0.04, sides=4, rot=(0, s * 14, 45), rough=0.8, bevel=0.03)
+        k.cyl(0.21, 0.44, (s * 0.57, 0.17, 1.70), "#f2b8a0", r2=0.03, sides=4, rot=(-8, s * 14, 45), rough=0.8, bevel=0.02)
+        k.sphere(0.17, (s * 0.36, 0.80, 1.06), "#ffffff", scale=(1.15, 0.5, 0.72), rough=0.2)
+        k.ball(0.10, (s * 0.36 + 0.07, 0.86, 1.05), n, rough=0.1)
+        k.box((0.42, 0.16, 0.13), (s * 0.36, 0.80, 1.20), c, rot=(-20, s * 6, 0), bevel=0.05, rough=0.8)
+        k.sphere(0.13, (s * 0.30, 0.72, 1.42), w, scale=(1.2, 0.5, 0.7), rough=0.8)
+    k.sphere(0.40, (0, 0.86, 0.66), w, scale=(1, 0.95, 0.72), rough=0.8)
+    k.sphere(0.14, (0, 1.24, 0.80), n, scale=(1.2, 0.8, 0.8), rough=0.15)
+    k.box((0.44, 0.06, 0.06), (0.06, 1.16, 0.52), n, rot=(0, -12, 0), bevel=0.02)
+
+
+def cola_cheems(k):
+    for i in range(8):
+        a = math.radians(-60 + i * 38)
+        k.ball(0.27 - 0.012 * i, (0, -0.85 - 0.34 * math.cos(a), 0.75 + 0.34 * math.sin(a)), "#dfa45c" if i < 6 else "#f7e6c8", rough=0.8)
+
+
 def poste(k):
     k.cyl(0.28, 8.4, (0, 0, 4.2), "#374151", sides=20)
     k.cyl(0.5, 0.5, (0, 0, 0.25), "#1f2937", sides=20)
@@ -1190,7 +1337,8 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
     "sillon_doble banquito bisturi pozo_pared luz_rayo gorro bufanda bota abrigo manga papel_carta helado marco_ventana "
-    "ventana_abierta regalos mesa_alcalde basketball gorro_huss reloj_torre reloj_torre_antes campana_torre poste mesa_rota portal_azul portal_dorado pelo_siete pelo_diez").split()}
+    "ventana_abierta regalos mesa_alcalde basketball gorro_huss reloj_torre reloj_torre_antes campana_torre poste mesa_rota portal_azul portal_dorado pelo_siete pelo_diez "
+    "cabeza_palo bate_palo bate cabeza_giga musculos biceps cabeza_6 cabeza_7 gorra_dictador medallas cabeza_cheems cola_cheems").split()}
 
 
 def meme(k, name):
