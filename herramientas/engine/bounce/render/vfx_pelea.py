@@ -433,7 +433,7 @@ def add(e, f0):
         alt = [r.uniform(0.55, 1.0) for _ in range(picos)]
         for c, f in enumerate(range(f0, f0 + n, 3)):
             p = _pivote(pos)
-            g = min(1.0, 0.35 + c * 0.22)                              # crece al prenderse
+            g = 1.0 if e.get("ya") else min(1.0, 0.35 + c * 0.22)                              # crece al prenderse
             for j, (kw, kh) in enumerate(((1.0, 1.0), (0.80, 0.66), (0.56, 0.36))):
                 V = [Vector((-w * kw / 2, -0.12 * s, 0.25 * j))]
                 for k in range(picos):
