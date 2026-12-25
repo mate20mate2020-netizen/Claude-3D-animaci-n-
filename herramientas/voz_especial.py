@@ -9,8 +9,9 @@ import post
 voz, wj, out, *ESC = sys.argv[1:]
 SR, FPS = 48000, 24
 # escena, segundo dentro de la escena, desde, hasta (en el mp3), velocidad, quién, texto (una palabra por palabra del mp3)
-F = [(1, 0.02, 0.0, 0.74, 1.2, "pueblo", "Cinco"), (1, 0.60, 1.06, 1.62, 1.0, "pueblo", "Cuatro"), (1, 1.18, 1.92, 2.43, 1.0, "pueblo", "Tres"), (1, 1.77, 2.75, 3.32, 1.0, "pueblo", "Dos"),
-     (1, 7.60, 3.57, 4.00, 1.0, "pacu", ""), (1, 8.0, 4.24, 6.27, 1.0, "pacu", "¿Se comió el Año Nuevo?"), (1, 9.95, 6.86, 9.90, 1.08, "pacu", "Y el reloj se quedó trabado a las 11:59"),
+F = [(0, 0.33, 0.0, 2.87, 1.0, "pacu", "En este pueblo celebramos el Año Nuevo", 3),
+     (1, 0.02, 0.0, 0.74, 1.2, "pueblo", "Cinco"), (1, 0.60, 1.06, 1.62, 1.0, "pueblo", "Cuatro"), (1, 1.18, 1.92, 2.43, 1.0, "pueblo", "Tres"), (1, 1.77, 2.75, 3.32, 1.0, "pueblo", "Dos"),
+     (1, 7.60, 3.57, 4.00, 1.0, "pacu", ""), (1, 8.0, 4.24, 6.27, 1.0, "pacu", "¿Se comió el Año Nuevo?"), (1, 10.05, 6.86, 9.90, 1.08, "pacu", "Y el reloj se quedó trabado a las 11:59"),
      (1, 17.9, 10.27, 12.17, 1.0, "pacu", "Devolvé el Año Nuevo"),
      (2, 0.08, 12.49, 15.57, 1.1, "bestia", "Comandante tráeme a Pacu"), (2, 5.0, 16.15, 17.92, 1.0, "pacu", "Y este tomate quién es"), (2, 8.33, 18.47, 19.71, 1.0, "pacu", ""),
      (2, 9.42, 20.22, 22.55, 1.15, "vecino", "Por fin una noche tranquila"), (2, 13.5, 22.91, 24.70, 1.0, "vecino", "Mi casa no"),
@@ -46,10 +47,12 @@ for p in ESC:
     a = leer(p); m = round(n / FPS * SR); efectos.append(np.pad(a[:m], (0, max(0, m - len(a))))); ini.append(ini[-1] + n / FPS)
 fx = np.concatenate(efectos); N = len(fx); habla, baja = np.zeros(N + SR * 3), np.zeros(N + SR * 3)
 W = json.load(open(wj)); caps = []
-W2 = json.load(open(wj.replace("w.json", "w2.json"))); DE = {}
+DE = {}; CERO = os.path.basename(ESC[0]).startswith("0")                # si la primera escena es 0.mp4 (la apertura), todo corre un lugar
 for e, s, a, b, v, q, txt, *dos in F:
+    if e == 0 and not CERO: continue
+    e += CERO
     if e > len(ESC): continue
-    vz, WW = (voz.replace("voz.mp3", "voz2.mp3"), W2) if dos else (voz, W)
+    vz, WW = (voz.replace("voz.mp3", f"voz{dos[0]}.mp3"), json.load(open(wj.replace("w.json", f"w{dos[0]}.json")))) if dos else (voz, W)
     if isinstance(s, str):
         if e not in DE: DE[e] = json.load(open(ESC[e - 1] + ".json"))
         s = DE[e][s.split(":")[0]] + float(s.split(":")[1])
