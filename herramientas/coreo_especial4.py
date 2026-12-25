@@ -142,7 +142,7 @@ for i, (cx, cz, f) in enumerate(((0, 6.5, 0), (-3.4, 12, 7), (3.4, 9.5, 14), (-2
 # ---------------------------------------------------------------- 24: el golpe final, en cámara lenta
 T = E["24"] = mudar("g", "arena_negra", 0)
 T.fx = [e for e in T.fx if e["tipo"] != "cinta"]
-sigue(T, T.act["pacu"], 0, 37, s=0.62, seed=2, luz=500)
+sigue(T, T.act["pacu"], 0, 34, s=0.62, seed=2, luz=500)
 T.act["pacu"].caras = [(0, "decidido")]
 
 # ---------------------------------------------------------------- 25: el vecino terminó de arreglar su casa...
