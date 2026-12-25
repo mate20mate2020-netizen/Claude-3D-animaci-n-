@@ -584,6 +584,9 @@ for i, fr in enumerate(frames):
             j.rotation_mode = JOINT_ORDER.get(part, "XYZ")
             j.rotation_euler = e
             j.keyframe_insert("rotation_euler", frame=f)
+            if part in st.get("escala", ()):              # parte que se infla (cabeza gigante): crece desde su articulación
+                j.scale = (st["escala"][part],) * 3
+                j.keyframe_insert("scale", frame=f)
 if dof_log:
     print("DOF (frame, framed h, px, f-stop):", dof_log[:: max(1, len(dof_log) // 8)])
 

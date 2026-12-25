@@ -1393,13 +1393,20 @@ def diablito_alado(k):
     diablito(k, True)
 
 
+def globos_abuela(k):
+    """Manojo de globos con hilos: la abuela sube flotando."""
+    for i, (x, y, z, c) in enumerate(((-1.5, 0, 6.6, "#ef4444"), (1.4, 0.1, 6.9, "#3b82f6"), (0, -0.5, 8.3, "#facc15"), (-0.9, 0.5, 9.4, "#22c55e"), (1.2, -0.3, 9.6, "#f472b6"))):
+        k.sphere(1.15, (x, y, z), c, scale=(1, 1, 1.18), rough=0.25)
+        k.cyl(0.03, z - 1.0, (x * 0.5, y * 0.5, (z - 1.0) / 2 + 0.6), "#f8fafc")
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
-    "mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
+    "globos_abuela mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
     "sillon_doble banquito bisturi pozo_pared luz_rayo gorro bufanda bota abrigo manga papel_carta helado marco_ventana "
     "ventana_abierta regalos mesa_alcalde basketball gorro_huss reloj_torre reloj_torre_antes campana_torre poste mesa_rota portal_azul portal_dorado pelo_siete pelo_diez "
     "cabeza_palo bate_palo bate cabeza_giga musculos biceps cabeza_6 cabeza_7 gorra_dictador medallas cabeza_cheems cola_cheems diablito diablito_alado").split()}
@@ -1484,3 +1491,4 @@ def build(name, parent=None):
     if parent is not None:
         k.root.parent = parent
     return k.root
+

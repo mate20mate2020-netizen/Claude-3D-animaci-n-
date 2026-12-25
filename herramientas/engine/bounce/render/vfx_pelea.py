@@ -354,6 +354,12 @@ def _bloques_casa(e, r, pos):
         z = h * 0.40 * (1 - abs(v) / (d / 2))
         for lado in (-1, 1):
             out.append((pos + Vector((lado * (w / 2 - 0.2), v, h + z / 2)), (0.4, b, max(0.3, z)), P, 0.0))
+    if e.get("linda"):                                         # puerta y ventanas de verdad en el frente (+y)
+        BL, PU, V = B.mat("rbl", "#f8fafc", 0.6), B.mat("rpu", "#6b3a22", 0.7), B.mat("rvi", "#4f8fdc", 0.25)
+        out = [x for x in out if x[2] is not L] + [(q, t, P, i_) for q, t, m, i_ in out if m is L]
+        y = d / 2 + 0.05
+        for x, z, a_, b_, m in [(0, 3.2, 3.6, 6.4, BL), (0, 3.0, 2.8, 5.8, PU)] + [(sx * w * 0.32, 5.6, *t, m) for sx in (-1, 1) for t, m in (((3.6, 3.8), BL), ((2.9, 3.1), V))]:
+            out.append((pos + Vector((x, y + (0.12 if m in (PU, V) else 0), z)), (a_, 0.3, b_), m, 0.0))
     for _ in range(16):                                        # muebles y vigas: lo de adentro
         out.append((pos + Vector((r.uniform(-0.35, 0.35) * w, r.uniform(-0.35, 0.35) * d, r.uniform(0.5, h * 0.8))), (r.uniform(0.4, 2.6), r.uniform(0.4, 1.2), r.uniform(0.3, 1.0)), I, 0.0))
     return out
