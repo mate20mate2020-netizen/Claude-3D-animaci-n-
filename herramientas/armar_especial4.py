@@ -20,7 +20,9 @@ exec("def ambiente2" + acto2.split("\ndef ambiente")[1].split("\nexec(medio)")[0
 
 
 def ambiente(im, t, f):
-    if t == "24": return im
+    if t == "24":
+        if f < 38: return im
+        a = np.asarray(im).copy(); a[a.max(2) < 82] = 0; return Image.fromarray(a)                         # silueta: sin el resplandor de alrededor
     im = ambiente2(im, t, f)
     if t == "26":
         a = np.asarray(im).astype(float) / 255; g = f + Z
