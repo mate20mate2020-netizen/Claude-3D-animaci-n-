@@ -1,5 +1,6 @@
 """Efectos de pelea estilo anime: esfera de energía, rayo, chispas, humo en remolino, onda en el piso, líneas de velocidad, kunái.
 Los llama sets.build_effects con kind="vfx". Todo se hace por código."""
+import colorsys
 import math
 import random
 
@@ -9,6 +10,10 @@ from mathutils import Vector
 import sets as B
 
 _M = {}
+
+
+ARCOIRIS = ("#ff2d55", "#ff9500", "#ffe600", "#34e36a", "#22d3ff", "#3b6bff", "#c44dff")
+COLOR_SOLO = {"diez": ("#74c0fc", "#ffffff", "#ffd25a"), "siete": ("#e5162a", "#19b45a", "#ffd23f"), "pueblo": ("#ffe07a", "#ffffff", "#ffb3c7")}
 
 
 def _mat(n, c, s, a=1.0):
@@ -212,7 +217,7 @@ def _luz(pos, col, energia, f0, n, radio=1.0):
         d.keyframe_insert("energy", frame=f)
 
 
-def _mat_aura(nombre, semilla, colores, frente, f0, n):
+def _mat_aura(nombre, semilla, colores, frente, f0, n, arcoiris=False):
     """Energía que fluye hacia arriba, dibujada con ruido animado sobre un plano de x en [-1, 1], y en [0, 1]."""
     m = bpy.data.materials.new(nombre)
     m.use_nodes = True
@@ -284,7 +289,15 @@ def _mat_aura(nombre, semilla, colores, frente, f0, n):
     if frente:                                                # capa de adelante: solo unas lenguas finitas sobre las piernas y los costados
         al = M("MULTIPLY", M("MULTIPLY", R(n2, 0.02, 0.16), R(I, 0.0, 0.10)), M("MULTIPLY", M("MULTIPLY", R(y, 0.04, 0.16), M("SUBTRACT", 1.0, R(y, 0.16, 0.36))), 0.42))
     em, tr, mx, out = (N.new("ShaderNode" + k) for k in ("Emission", "BsdfTransparent", "MixShader", "OutputMaterial"))
-    L.new(cr.outputs[0], em.inputs[0])
+    if arcoiris:                                              # el color da la vuelta entera al arcoíris y corre hacia arriba; el centro queda blanco
+        hs = N.new("ShaderNodeCombineColor")
+        hs.mode = "HSV"
+        L.new(M("FRACT", M("ADD", M("SUBTRACT", M("ADD", M("MULTIPLY", y, 1.15), M("MULTIPLY", x2, 0.42)), M("MULTIPLY", t, 0.85)), 20.0)), hs.inputs[0])
+        L.new(M("SUBTRACT", 0.95, M("MULTIPLY", R(I, 0.62, 1.05), 0.80)), hs.inputs[1])
+        hs.inputs[2].default_value = 1.0
+        L.new(hs.outputs[0], em.inputs[0])
+    else:
+        L.new(cr.outputs[0], em.inputs[0])
     L.new(M("ADD", 0.95, M("MULTIPLY", R(I, 0.3, 1.0), 0.45)), em.inputs[1])
     for a, b in ((al, mx.inputs[0]), (tr.outputs[0], mx.inputs[1]), (em.outputs[0], mx.inputs[2]), (mx.outputs[0], out.inputs[0])):
         L.new(a, b)
@@ -683,7 +696,7 @@ def _add(e, f0):
         for frente in (0, 1):
             V, F = [(-1, 0, 0), (1, 0, 0), (1, 1, 0), (-1, 1, 0)], [(0, 1, 2, 3)]
             p = _pivote(pos + Vector((0, 0, 3.0 * s)))
-            ob = _ob(V, F, [_mat_aura("aura_viva%d" % frente, 3.0 + 20 * frente + e.get("seed", 0), (cols[0], cols[1], cols[1], cols[2]) if frente else cols, frente, f0, n)], padre=p)
+            ob = _ob(V, F, [_mat_aura("aura_viva%d" % frente, 3.0 + 20 * frente + e.get("seed", 0), (cols[0], cols[1], cols[1], cols[2]) if frente else cols, frente, f0, n, e.get("arcoiris", False))], padre=p)
             ob.location = (0, -3.5 * s, (2.0 if frente else -1.9) * s)
             claves = [(g0, 1.30, 0.80), (g0 + 1, 1.25, 1.40), (g0 + 3, 1.12, 1.30), (g0 + 8, 1.0, 1.0)]
             claves = ([(f0, 0.45, 0.05), (g0 - 1, 0.70, 0.42)] if previa else []) + claves + [(f, 1 + 0.03 * math.sin(f), 1 + 0.05 * math.sin(f * 1.7)) for f in range(g0 + 11, f0 + n + 1, 3)]
@@ -701,8 +714,12 @@ def _add(e, f0):
                 u = 0 if f < f0 else 0.12 * (f - f0 + 1) / max(1, previa) if f < g0 else (1.9 if f < g0 + 3 else 1.0 + 0.18 * math.sin(f * 2.3))
                 d.energy = e.get("luz", 1500) * k * u * s * s
                 d.keyframe_insert("energy", frame=f)
+                if e.get("arcoiris"):
+                    d.color = colorsys.hsv_to_rgb((f / 24 * 0.85 + 0.33 * (dx > 0) + 0.6 * (dx == 0)) % 1, 0.75, 1)
+                    d.keyframe_insert("color", frame=f)
         c_ray = e.get("rayo", "#9fe8ff")
         ray, bl = _mat("aura_rayo" + c_ray, c_ray, 3.2), _mat("aura_rayo_b", "#ffffff", 4.0)
+        IRIS = [_mat("iris" + c, c, 2.6) for c in ARCOIRIS] if e.get("arcoiris") else []
         for f in range(g0, f0 + n, 2):                               # rayitos que saltan por el cuerpo
             for _ in range(3 if f < g0 + 6 else r.choice((1, 2, 2))):
                 p = _pivote(pos + Vector((0, 0, 3.0 * s)))
@@ -724,7 +741,7 @@ def _add(e, f0):
             a, R0, fa, vel = r.uniform(0, 6.283), s * r.uniform(1.8, 5.0), r.uniform(0, 1), r.uniform(9, 17)
             bpy.ops.mesh.primitive_cube_add(size=1)
             ob = bpy.context.object
-            ob.data.materials.append(r.choice((ray, ray, bl)))
+            ob.data.materials.append(r.choice(IRIS or (ray, ray, bl)))
             ob.visible_shadow = False
             w = s * r.uniform(0.025, 0.055)
             ob.scale = (w, w, w * r.uniform(5, 12))
@@ -792,6 +809,49 @@ def _add(e, f0):
                 ob.keyframe_insert("scale", frame=f)
             B._key_life(ob, a, b)
         _luz(pos + Vector((0, 0, 0.5 * s)), "#ff4fae", 500 * s * s, f0, n * 2, 0.3 * s)
+    elif t == "esencia":                                      # un meme se deshace en cubitos de sus colores y todo vuela en remolino hasta "hasta"
+        import os
+        import numpy as np
+        d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "memes", "vid", e["meme"])
+        if e["meme"] in COLOR_SOLO:
+            A, W = None, 0.5
+        else:
+            im = bpy.data.images.load(os.path.join(d, "%04d.png" % (1 + e.get("cuadro", 0) % len(os.listdir(d)))), check_existing=False)
+            W, H = im.size
+            A = np.array(im.pixels[:], np.float32).reshape(H, W, 4)
+            ys, xs = np.nonzero(A[..., 3] > 0.6)
+        hasta, tarda, N = Vector(e["hasta"]), e.get("tarda", 26), e.get("n", 150)
+        me0 = {}
+        for i in range(N):
+            if A is None:
+                u, v, col = r.uniform(-0.25, 0.25), r.random(), r.choice(COLOR_SOLO[e["meme"]])
+            else:
+                k = r.randrange(len(xs))
+                u, v = (xs[k] / W - 0.5) * W / H, ys[k] / H
+                c = A[ys[k], xs[k], :3]
+                col = "#%02x%02x%02x" % tuple(int(round(float(q) * 5) * 51) for q in c)          # pocos colores distintos
+            if col not in me0:
+                me = bpy.data.meshes.new("esencia")
+                me.from_pydata([(a, b, c) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)], [], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+                me.materials.append(_mat("esencia" + col, col, 1.5))
+                me0[col] = me
+            ob = bpy.data.objects.new("esencia", me0[col])
+            bpy.context.scene.collection.objects.link(ob)
+            ob.visible_shadow = False
+            P = pos + Vector((-u * s, 0.15, v * s))                                       # la carta mira a +y: su izquierda es +x
+            ini = f0 + int((1 - v) * n + r.uniform(0, 4))                                  # se deshace de arriba para abajo
+            T, g, giro = int(tarda * r.uniform(0.8, 1.25)), s * r.uniform(0.009, 0.022), r.uniform(0, 6.28)
+            R0, sube = r.uniform(0.6, 2.4), r.uniform(2.0, 6.5)
+            for j in range(0, T + 1, 2):
+                q = j / T
+                w = q * q * (3 - 2 * q)
+                a = giro + q * 9
+                ob.location = P.lerp(hasta, w) + Vector((math.cos(a) * R0, math.sin(a) * R0 * 0.6, math.sin(a) * R0)) * math.sin(math.pi * q) + Vector((0, 0, sube * math.sin(math.pi * q)))
+                ob.rotation_euler = (a, a * 1.3, 0)
+                ob.scale = (g * (1.0 + 0.5 * math.sin(math.pi * q)) * (1 - 0.6 * q),) * 3
+                for c in ("location", "rotation_euler", "scale"):
+                    ob.keyframe_insert(c, frame=ini + j)
+            B._key_life(ob, ini, ini + T)
     elif t == "cinta":                                        # estela del puño: puntos por cuadro
         P, w = [Vector(q) for q in e["puntos"]], e.get("ancho", 0.5)
         for f in range(1, len(P) + 3):

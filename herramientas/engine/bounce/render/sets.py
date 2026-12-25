@@ -1310,6 +1310,8 @@ def prop(p, fps=24):
                         for n in m.node_tree.nodes:
                             if n.type == "TEX_IMAGE":
                                 n.image_user.frame_start = int(round((t0 - p.get("seek", 0.0)) * fps)) + 1      # "seek": start the clip there
+            if p.get("deshace"):
+                proplib.deshace(r, *p["deshace"], fps)
             r.location = (x, y, z)
             r.rotation_euler = (0, 0, math.radians(p.get("yaw", 0)))
             sc = p.get("scale", 1.0)

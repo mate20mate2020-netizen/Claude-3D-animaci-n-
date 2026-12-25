@@ -1405,6 +1405,42 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "cabeza_palo bate_palo bate cabeza_giga musculos biceps cabeza_6 cabeza_7 gorra_dictador medallas cabeza_cheems cola_cheems diablito diablito_alado").split()}
 
 
+def deshace(root, t0, t1, fps):
+    """El meme se deshace en cuadraditos, de arriba para abajo, con el borde brillando (de t0 a t1)."""
+    for o in root.children:
+        m = o.data.materials[0]
+        nt = m.node_tree
+        N, L = nt.nodes, nt.links
+        b = next(n for n in N if n.type == "BSDF_PRINCIPLED")
+        tx = next(n for n in N if n.type == "TEX_IMAGE")
+
+        def M(op, *v):
+            q = N.new("ShaderNodeMath")
+            q.operation = op
+            for i, x in enumerate(v):
+                if isinstance(x, (int, float)):
+                    q.inputs[i].default_value = x
+                else:
+                    L.new(x, q.inputs[i])
+            return q.outputs[0]
+        sn = N.new("ShaderNodeVectorMath")
+        sn.operation = "SNAP"
+        a = 2 * max(v.co.x for v in o.data.vertices)
+        L.new(N.new("ShaderNodeTexCoord").outputs["UV"], sn.inputs[0])
+        sn.inputs[1].default_value = (0.032 / a, 0.032, 1)
+        wn, se, th = N.new("ShaderNodeTexWhiteNoise"), N.new("ShaderNodeSeparateXYZ"), N.new("ShaderNodeValue")
+        L.new(sn.outputs[0], wn.inputs["Vector"])
+        L.new(sn.outputs[0], se.inputs[0])
+        d = M("ADD", M("MULTIPLY", se.outputs[1], -0.72), M("MULTIPLY", wn.outputs["Value"], 0.28))        # -0.72 arriba .. 0.28 abajo
+        for t, v in ((t0, -0.80), (t1, 0.32)):
+            th.outputs[0].default_value = v
+            th.outputs[0].keyframe_insert("default_value", frame=int(round(t * fps)) + 1)
+        vivo = M("GREATER_THAN", d, th.outputs[0])
+        L.new(M("MULTIPLY", tx.outputs["Alpha"], vivo), b.inputs["Alpha"])
+        borde = M("MULTIPLY", M("LESS_THAN", M("SUBTRACT", d, th.outputs[0]), 0.09), M("GREATER_THAN", th.outputs[0], -0.79))
+        L.new(M("ADD", b.inputs["Emission Strength"].default_value, M("MULTIPLY", borde, 3.0)), b.inputs["Emission Strength"])
+
+
 def meme(k, name):
     """Meme recortado (assets/memes/<name>.png) de pie como un cartón: mira a +y, 1 stud de alto (el tamaño va en "scale")."""
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "memes")
