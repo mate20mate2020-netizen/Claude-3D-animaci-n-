@@ -74,7 +74,7 @@ T.tiembla = [(0, 16, 0.9), (16, 30, 0.12)]
 
 # ================================================================ la pelea es contra LA BESTIA
 BX, BY = 0, -30
-CAB = (0.0, -17.0, 13.0)                                                # cara de la bestia
+CAB = (0.0, -17.0, 17.0)                                                # cara de la bestia
 SIETE = ("#ff2d55", "#ff9500", "#ffe600", "#34e36a", "#22d3ff", "#3b6bff", "#c44dff")
 
 
@@ -123,17 +123,17 @@ T.c(0, (1.5, 11, 8.0), (0, CAB[1], CAB[2]), 52, -5).c(22, (-2.5, 9, 7.0), (0, CA
 T.tiembla = [(f, 5, 0.38 + 0.04 * i) for i, f in enumerate(GOL)]
 
 # ---------------------------------------------------------------- 57: arriba de todo, carga el puño con los siete colores
-T = E["57"] = Tramo(30, HUECO)
+T = E["57"] = Tramo(54, HUECO)
 p = T.act["pacu"] = Tr("pacu", x=0, y=8, z=40, yaw=28); p.last["g"] = 0.0
-p.k(0, dict(CARGA, **{"torso.pitch": -14.0})).k(12, dict(CARGA, **{"torso.twist": -64.0, "torso.pitch": -18.0}), "io").k(29, dict(CARGA, **{"torso.twist": -68.0, "torso.pitch": -20.0}), "lin", z=40.6); p.caras = [(0, "furious")]
-T.e(0, "aura_viva", pos=(0, 8, 40), s=0.95, frames=30, seed=4, luz=1500, n=50, piso=False, **IRIS)
+p.k(0, dict(CARGA, **{"torso.pitch": -14.0})).k(12, dict(CARGA, **{"torso.twist": -64.0, "torso.pitch": -18.0}), "io").k(53, dict(CARGA, **{"torso.twist": -68.0, "torso.pitch": -20.0}), "lin", z=40.6); p.caras = [(0, "furious")]
+T.e(0, "aura_viva", pos=(0, 8, 40), s=0.95, frames=54, seed=4, luz=1500, n=50, piso=False, **IRIS)
 PU = mano(p, 20, "Right Arm")
-for i in range(14):
-    a, f = i * 2.4, i % 10; P = [(PU[0] + math.cos(a + 5 * u) * 5.5 * (1 - u), PU[1] + 0.6, PU[2] + math.sin(a + 5 * u) * 5.5 * (1 - u)) for u in [k / 9 for k in range(10)]]
+for i in range(28):
+    a, f = i * 2.4, 6 + i; P = [(PU[0] + math.cos(a + 5 * u) * 5.5 * (1 - u), PU[1] + 0.6, PU[2] + math.sin(a + 5 * u) * 5.5 * (1 - u)) for u in [k / 9 for k in range(10)]]
     T.e(f, "cinta", puntos=P, color=SIETE[i % 7], ancho=0.30, seed=i)
-for f in range(8, 30, 5): T.e(f, "esfera", pos=(PU[0], PU[1] + 0.5, PU[2]), s=0.7 + 0.05 * f, frames=5, seed=f, rayos=5)
+for f in range(10, 54, 5): T.e(f, "esfera", pos=(PU[0], PU[1] + 0.5, PU[2]), s=0.7 + 0.035 * f, frames=5, seed=f, rayos=5)
 T.e(0, "luz", pos=(2, 17, 44), color="#fff0e0", energia=900, frames=900, radio=2)
-T.c(0, (3.0, 22, 41.5), (0, 8, 43.4), 50, 8).c(29, (1.6, 18, 41.8), (-0.4, 8, 43.8), 48, -6, "io")
+T.c(0, (3.0, 22, 41.5), (0, 8, 43.4), 50, 8).c(53, (1.6, 17, 41.8), (-0.4, 8, 43.8), 48, -6, "io")
 T.tiembla = [(8, 60, 0.12)]
 
 # ---------------------------------------------------------------- 58: el golpe final: la bestia sale volando para atrás
@@ -142,7 +142,7 @@ bestia(T, "derribo:0.3333", BX, BY)
 p = T.act["pacu"] = Tr("pacu", x=6, y=6, z=30, yaw=180); p.last["g"] = 0.0
 F = 8
 p.k(0, CARGA).k(F, PINA_D, "in", x=0.8, z=CAB[2] - 3.5, yaw=180); p.keys[-1][1]["root.y"] = CAB[1] + 3.4; p.last["y"] = CAB[1] + 3.4
-p.k(F + 6, PINA_D, "lin").k(F + 16, VOLANDO, "out", z=CAB[2] + 1); p.keys[-1][1]["root.y"] = -6; p.last["y"] = -6
+p.k(F + 6, PINA_D, "lin").k(F + 16, VOLANDO, "out", z=CAB[2] - 5, x=5.0); p.keys[-1][1]["root.y"] = -3; p.last["y"] = -3
 p.k(F + 30, MANO_PISO, "in", z=0, x=0.8); p.keys[-1][1]["root.y"] = 4; p.last["y"] = 4
 p.k(F + 40, MANO_PISO).k(F + 48, PUNOS, "back").k(65, PUNOS)
 for q in p.keys[-3:]: q[1]["g"] = 1.0
@@ -152,9 +152,12 @@ T.e(0, "aura_viva", camino=N, pos=(0, 0, 0), s=0.85, frames=66, seed=4, luz=900,
 estela_iris(T, 0, N[:F + 1], 0.6)
 q = (0.4, CAB[1] + 2.4, CAB[2])
 T.e(F, "esfera", pos=q, s=6.5, frames=12, seed=4, rayos=5); T.e(F, "onda", pos=q, yaw=0, seed=8, frames=14, s=18); T.e(F + 3, "onda", pos=q, yaw=0, seed=9, frames=14, s=26); T.e(F, "chispas", pos=q, s=6, frames=10, n=40, seed=2)
-T.e(F, "luz", pos=(q[0], q[1] + 8, q[2]), color="#ffffff", energia=30000, frames=14, radio=3)
+T.e(F, "luz", pos=(q[0], q[1] + 8, q[2]), color="#ffffff", energia=12000, frames=10, radio=3)
 T.e(F + 1, "corona", pos=(0, CAB[1], 0), s=13, frames=14); T.e(F + 1, "losas", pos=(0, CAB[1] + 4, 0), s=1.6, frames=56, cuantas=34, seed=11)
 T.e(F + 19, "piedras", pos=(0, BY - 14, 0), s=4.5, frames=34, n=40, fuerza=18, seed=6, cols=LADRILLO); T.e(F + 19, "corona", pos=(0, BY - 12, 0), s=17, frames=14); T.e(F + 38, "crater", pos=(0.8, 4, 0), s=1.8, frames=20, seed=3, cols=LADRILLO)
+A0 = (0, -14.5, 21.0)                                                     # y de la boca le sale volando el 2027
+T.e(F + 2, "letrero", texto="2027", s=6.4, frames=58, puntos=[(0, 0.4, CAB[1] + 3, CAB[2], 0.05), (5, 0, -13, 19, 0.7), (13, 0, -14, 24, 1.25), (22, *A0, 0.95), (28, *A0, 1.0), (56, *A0, 1.04)])
+T.e(F + 2, "luz", pos=(0, -7, 18), color="#ffcf5a", energia=9000, frames=60, radio=3); T.e(F + 12, "chispas", pos=(0, -13, 21), s=7, frames=14, n=30, seed=7)
 T.c(0, (4.5, 21, 4.0), (0, CAB[1], CAB[2]), 54, 7).c(F, (3.0, 14, 5.0), (0, CAB[1], CAB[2]), 52, 7, "in").c(F + 10, (2.0, 27, 2.6), (0, CAB[1], 11), 58, -6, "out").c(F + 36, (1.5, 29, 1.8), (0.4, -4, 6.6), 56, -2, "io").c(65, (1.0, 25, 1.6), (0.6, 0, 5.6), 54, 0, "lin")
 T.tiembla = [(F, 18, 1.3), (F + 19, 14, 0.8), (F + 30, 8, 0.4)]
 

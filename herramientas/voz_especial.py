@@ -16,8 +16,17 @@ F = [(1, 0.02, 0.0, 0.74, 1.2, "pueblo", "Cinco"), (1, 0.60, 1.06, 1.62, 1.0, "p
      (2, 9.42, 20.28, 22.45, 1.15, "vecino", "Por fin una noche tranquila"), (2, 13.5, 22.97, 24.63, 1.0, "vecino", "Mi casa no"),
      (3, 1.2, 25.18, 26.37, 1.0, "pacu", "Ya no puedo más"), (3, 4.6, 26.96, 29.10, 1.0, "pueblo", "Levantate Pacu no estás solo"),
      (4, 0.0, 29.95, 31.03, 1.0, "rojo", "Uno menos"), (4, 1.65, 31.65, 32.46, 1.0, "pacu", "Ya te ibas"), (4, 13.65, 33.0, 34.80, 1.2, "pacu", "Ahora sí me enojé"),
-     (4, 21.7, 35.30, 37.11, 1.1, "vecino", "Listo quedó como nueva"), (4, 23.6, 37.44, 39.56, 1.15, "vecino", "Otra vez nooo"), (4, 28.75, 40.02, 40.90, 1.0, "pacu", "Uno menos")]
-CAPAS = {"pacu": [(1, 0, 1)], "vecino": [(0.84, 0, 1)], "rojo": [(0.70, 0, 1)], "bestia": [(0.70, 0, 1), (0.52, 0.01, 0.4)], "pueblo": [(1, 0, 1), (1.18, 0.03, 0.6), (0.80, 0.045, 0.7), (0.92, 0.07, 0.5)]}
+     (4, 21.7, 35.30, 37.11, 1.1, "vecino", "Listo quedó como nueva"), (4, 23.6, 37.44, 39.56, 1.15, "vecino", "Otra vez nooo"), (4, 28.75, 40.02, 40.90, 1.0, "pacu", "Uno menos"),
+     # escenas 5 y 6: "tramo:segundos" (los tiempos de cada tramo salen de <escena>.mp4.json); un 2 al final = voz2.mp3
+     (5, "31:0.25", 41.30, 41.76, 1.0, "bestia", "Basta"), (5, "31:0.80", 42.10, 43.40, 1.0, "bestia", "Ahora me enojé yo"), (5, "33:0.1", 43.90, 44.86, 1.0, "pacu", "Es gigante"), (5, "33:1.3", 45.38, 46.45, 1.0, "pacu", "Yo solo no puedo"),
+     (5, "33:3.0", 46.86, 48.46, 1.05, "pueblo", "Y quién dijo que estás solo"), (5, "p1:0.45", 48.98, 50.16, 1.0, "pacu", "Se abrió un portal"), (5, "p2:0.25", 50.80, 51.60, 1.0, "pacu", "Después otro"),
+     (5, "37:0.0", 52.00, 53.45, 1.1, "pacu", "Y después diez"), (5, "37:2.1", 54.08, 55.46, 1.0, "pacu", "Vinieron todos los memes"), (5, "39:0.1", 56.40, 57.62, 1.0, "pacu", "No puede ser"),
+     (5, "40:0.3", 57.95, 60.42, 1.0, "pacu", "El Diez y el Siete juntos"), (5, "41:0.3", 7.10, 8.26, 1.0, "bestia", "Ay mamá", 2), (5, "42:0.15", 0.0, 0.88, 1.0, "pacu", "Memes", 2), (5, "42:2.05", 2.12, 2.82, 1.0, "pacu", "Al ataque", 2),
+     (6, "60:0.05", 4.70, 6.26, 1.0, "bestia", "Acaben con ellos", 2), (6, "51:0.3", 61.08, 63.64, 1.0, "pueblo", "Tomá Pacu te damos todo nuestro poder"), (6, "57:0.0", 63.94, 64.95, 1.0, "pacu", "Esto es"), (6, "57:1.12", 65.34, 66.32, 1.0, "pacu", "Por el Año Nuevo"),
+     (6, "71:0.08", 66.78, 67.22, 1.0, "pueblo", "Tres"), (6, "71:0.70", 67.42, 68.0, 1.0, "pueblo", "Dos"), (6, "71:1.70", 68.42, 68.92, 1.0, "pueblo", "Uno"), (6, "72:0.05", 69.30, 70.75, 1.0, "pueblo", "Feliz 2027"),
+     (6, "73:0.1", 71.40, 72.10, 1.0, "bestita", "Perdón"), (6, "73:0.92", 72.44, 73.78, 1.0, "bestita", "Es que tenía hambre"), (6, "74:0.3", 74.32, 75.22, 1.0, "bestita", "Hay más pan dulce"),
+     (6, "75:0.1", 75.94, 79.90, 1.0, "pacu", "Dale like y suscribite antes de que se coma el 2028")]
+CAPAS = {"bestita": [(1.22, 0, 1)], "pacu": [(1, 0, 1)], "vecino": [(0.84, 0, 1)], "rojo": [(0.70, 0, 1)], "bestia": [(0.70, 0, 1), (0.52, 0.01, 0.4)], "pueblo": [(1, 0, 1), (1.18, 0.03, 0.6), (0.80, 0.045, 0.7), (0.92, 0.07, 0.5)]}
 FUERZA = {"bestia": 1.4, "pueblo": 1.1}
 
 
@@ -37,15 +46,20 @@ for p in ESC:
     a = leer(p); m = round(n / FPS * SR); efectos.append(np.pad(a[:m], (0, max(0, m - len(a))))); ini.append(ini[-1] + n / FPS)
 fx = np.concatenate(efectos); N = len(fx); habla, baja = np.zeros(N + SR * 3), np.zeros(N + SR * 3)
 W = json.load(open(wj)); caps = []
-for e, s, a, b, v, q, txt in F:
+W2 = json.load(open(wj.replace("w.json", "w2.json"))); DE = {}
+for e, s, a, b, v, q, txt, *dos in F:
     if e > len(ESC): continue
+    vz, WW = (voz.replace("voz.mp3", "voz2.mp3"), W2) if dos else (voz, W)
+    if isinstance(s, str):
+        if e not in DE: DE[e] = json.load(open(ESC[e - 1] + ".json"))
+        s = DE[e][s.split(":")[0]] + float(s.split(":")[1])
     s += ini[e - 1]; k0 = int(s * SR)
     for tono, dt, g in CAPAS[q]:
         FL = ["-af", f"highpass=f=70,rubberband=tempo={v}:pitch={tono}:formant=shifted,acompressor=threshold=0.1:ratio=3:attack=5:release=120"]
-        x = leer(voz, "-ss", str(a), "-to", str(b)); x = x / nivel(x) * 0.23 * g * FUERZA.get(q, 1) / np.sqrt(sum(c[2] ** 2 for c in CAPAS[q])) ** 0.5
+        x = leer(vz, "-ss", str(a), "-to", str(b)); x = x / nivel(x) * 0.23 * g * FUERZA.get(q, 1) / np.sqrt(sum(c[2] ** 2 for c in CAPAS[q])) ** 0.5
         r = int(0.012 * SR); x[:r] *= np.linspace(0, 1, r); x[-r:] *= np.linspace(1, 0, r); k = k0 + int(dt * SR); habla[k:k + len(x)] += x
     baja[max(0, k0 - 1200):k0 + int((b - a) / v * SR)] = 1
-    ws, t = [w for w in W if a - 0.05 <= (w["s"] + w["e"]) / 2 <= b + 0.05], txt.split()
+    ws, t = [w for w in WW if a - 0.05 <= (w["s"] + w["e"]) / 2 <= b + 0.05], txt.split()
     if not t: continue
     if len(ws) == len(t): ts = [max(a, w["s"]) for w in ws]
     else:

@@ -9,7 +9,7 @@ from mathutils import Matrix, Vector
 
 GLB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "creatures", "devorador.glb")
 H = 10.0
-POSES = ("quieto", "idle", "camina", "rugido", "golpe", "comer", "caido", "llorar", "feliz", "aturdido", "derribo", "muerde", "rie")
+POSES = ("quieto", "idle", "camina", "rugido", "golpe", "comer", "caido", "llorar", "feliz", "triste", "aturdido", "derribo", "muerde", "rie")
 _n = lambda a, b: ["Bone.%03d" % i for i in range(a, b + 1)]
 GRUPOS = dict(lomo=["Bone_01", "Bone.001", "Bone.002"], cuello=_n(3, 4), cabeza=_n(5, 5), mandibula=_n(6, 7), cola1=_n(13, 17), cola2=_n(18, 22), cola3=_n(23, 27),
               brazoR=_n(30, 31), codoR=_n(44, 45), manoR=_n(47, 48), brazoL=_n(34, 35), codoL=_n(37, 38), manoL=_n(40, 41),
@@ -97,6 +97,9 @@ def _pose(p, t, T0=0.5):
         j = (2.4 if p == "llorar" else 0.8) * s(t * 9)
         q.update(_z=-1.9, _g=(-13, 0, 0), brazoR=(34, 0, 0), brazoL=(34, 0, 0), codoR=(30, 0, 0), codoL=(30, 0, 0), piernaR=(26, 0, 0), piernaL=(26, 0, 0), rodillaR=(-26, 0, 0), rodillaL=(-26, 0, 0),
                  cuello=(4 + j, 0, 3 * s(t * 1.6)), cabeza=(2 + j, 0, 0), mandibula=(24 + 3 * s(t * 9), 0, 0), cola1=(0, 0, 4 * r), cola2=(0, 0, 5 * r), cola3=(0, 0, 6 * r))
+    elif p == "triste":                                          # cabizbaja, con sollozos
+        j = abs(s(t * 5))
+        q.update(_g=(4 + 1.5 * j, 0, 0), cuello=(-13 + 2 * j, 0, 4 * s(t * 1.7)), cabeza=(-20 + 2 * j, 0, 0), mandibula=(-3 - 3 * j, 0, 0), brazoR=(24, -14, 0), brazoL=(24, 14, 0), codoR=(34, 0, 0), codoL=(34, 0, 0), cola1=(0, 0, 3 * r))
     elif p == "feliz":                                           # salta y mueve la cola como un perro
         q.update(_z=0.9 * abs(s(t * 6)), _g=(6 * s(t * 6), 0, 0), cuello=(8, 0, 9 * s(t * 6)), mandibula=(-5, 0, 0), cola1=(0, 0, 16 * s(t * 12)), cola2=(0, 0, 22 * s(t * 12 - 0.6)), cola3=(0, 0, 26 * s(t * 12 - 1.2)))
     return q

@@ -59,3 +59,5 @@ pon(explota(1.2), "40", 41, 0.8); pon(bum(1.4, 110, 28, 2.2), "40", 41, 0.9)
 for f in range(1, 40, 3): pon(madera(rng.uniform(700, 1100), 0.06), "41", f, 0.16); pon(bicho(0.18), "41", f + 1, 0.10)   # les castañetean los dientes
 pon(gente(80 / 24, 350, 2000), "42", 0, 0.08); pon(carga(1.0), "42", 26, 0.7); pon(explota(1.8), "42", 50, 1.1); pon(bum(1.8, 130, 24, 2), "42", 50, 1.2); pon(zumba(1.3), "42", 51, 0.35); pon(gente(1.3, 450, 3600), "42", 51, 0.6); pon(coro(1.4, 220), "42", 48, 0.4)
 exec(final)
+import json as _js, sys as _s2
+_js.dump({a: cuando[a, 0] / FPS for a in TRAMOS}, open(_s2.argv[3] + ".json", "w"))
