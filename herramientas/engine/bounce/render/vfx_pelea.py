@@ -302,6 +302,98 @@ def _corona(r, N, alto, abre):
     return V, F
 
 
+def _bloques_casa(e, r, pos):
+    """Paredes en paneles, ventanas prendidas y techo a dos aguas. cols = (pared, techo); w (en x), d (en y), h."""
+    w, d, h = e.get("w", 9.0), e.get("d", 9.0), e.get("h", 9.0)
+    pared, techo = e.get("cols", ("#f4c08a", "#a03c32"))
+    P, Q, T, I, L = B.mat("rp" + pared, pared, 0.85), B.mat("rq" + pared, "#6e4a3a", 0.9), B.mat("rt" + techo, techo, 0.8), B.mat("ri", "#f1e4c4", 0.9), B.emit_mat("rv", "#ffc05a", 1.6)
+    out, nx, ny, nz = [], max(3, round(w / 1.5)), max(3, round(d / 1.5)), max(3, round(h / 1.5))
+    a, b, c = w / nx, d / ny, h / nz
+    for k in range(nz):
+        for eje, N, u, otro in ((0, nx, a, d), (1, ny, b, w)):
+            for lado in (-1, 1):
+                for i in range(N):
+                    v = (i + 0.5) * u - N * u / 2
+                    q = (v, lado * (otro / 2 - 0.2)) if eje == 0 else (lado * (otro / 2 - 0.2), v)
+                    vent = i in (1, N - 2) and k % 3 == 1
+                    m = L if vent else (Q if k == 0 else P)
+                    out.append((pos + Vector((q[0], q[1], (k + 0.5) * c)), (u, 0.4, c) if eje == 0 else (0.4, u, c), m, 0.0))
+    inc = math.atan2(h * 0.42, d / 2 + 0.6)
+    L0 = math.hypot(h * 0.42, d / 2 + 0.6)
+    for lado in (-1, 1):
+        for i in range(nx):
+            for j in range(3):
+                g = (j + 0.5) / 3
+                out.append((pos + Vector(((i + 0.5) * a - w / 2, lado * (d / 2 + 0.6) * (1 - g), h + h * 0.42 * g + 0.1)), (a * 1.02, L0 / 3 * 1.03, 0.4), T, -lado * inc))
+    for i in range(ny):                                        # triángulos de los costados
+        v = (i + 0.5) * b - d / 2
+        z = h * 0.40 * (1 - abs(v) / (d / 2))
+        for lado in (-1, 1):
+            out.append((pos + Vector((lado * (w / 2 - 0.2), v, h + z / 2)), (0.4, b, max(0.3, z)), P, 0.0))
+    for _ in range(16):                                        # muebles y vigas: lo de adentro
+        out.append((pos + Vector((r.uniform(-0.35, 0.35) * w, r.uniform(-0.35, 0.35) * d, r.uniform(0.5, h * 0.8))), (r.uniform(0.4, 2.6), r.uniform(0.4, 1.2), r.uniform(0.3, 1.0)), I, 0.0))
+    return out
+
+
+def _bloques_montana(e, r, pos):
+    """Montaña de bloques mirando hacia -x: ancho w (en y), alto h."""
+    w, h, g = e.get("w", 60.0), e.get("h", 38.0), 4.2
+    ms = [B.mat("mo%d" % i, c, 0.95) for i, c in enumerate(e.get("cols", ("#6d5560", "#59444f", "#7d6268", "#4b3a47")))]
+    nieve, out, N = B.mat("mo_n", "#e8dfee", 0.8), [], int(w / g / 2) + 1
+    for capa in range(4):
+        for i in range(-N, N + 1):
+            y = i * g + (capa % 2) * 1.3
+            alto = h * max(0.0, math.exp(-((y / (w * 0.27)) ** 2)) - 0.05) * (0.72 + 0.10 * capa) + 2.2 * math.sin(i * 2.7 + capa)
+            for k in range(max(0, int(alto / g) + 1)):
+                m = nieve if (k + 1) * g > h * 0.74 else r.choice(ms)
+                out.append((pos + Vector((capa * g + r.uniform(-0.6, 0.6), y + r.uniform(-0.3, 0.3), (k + 0.5) * g + r.uniform(-0.3, 0.3))), tuple(g * r.uniform(1.0, 1.22) for _ in range(3)), m, 0.0))
+    return out
+
+
+def _rompe(e, r, pos, f0, n):
+    G, golpes, base = e.get("g", 30.0), e.get("golpes", ()), {}
+    for q, tam, m, inc in (_bloques_montana if e.get("forma") == "montana" else _bloques_casa)(e, r, pos):
+        if m.name not in base:
+            bpy.ops.mesh.primitive_cube_add(size=1)
+            me = bpy.context.object.data
+            bpy.data.objects.remove(bpy.context.object)
+            me.materials.append(m)
+            base[m.name] = me
+        ob = bpy.data.objects.new("rompe", base[m.name])
+        bpy.context.scene.collection.objects.link(ob)
+        ob.location, ob.scale, ob.rotation_euler = q, tam, (inc, 0, 0)
+        B._key_life(ob, f0, f0 + n)
+        for (fg, c, R, F, emp) in golpes:
+            dist = (q - Vector(c)).length
+            if dist > R:
+                continue
+            fg = f0 + fg + int(dist / R * e.get("demora", 3))               # la rotura se propaga desde el golpe
+            u = 1 - 0.65 * dist / R
+            dire = (q - Vector(c)).normalized() + Vector((r.uniform(-0.4, 0.4), r.uniform(-0.4, 0.4), r.uniform(0.1, 0.8)))
+            v = dire * F * u * r.uniform(0.5, 1.15) + Vector(emp) * u * r.uniform(0.3, 1.1)
+            gi, piso = [r.uniform(-8, 8) for _ in range(3)], min(tam) * 0.5
+            p, quieto = q.copy(), False
+            ob.keyframe_insert("location", frame=fg)
+            ob.keyframe_insert("rotation_euler", frame=fg)
+            rot = Vector((inc, 0, 0))
+            for f in range(fg + 1, f0 + n + 1):
+                if quieto:
+                    break
+                v.z -= G / 24
+                p = p + v / 24
+                rot = rot + Vector(gi) / 24
+                if p.z < piso and v.z < 0:
+                    p.z = piso
+                    v = Vector((v.x * 0.45, v.y * 0.45, -v.z * 0.28))
+                    gi = [k * 0.4 for k in gi]
+                    quieto = v.length < 1.5
+                if (f - fg) % 2 == 0 or quieto or f - fg < 3:
+                    ob.location, ob.rotation_euler = p, rot
+                    ob.keyframe_insert("location", frame=f)
+                    ob.keyframe_insert("rotation_euler", frame=f)
+            break
+
+
 def add(e, f0):
     if e.get("camino"):                                       # el efecto entero viaja con el personaje: camino = [(x, y, z), ...] uno por cuadro
         antes = set(bpy.data.objects)
@@ -527,6 +619,8 @@ def _add(e, f0):
                 ob.keyframe_insert("location", frame=f)
                 ob.keyframe_insert("rotation_euler", frame=f)
             B._key_life(ob, f0, f0 + n)
+    elif t == "rompe":                                        # casa o montaña de bloques que se hace pedazos: golpes = [(cuadro, (x, y, z), radio, fuerza, (empuje)), ...]
+        _rompe(e, r, pos, f0, n)
     elif t == "crater":                                       # placas del piso levantadas en redondo y grietas
         V, F = [], []
         for i in range(13):
