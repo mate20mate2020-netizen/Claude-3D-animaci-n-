@@ -9,7 +9,7 @@ from mathutils import Matrix, Vector
 
 GLB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "creatures", "devorador.glb")
 H = 10.0
-POSES = ("quieto", "idle", "camina", "rugido", "golpe", "comer", "caido", "llorar", "feliz", "aturdido", "derribo", "muerde")
+POSES = ("quieto", "idle", "camina", "rugido", "golpe", "comer", "caido", "llorar", "feliz", "aturdido", "derribo", "muerde", "rie")
 _n = lambda a, b: ["Bone.%03d" % i for i in range(a, b + 1)]
 GRUPOS = dict(lomo=["Bone_01", "Bone.001", "Bone.002"], cuello=_n(3, 4), cabeza=_n(5, 5), mandibula=_n(6, 7), cola1=_n(13, 17), cola2=_n(18, 22), cola3=_n(23, 27),
               brazoR=_n(30, 31), codoR=_n(44, 45), manoR=_n(47, 48), brazoL=_n(34, 35), codoL=_n(37, 38), manoL=_n(40, 41),
@@ -86,6 +86,11 @@ def _pose(p, t, T0=0.5):
         tr = s(math.pi * min(1, max(0, (z - 0.9) / 0.5)))                                     # traga: cabeza arriba
         q.update(_g=(34 * a - 7 * m, 0, 0), _y=-0.8 * a + 1.3 * m, cuello=(6 * a - 14 * m + 18 * tr, 0, 0), cabeza=(14 * a + 12 * tr, 0, 0), mandibula=(-34 * ab + mas, 0, 0),
                  brazoR=(34 * a, -12 * a, 0), brazoL=(34 * a, 12 * a, 0), codoR=(24 * a, 0, 0), codoL=(24 * a, 0, 0), piernaR=(-20 * a, 0, 0), piernaL=(-20 * a, 0, 0), cola1=(-26 * a, 0, 0))
+    elif p == "rie":                                             # carcajada malvada; en t0 estira el brazo y señala
+        j, a = abs(s(t * 13)), min(1, max(0, (t - T0) / 0.22))
+        a = 1 + 2.7 * (a - 1) ** 3 + 1.7 * (a - 1) ** 2 if a else 0.0
+        q.update(_g=(18 - 4 * a, 0, 0), _z=0.10 * j * (1 - a), cuello=(12 * (1 - a) - 10 * a + 3 * j, 0, 5 * s(t * 3) * (1 - a)), cabeza=(8 * (1 - a) - 4 * a + 4 * j, 0, 0), mandibula=(-20 * j * (1 - 0.5 * a) - 6, 0, 0),
+                 brazoR=(26 + 20 * a, -10 + 12 * a, 0), codoR=(30 - 16 * a, 0, 0), brazoL=(26, 14, 0), codoL=(30 + 3 * j, 0, 0), piernaR=(-16, 0, 0), piernaL=(-16, 0, 0), cola1=(-22, 0, 8 * s(t * 3)))
     elif p == "comer":
         q.update(_g=(30, 0, 0), cuello=(4 + 4 * s(t * 5), 0, 0), cabeza=(-6, 0, 0), mandibula=(-14 + 12 * s(t * 10), 0, 0), brazoR=(42, 10, 0), brazoL=(42, -10, 0), codoR=(30, 0, 0), codoL=(30, 0, 0), piernaR=(-28, 0, 0), piernaL=(-28, 0, 0), cola1=(-34, 0, 0))
     elif p in ("caido", "llorar"):                               # echado como un perro, con la cabeza baja
@@ -172,7 +177,7 @@ def build(k, opts):
     pb = ao.pose.bones
     for b in pb:
         b.rotation_mode = "XYZ"
-    for f in range(1, 262, 1 if pose in ("rugido", "golpe", "feliz", "aturdido", "derribo", "muerde") else 2):
+    for f in range(1, 262, 1 if pose in ("rugido", "golpe", "feliz", "aturdido", "derribo", "muerde", "rie") else 2):
         q = _pose(pose, (f - 1) / 24 + (T0 if pose == "golpe" and len(opts) > 1 else 0.0), T0)
         for g, bs in GRUPOS.items():
             for n in bs:

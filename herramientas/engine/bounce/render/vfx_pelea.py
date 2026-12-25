@@ -486,7 +486,8 @@ def add(e, f0):
     elif t == "luz":
         _luz(pos, e.get("color", "#ffffff"), e.get("energia", 800), f0, n, e.get("radio", 0.6))
     elif t == "piedras":                                      # el piso salta en pedazos, con peso
-        gs, tierra = B.mat("trozo", "#3f9a3c", 0.8), B.mat("trozo_t", "#5b4433", 0.95)
+        c1, c2 = e.get("cols", ("#3f9a3c", "#5b4433"))
+        gs, tierra = B.mat("trozo" + c1, c1, 0.8), B.mat("trozo_t" + c2, c2, 0.95)
         v0, G = e.get("fuerza", 9.0), 26.0
         for _ in range(e.get("n", 16)):
             w = s * r.uniform(0.12, 0.42)
@@ -499,7 +500,7 @@ def add(e, f0):
             for f in ob.data.polygons:
                 f.material_index = 0 if f.normal.z > 0.7 else 1
             a, q = r.uniform(0, 6.283), r.uniform(0.2, 0.9) * s
-            vel = Vector((math.cos(a) * v0 * r.uniform(0.25, 0.8), math.sin(a) * v0 * r.uniform(0.25, 0.8), v0 * r.uniform(0.8, 1.7)))
+            vel = Vector((math.cos(a) * v0 * r.uniform(0.25, 0.8), math.sin(a) * v0 * r.uniform(0.25, 0.8), v0 * r.uniform(0.8, 1.7))) + Vector(e.get("empuje", (0, 0, 0))) * r.uniform(0.3, 1.0)
             p0, gi = pos + Vector((math.cos(a) * q, math.sin(a) * q, 0.1)), [r.uniform(-9, 9) for _ in range(3)]
             ob.scale = (w * 1.3, w, w * 0.8)
             for f in range(f0, f0 + n + 1):
@@ -582,7 +583,7 @@ def add(e, f0):
             B._key_life(ob, f0, f0 + n)
         for dx, dy, dz, k in ((-4.2, 2.2, 4.6, 1.0), (4.2, 2.2, 4.6, 1.0), (0, -3.6, 0.7, 0.55)):      # la luz del aura le pinta los bordes
             d = bpy.data.lights.new("aura_luz", "POINT")
-            d.color, d.shadow_soft_size = B.hexcol("#2f9dff")[:3], 0.8 * s
+            d.color, d.shadow_soft_size = B.hexcol(e.get("color_luz", "#2f9dff"))[:3], 0.8 * s
             ob = bpy.data.objects.new("aura_luz", d)
             bpy.context.scene.collection.objects.link(ob)
             ob.location = pos + Vector((dx, dy * e.get("atras", 1), dz)) * s
@@ -590,7 +591,8 @@ def add(e, f0):
                 u = 0 if f < f0 else 0.12 * (f - f0 + 1) / max(1, previa) if f < g0 else (1.9 if f < g0 + 3 else 1.0 + 0.18 * math.sin(f * 2.3))
                 d.energy = e.get("luz", 1500) * k * u * s * s
                 d.keyframe_insert("energy", frame=f)
-        ray, bl = _mat("aura_rayo", "#9fe8ff", 3.2), _mat("aura_rayo_b", "#ffffff", 4.0)
+        c_ray = e.get("rayo", "#9fe8ff")
+        ray, bl = _mat("aura_rayo" + c_ray, c_ray, 3.2), _mat("aura_rayo_b", "#ffffff", 4.0)
         for f in range(g0, f0 + n, 2):                               # rayitos que saltan por el cuerpo
             for _ in range(3 if f < g0 + 6 else r.choice((1, 2, 2))):
                 p = _pivote(pos + Vector((0, 0, 3.0 * s)))
@@ -644,7 +646,7 @@ def add(e, f0):
             for i in range(65):
                 a = 6.283 * i / 64
                 V += [Vector((math.cos(a), math.sin(a), 0)), Vector((math.cos(a) * (1 - w), math.sin(a) * (1 - w), 0))]
-            m = _fade(("#d8f6ff", "#4fbcff", "#3fa8ff")[k], 2.2, g0, dur, 0.85, 0.15 if k < 2 else 0.95)
+            m = _fade(e.get("aros", ("#d8f6ff", "#4fbcff", "#3fa8ff"))[k], 2.2, g0, dur, 0.85, 0.15 if k < 2 else 0.95)
             ob = _ob(V, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(64)], [m])
             ob.location = pos + Vector((0, 0, 0.07 + 0.02 * k))
             for i in range(0, min(dur, f0 + n - g0) + 1):
