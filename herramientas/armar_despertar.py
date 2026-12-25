@@ -29,12 +29,12 @@ def impacto(im, x, k, centro):
     im = im.resize((W, H), Image.BICUBIC)
     g = np.asarray(im.convert("L")).astype(float) / 255
     s = np.asarray(im.convert("L").filter(ImageFilter.GaussianBlur(38))).astype(float) / 255
-    m = np.clip((g - s * 0.92 - 0.02) * 9 + 0.5, 0, 1)
+    m = np.clip((g - s * 0.92 - 0.10) * 9 + 0.5, 0, 1)
     yy, xx = np.mgrid[0:H, 0:W]; dx, dy = xx - W * centro[0], yy - H * centro[1]; an, R = np.arctan2(dy, dx), np.hypot(dx, dy)
     n = 150; b = rng.random(n + 1); ray = b[((an + np.pi) / (2 * np.pi) * n).astype(int) % n]; q = (((an + np.pi) / (2 * np.pi) * n) % 1 - 0.5)
     r0 = W * (0.42 + 0.5 * ray); L = (ray > 0.45) & (abs(q) < 0.46 * np.clip((R - r0) / (W * 0.7), 0, 1))
-    m = np.where(L, 0.0 if x == "bn" else 1.0, m)
-    if x == "nb": m = np.where(L, 1.0, 1 - m)
+    m = np.where(L, 1.0, m)
+    if x == "nb": m = np.where(L, 0.0, 1 - m)
     if x == "iris":
         h = (an / (2 * np.pi) + R / W * 0.5 + 0.17 * k) % 1; col = np.stack([np.clip(abs((h * 6 + o) % 6 - 3) - 1, 0, 1) for o in (0, 4, 2)], 2) * 0.85 + 0.15
         return Image.fromarray((np.clip(m[..., None] * col, 0, 1) * 255).astype(np.uint8))
