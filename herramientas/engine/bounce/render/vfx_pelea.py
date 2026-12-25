@@ -303,6 +303,22 @@ def _corona(r, N, alto, abre):
 
 
 def add(e, f0):
+    if e.get("camino"):                                       # el efecto entero viaja con el personaje: camino = [(x, y, z), ...] uno por cuadro
+        antes = set(bpy.data.objects)
+        _add(dict(e, pos=(0, 0, 0)), f0)
+        guia = bpy.data.objects.new("vfx_guia", None)
+        bpy.context.scene.collection.objects.link(guia)
+        for i, q in enumerate(e["camino"]):
+            guia.location = q
+            guia.keyframe_insert("location", frame=f0 + i)
+        for ob in set(bpy.data.objects) - antes - {guia}:
+            if ob.parent is None:
+                ob.parent = guia
+        return
+    _add(e, f0)
+
+
+def _add(e, f0):
     r = random.Random(e.get("seed", 1) * 13 + 5)
     t, n, s, pos = e["tipo"], e.get("frames", 8), e.get("s", 1.0), Vector(e.get("pos", (0, 0, 0)))
     if t == "esfera":                                         # explosión: núcleo blanco, puntas, anillos girando y rayitos
@@ -641,7 +657,7 @@ def add(e, f0):
                 for c in ("location", "rotation_euler", "scale"):
                     ob.keyframe_insert(c, frame=f)
             B._key_life(ob, f0, f0 + n)
-        for k, (R1, dur, w) in enumerate(((15, 13, 0.16), (9, 16, 0.10), (5.2, n, 0.05))):   # aros de luz en el piso
+        for k, (R1, dur, w) in enumerate(((15, 13, 0.16), (9, 16, 0.10), (5.2, n, 0.05)) if e.get("piso", True) else ()):   # aros de luz en el piso
             V, F = [], []
             for i in range(65):
                 a = 6.283 * i / 64
