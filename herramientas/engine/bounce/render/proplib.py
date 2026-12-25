@@ -1329,6 +1329,70 @@ def regalos(k):
         k.ball(s * 0.16, (x, y, s * 1.06), c2)
 
 
+_JUNTOS = {}
+
+
+def _junta(k, clave):
+    """Une todas las piezas en una sola malla compartida (para poner muchísimas copias sin que pese)."""
+    if clave not in _JUNTOS:
+        dg = bpy.context.evaluated_depsgraph_get()
+        dg.update()
+        bm, mats = bmesh.new(), []
+        for o in list(k.root.children):
+            me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+            me.transform(o.matrix_basis)
+            m = o.data.materials[0]
+            if m not in mats:
+                mats.append(m)
+            n = len(bm.faces)
+            bm.from_mesh(me)
+            bm.faces.ensure_lookup_table()
+            for f in bm.faces[n:]:
+                f.material_index = mats.index(m)
+        me = bpy.data.meshes.new(clave)
+        bm.to_mesh(me)
+        bm.free()
+        for m in mats:
+            me.materials.append(m)
+        _JUNTOS[clave] = me
+    for o in list(k.root.children):
+        bpy.data.objects.remove(o)
+    o = bpy.data.objects.new(clave, _JUNTOS[clave])
+    bpy.context.scene.collection.objects.link(o)
+    o.parent = k.root
+
+
+def diablito(k, alas=False):
+    """Monstruito del ejército de la bestia: 3 studs de alto, mira a +y, brazos arriba, ojos de fuego."""
+    clave = "diablito_alado" if alas else "diablito"
+    if clave in _JUNTOS:
+        return _junta(k, clave)
+    c, c2, fu = "#4a1f3d", "#2c1226", "#ff7a1a"
+    k.box((1.7, 1.3, 1.5), (0, 0, 1.45), c, bevel=0.3)
+    k.box((1.1, 0.1, 0.8), (0, 0.62, 1.05), "#7a3350", bevel=0.05)
+    for s in (-1, 1):
+        k.box((0.5, 0.6, 0.75), (s * 0.45, 0.05, 0.37), c2, bevel=0.1)
+        k.box((0.42, 0.42, 1.0), (s * 1.12, 0.15, 1.85), c, rot=(-25, s * 32, 0), bevel=0.1)
+        for d in (-1, 0, 1):
+            k.cyl(0.08, 0.32, (s * 1.42 + d * 0.13, 0.42, 2.42), "#f3e3c0", r2=0.0, sides=6, bevel=0)
+        k.cyl(0.24, 0.85, (s * 0.62, 0, 2.5), "#f3e3c0", rot=(0, s * 26, 0), r2=0.02, sides=10, bevel=0)
+        k.ball(0.27, (s * 0.38, 0.60, 1.82), fu, emit=3.0)
+        k.ball(0.10, (s * 0.34, 0.84, 1.80), "#200808")
+        k.box((0.62, 0.12, 0.16), (s * 0.40, 0.72, 2.10), c2, rot=(0, s * 24, 0), bevel=0.02)
+        if alas:
+            for i, (a, L) in enumerate(((62, 2.3), (28, 2.0), (-4, 1.5))):
+                k.box((L, 0.08, 0.62), (s * (0.7 + L * 0.42), -0.6, 1.9 + (0.9, 0.35, -0.15)[i]), "#8a2438", rot=(0, -s * a * 0.6, 0), bevel=0)
+    k.box((1.0, 0.1, 0.34), (0, 0.66, 1.32), "#1a0508", bevel=0.04)
+    for x in (-0.36, -0.12, 0.12, 0.36):
+        k.cyl(0.10, 0.22, (x, 0.74, 1.40), "#ffffff", rot=(180, 0, 0), r2=0.0, sides=6, bevel=0)
+    k.cyl(0.13, 1.1, (0, -0.95, 0.95), c2, rot=(60, 0, 0), r2=0.05, sides=8, bevel=0)
+    _junta(k, clave)
+
+
+def diablito_alado(k):
+    diablito(k, True)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -1338,7 +1402,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
     "sillon_doble banquito bisturi pozo_pared luz_rayo gorro bufanda bota abrigo manga papel_carta helado marco_ventana "
     "ventana_abierta regalos mesa_alcalde basketball gorro_huss reloj_torre reloj_torre_antes campana_torre poste mesa_rota portal_azul portal_dorado pelo_siete pelo_diez "
-    "cabeza_palo bate_palo bate cabeza_giga musculos biceps cabeza_6 cabeza_7 gorra_dictador medallas cabeza_cheems cola_cheems").split()}
+    "cabeza_palo bate_palo bate cabeza_giga musculos biceps cabeza_6 cabeza_7 gorra_dictador medallas cabeza_cheems cola_cheems diablito diablito_alado").split()}
 
 
 def meme(k, name):
