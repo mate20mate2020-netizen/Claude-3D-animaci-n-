@@ -293,7 +293,7 @@ def _mat_aura(nombre, semilla, colores, frente, f0, n, arcoiris=False):
         hs = N.new("ShaderNodeCombineColor")
         hs.mode = "HSV"
         L.new(M("FRACT", M("ADD", M("SUBTRACT", M("ADD", M("MULTIPLY", y, 1.15), M("MULTIPLY", x2, 0.42)), M("MULTIPLY", t, 0.85)), 20.0)), hs.inputs[0])
-        L.new(M("SUBTRACT", 0.95, M("MULTIPLY", R(I, 0.62, 1.05), 0.80)), hs.inputs[1])
+        L.new(M("SUBTRACT", 0.95, M("MULTIPLY", R(I, 0.10, 0.42) if arcoiris == "blanca" else R(I, 0.62, 1.05), 0.90 if arcoiris == "blanca" else 0.80)), hs.inputs[1])
         hs.inputs[2].default_value = 1.0
         L.new(hs.outputs[0], em.inputs[0])
     else:
@@ -650,7 +650,7 @@ def _add(e, f0):
         ob = _ob(V, F, [B.mat("grieta", "#1c241b", 1.0)])
         ob.location = pos
         _crece(ob, f0, n, 0.5, 1.0) if n < 6 else (_crece(ob, f0, 5, 0.4, 1.0), B._key_life(ob, f0, f0 + n))
-        gs, tierra = B.mat("trozo", "#4db648", 0.8), B.mat("trozo_t", "#5b4433", 0.95)
+        gs, tierra = (B.mat("trozo" + e["cols"][0], e["cols"][0], 0.8), B.mat("trozo_t" + e["cols"][1], e["cols"][1], 0.95)) if e.get("cols") else (B.mat("trozo", "#4db648", 0.8), B.mat("trozo_t", "#5b4433", 0.95))
         for i in range(14):
             a, w = 6.283 * i / 14 + r.uniform(-.1, .1), s * r.uniform(0.28, 0.42)
             bpy.ops.mesh.primitive_cube_add(size=1)
@@ -809,6 +809,124 @@ def _add(e, f0):
                 ob.keyframe_insert("scale", frame=f)
             B._key_life(ob, a, b)
         _luz(pos + Vector((0, 0, 0.5 * s)), "#ff4fae", 500 * s * s, f0, n * 2, 0.3 * s)
+    elif t == "ojos":                                         # ojos que se encienden: camino = [(x, y, z), ...] centro de la cara por cuadro; mira hacia +y
+        P = e.get("camino") or [tuple(pos)] * (n + 1)
+        piv = bpy.data.objects.new("ojos", None)
+        bpy.context.scene.collection.objects.link(piv)
+        for i in range(n + 1):
+            piv.location = Vector(P[min(i, len(P) - 1)])
+            piv.keyframe_insert("location", frame=f0 + i)
+        dx, w, h = e.get("sep", 0.205), 0.150, 0.128
+        for lado in (-1, 1):
+            for k, (g, m) in enumerate([(1.34 - 0.07 * j, _mat("iris" + c, c, 2.6)) for j, c in enumerate(ARCOIRIS[::-1][1:6])] + [(0.80, _mat("aura_rayo_b", "#ffffff", 4.0))]):
+                V = []
+                for i in range(28):                                  # medio almendrado con el borde de arriba inclinado (enojado)
+                    a = 6.283 * i / 28
+                    x, z = math.cos(a) * w * g, math.sin(a) * h * g
+                    tope = 0.075 * g + 0.34 * x * lado
+                    V.append((lado * dx + x, 0.004 * k, min(z, tope)))
+                ob = _ob(V, [tuple(range(28))], [m], padre=piv)
+                for f in range(f0, f0 + n + 1):
+                    u = min(1, (f - f0 + 1) / 4)
+                    ob.scale = (1, 1, 1)
+                    ob.scale.z = u * (1 + 0.05 * math.sin(f * 1.9 + k))
+                    ob.keyframe_insert("scale", frame=f)
+                B._key_life(ob, f0, f0 + n)
+            V = [(lado * dx + q * 1.9, 0.03, z) for q, z in ((-1, 0), (0, 0.022), (1, 0), (0, -0.022))]      # destello finito que cruza el ojo
+            ob = _ob(V, [(0, 1, 2, 3)], [_mat("aura_rayo_b", "#ffffff", 4.0)], padre=piv)
+            for f in range(f0, f0 + n + 1):
+                u = (f - f0) / 10
+                ob.scale = (max(0.02, 1.5 * math.sin(min(3.1, 3.14 * u))) if u < 1 else 0.02, 1, 1)
+                ob.keyframe_insert("scale", frame=f)
+            B._key_life(ob, f0, f0 + min(n, 10))
+    elif t == "columna":                                      # columna de luz hasta el cielo con siete cintas de colores que suben girando
+        H, dur = 46.0, n
+        for k, (R0, c, a0) in enumerate(((0.55, "#ffffff", 0.95), (1.0, "#fff2b0", 0.42), (1.7, "#ff7ad9", 0.22), (2.5, "#5ad1ff", 0.07))):
+            V = [(math.cos(6.283 * i / 28) * R0, math.sin(6.283 * i / 28) * R0, z) for z in (0, H) for i in range(28)]
+            ob = _ob(V, [(i, (i + 1) % 28, 28 + (i + 1) % 28, 28 + i) for i in range(28)], [_fade(c, 2.4 if k == 0 else 1.6, f0, dur, a0, 0.45)])
+            ob.location = pos
+            for f in range(f0, f0 + dur + 1):
+                u = (f - f0) / dur
+                q = s * (0.25 + 1.5 * min(1, (f - f0) / 3)) * (1 - 0.72 * min(1, max(0, u - 0.12) / 0.88)) * (1 + 0.07 * math.sin(f * 2.3 + k))
+                ob.scale = (q, q, 1)
+                ob.keyframe_insert("scale", frame=f)
+            B._key_life(ob, f0, f0 + dur)
+        for k, c in enumerate(ARCOIRIS):
+            V, N = [], 90
+            for i in range(N + 1):
+                a, z = 6.283 * k / 7 + i * 0.16, H * i / N
+                R0 = 2.5 + 0.9 * math.sin(i * 0.11 + k)
+                g = 0.32 * math.sin(math.pi * min(1, i / 8 + 0.05) / 2)
+                V += [(math.cos(a) * R0, math.sin(a) * R0, z - g), (math.cos(a) * R0, math.sin(a) * R0, z + g)]
+            ob = _ob(V, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(N)], [_mat("iris" + c, c, 2.6)])
+            ob.location = pos
+            for f in range(f0, f0 + dur + 1):
+                u = (f - f0) / dur
+                q = s * (0.4 + 0.9 * min(1, (f - f0) / 4)) * (1 - 0.35 * u)
+                ob.scale = (q, q, min(1, (f - f0 + 1) / 3) * max(0.01, 1 - max(0, u - 0.7) / 0.3))
+                ob.rotation_euler = (0, 0, -0.33 * (f - f0))
+                ob.keyframe_insert("scale", frame=f)
+                ob.keyframe_insert("rotation_euler", frame=f)
+            B._key_life(ob, f0, f0 + dur)
+    elif t == "losas":                                        # el piso se quiebra en losas grandes que se despegan y quedan flotando, girando lento
+        arr, tie = B.mat("losa", e.get("col", "#c79a86"), 0.9), B.mat("losa_t", "#8d6257", 0.95)
+        for i in range(e.get("cuantas", 22)):
+            a = r.uniform(0, 6.283)
+            R0 = s * r.uniform(3.8, 14.0)
+            if math.sin(a) * R0 > 4.5 * s and abs(math.cos(a) * R0) < 5 * s:       # que no tapen a la cámara
+                a = -a
+            w, h = s * r.uniform(0.5, 1.7) * (1 if R0 > 7 * s else 0.6), r.uniform(1.2, 9.5) * s
+            m = r.randrange(4, 7)
+            V = [(math.cos(6.283 * j / m + 0.3 * math.sin(j * 7 + i)) * w * q, math.sin(6.283 * j / m + 0.3 * math.sin(j * 7 + i)) * w * q, z) for q, z in ((1, 0), (0.62, -0.75 * w)) for j in range(m)]
+            ob = _ob(V, [tuple(range(m)), tuple(range(2 * m - 1, m - 1, -1))] + [(j, m + j, m + (j + 1) % m, (j + 1) % m) for j in range(m)], [arr, tie], [0, 1] + [1] * m)
+            ob.visible_shadow = True
+            t0, g, ej = f0 + int(R0 / s * 0.35), r.uniform(0.25, 0.8) * r.choice((-1, 1)), r.uniform(-1, 1)
+            for f in range(f0, f0 + n + 1, 2):
+                u = max(0, (f - t0) / 24)
+                ob.location = pos + Vector((math.cos(a) * R0, math.sin(a) * R0, 0.02 + h * (1 - math.exp(-2.6 * u)) + (0.18 * math.sin(f * 0.13 + i) if u > 0 else 0)))
+                ob.rotation_euler = (g * u * 0.8, g * ej * u, a + g * u)
+                ob.keyframe_insert("location", frame=f)
+                ob.keyframe_insert("rotation_euler", frame=f)
+            B._key_life(ob, f0, f0 + n)
+    elif t == "anillos":                                      # siete aros de luz, uno de cada color, que giran alrededor del personaje
+        for k, c in enumerate(ARCOIRIS):
+            V, F, R0, g = [], [], s * (2.7 + 0.28 * k), 0.075 * s
+            for i in range(73):
+                a = 6.283 * i / 72
+                h = g * (0.35 + 0.65 * abs(math.sin(a / 2 * 3)))
+                for q in ((-h, -h), (h, -h), (h, h), (-h, h)):
+                    V.append((math.cos(a) * (R0 + q[0]), math.sin(a) * (R0 + q[0]), q[1]))
+            F = [(4 * i + j, 4 * i + 4 + j, 4 * i + 4 + (j + 1) % 4, 4 * i + (j + 1) % 4) for i in range(72) for j in range(4)]
+            ob = _ob(V, F, [_mat("iris" + c, c, 2.6)])
+            incl, vel = 0.25 + 0.17 * k, (1 if k % 2 else -1) * (2.2 + 0.35 * k)
+            for f in range(f0, f0 + n + 1):
+                u = min(1, (f - f0 + 1) / 8)
+                a = vel * (f - f0) / 24
+                ob.location = pos + Vector((0, 0, 3.0 * s + 0.15 * math.sin(f * 0.3 + k)))
+                ob.rotation_euler = (incl * math.cos(a), incl * math.sin(a), a)
+                ob.scale = ((0.2 + 0.8 * u) * (1 + 0.02 * math.sin(f + k)),) * 3
+                for c2 in ("location", "rotation_euler", "scale"):
+                    ob.keyframe_insert(c2, frame=f)
+            B._key_life(ob, f0, f0 + n)
+    elif t == "alas":                                         # alas de energía arcoíris: siete plumas por lado, aletean
+        for lado in (-1, 1):
+            piv = bpy.data.objects.new("alas", None)
+            bpy.context.scene.collection.objects.link(piv)
+            piv.location = pos + Vector((lado * 0.5 * s, -0.9 * s, 3.4 * s))
+            for f in range(f0, f0 + n + 1):
+                u = min(1, (f - f0 + 1) / 7)
+                piv.rotation_euler = (0, -lado * (0.10 + 0.20 * math.sin((f - f0) * 0.42)), lado * 0.30 * math.sin((f - f0) * 0.42 + 0.7))
+                piv.scale = ((0.05 + 0.95 * (1 - (1 - u) ** 3)) * s,) * 3
+                piv.keyframe_insert("rotation_euler", frame=f)
+                piv.keyframe_insert("scale", frame=f)
+            for k, c in enumerate(ARCOIRIS):
+                a, L, w = math.radians(66 - 19 * k), 6.6 - 0.52 * k, 0.95
+                for m, g, dy in ((_mat("iris" + c, c, 2.2), 1.0, 0.0), (_mat("aura_rayo_b", "#ffffff", 4.0), 0.22, 0.04)):
+                    d, q = Vector((lado * math.cos(a), 0, math.sin(a))), Vector((-lado * math.sin(a), 0, math.cos(a)))
+                    P = [(0.0, 0.10), (0.25, 0.75), (0.55, 1.0), (0.82, 0.62), (1.0, 0.0)]
+                    V = [d * L * x + q * w * g * y * 0.5 + Vector((0, dy - 0.05 * k, -0.7 * x * x)) for x, y in P] + [d * L * x - q * w * g * y * 0.5 + Vector((0, dy - 0.05 * k, -0.7 * x * x)) for x, y in P]
+                    ob = _ob(V, [(i, i + 1, i + 6, i + 5) for i in range(4)], [m], padre=piv)
+                    B._key_life(ob, f0, f0 + n)
     elif t == "esencia":                                      # un meme se deshace en cubitos de sus colores y todo vuela en remolino hasta "hasta"
         import os
         import numpy as np
