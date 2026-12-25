@@ -195,11 +195,11 @@ def build(k, opts):
     if pose == "llorar":                                         # lágrimas desde los ojos (hueso de la cabeza)
         for s in (-1, 1):
             for g in range(3):
-                l = k.sphere(0.13, (0, 0, 0), "#bae6fd", scale=(1, 1, 1.35), emit=0.7, rough=0.1)
+                l = k.sphere(0.13, (0, 0, 0), "#2f8fff", emit=0.35, rough=0.1)
                 l.parent, l.parent_type, l.parent_bone = ao, "BONE", "Bone.009"
                 for f in range(1, 262):
                     u = ((f / 24) * 1.2 + g / 3 + (0.15 if s > 0 else 0)) % 1.0
                     l.location = (s * (0.66 + 0.45 * u), 1.35 + 0.1 * u, 0.45 - 3.0 * u * u)
-                    l.scale = (min(1, u * 6),) * 3
+                    a = min(1, u * 6); l.scale = (0.7 * a, 0.7 * a, 1.25 * a)
                     l.keyframe_insert("location", frame=f)
                     l.keyframe_insert("scale", frame=f)
