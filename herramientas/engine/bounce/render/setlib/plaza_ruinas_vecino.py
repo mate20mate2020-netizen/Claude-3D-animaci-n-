@@ -4,6 +4,7 @@ import os
 import random
 
 import pueblo_kit as PK
+import realista
 import sets as S
 from sets import emit_mat, mat
 
@@ -81,18 +82,10 @@ def build(rng, lk):
                 return
             if (x, y) != (X, Y):
                 return super().casa(x, y, w, d, h, c, techo, yaw=yaw, frente=frente, puerta=puerta)
-            g, b = self.glass, self.B
-            self.glass = emit_mat("v_vidrio", "#ffe08a", 1.5)
-            if ROTA:
-                self.B = _B(b, (X, Y, W, D, H), muro, None)
-            KIT.casa(self, x, y, w, d, h, c, techo, yaw=yaw, frente=frente, puerta=puerta)
-            self.glass, self.B = g, b
-            for px in (-5.6, 5.6):                                   # la parte de atrás también tiene ventanas
-                for z in (4.2, 10.4):
-                    self.B.box((X + D / 2 + 0.1, Y + px, z), (0.3, 3.3, 3.9), self.white)
-                    self.B.box((X + D / 2 + 0.2, Y + px, z), (0.25, 2.6, 3.2), emit_mat("v_vidrio", "#ffe08a", 1.5))
-                    self.B.box((X + D / 2 + 0.35, Y + px, z), (0.12, 0.18, 3.2), self.white)
-                    self.B.box((X + D / 2 + 0.35, Y + px, z), (0.12, 2.6, 0.18), self.white)
+            if ROTA != "sin":
+                realista.derrumbe("vecino_rota" if ROTA else "vecino_antes", (X, Y, 0), 90, "#f0a9b4", "#a03c32", 0.0, fijo=0, ventana="#ffc46a", fuerza=1.3)
+            S.point((X, Y - 4, 7), "#ffd9a0", 700.0, 0.5)
+            S.point((X, Y + 4, 7), "#ffd9a0", 700.0, 0.5)
 
     viejo, R.Ruina = R.Ruina, V
     try:

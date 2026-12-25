@@ -156,7 +156,10 @@ T.c(0, (1.0, 13.5, 6.0), (0, -8.0, 5.0), 48, 0).c(33, (0.6, 11.5, 5.8), (0, -8.0
 T.tiembla = [(8, 14, 0.5)]
 
 # ---------------------------------------------------------------- 16: sale por el otro lado y deja su agujero
-T = E["16"] = Tramo(72, HUECO)
+T = E["16"] = Tramo(72, "plaza_ruinas_cruza")
+T.e(0, "derrumbe", archivo="vecino", pos=(52, Y, 0), yaw=90, cols=("#f0a9b4", "#a03c32"), frames=72, hollin=0.0, corre=-8)      # la casa se le viene abajo de verdad
+for q in ((0, 61, Y, 1.5, 5), (8, 60, Y + 3, 0, 6), (18, 60.5, Y - 3, 0, 7), (30, 60, Y + 1, 0, 7)):
+    T.e(q[0], "polvo_real", pos=q[1:4], s=q[4], frames=72 - q[0], n=3, seed=q[0], color="#d9b8b0")
 g = T.act["gary"] = Tr("gary", x=66.0, y=11.8, yaw=-82)
 MANOS = pose(tp=-10, hn=-12, la=(150, 20, 30), ra=(150, 20, 30), ll=(10, 10), rl=(-8, 10))
 g.k(0, dict(CINTURA, **{"head.turn": 46.0})).k(3, pose(tp=-20, hn=-16, la=(50, 80), ra=(50, 80), ll=(30, 10), rl=(-10, 12)), "out", x=66.4, y=13.0).k(16, SUSTO, "io").k(26, SUSTO).k(34, dict(MANOS), "back", yaw=60).k(46, MANOS).k(52, pose(tp=20, hn=-20, la=(110, 40), ra=(110, 40), ll=(16, 10), rl=(-14, 10)), "out", yaw=-60)
@@ -167,8 +170,7 @@ p = pacu(T, 59.0, z=1.3)
 DE_ESPALDAS = pose(tp=-84, hn=30, la=(10, 78), ra=(-6, 84), ll=(8, 20), rl=(2, 18))
 p.k(0, ESTRELLA).k(5, dict(ESTRELLA, **{"torso.pitch": -50.0}), "lin", x=66.5, z=1.6).k(8, DE_ESPALDAS, "in", x=68.5, z=0).k(12, dict(DE_ESPALDAS, **{"lleg.swing": 50.0, "rleg.swing": 40.0}), "out", x=70.0, z=1.2).k(16, DE_ESPALDAS, "in", x=71.2, z=0).k(28, DE_ESPALDAS, "out", x=72.6).k(40, DE_ESPALDAS).k(43, dict(DE_ESPALDAS, **{"lleg.swing": 20.0}), "io").k(47, DE_ESPALDAS, "io").k(71, DE_ESPALDAS)
 p.caras = [(0, "pain"), (28, "dizzy")]
-T.e(0, "piedras", pos=(59.5, Y, 4), s=2.2, frames=72, n=44, fuerza=9, empuje=(13, 0, 0), seed=6, cols=ROSA)
-T.e(0, "humo", pos=(60, Y, 4), s=4.0, frames=14, seed=7)
+T.e(0, "piedras", pos=(59.5, Y, 4), s=1.5, frames=72, n=16, fuerza=9, empuje=(13, 0, 0), seed=6, cols=ROSA)
 T.e(8, "corona", pos=(68.5, Y, 0), s=1.7, frames=10)
 T.e(8, "piedras", pos=(68.5, Y, 0), s=0.9, frames=40, n=12, fuerza=7, seed=9, cols=("#8a6a58", "#5b4038"))
 T.e(16, "corona", pos=(71.2, Y, 0), s=1.3, frames=9)

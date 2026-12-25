@@ -171,24 +171,20 @@ if G:                                                                  # el cuer
         for fc in e.id_data.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
             for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
 reg = {ob.name: [] for ob, _ in PIEZAS if "t" in ob}
-for f in range(0, N + 1):
+for f in range(0, N + 1 if not C.get("entera") else 0):
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
     for n in reg: m = bpy.data.objects[n].evaluated_get(dg).matrix_world; reg[n].append((*m.to_translation(), *m.to_quaternion()))
 bpy.ops.rigidbody.world_remove()
 for o in list(bpy.data.objects):
     if not o.name.startswith("pz_"): bpy.data.objects.remove(o)
-for n, K in reg.items():
-    o = bpy.data.objects[n]; o.animation_data_clear(); o.rotation_mode = "QUATERNION"; t0 = max(0, o["t"] - 1); prev = None; KK = []
-    for f, k in enumerate(K):
-        q = list(k[3:]); 
-        if prev and sum(a * b for a, b in zip(q, prev)) < 0: q = [-a for a in q]
-        prev = q; KK.append(list(k[:3]) + q)
-    o.keyframe_insert("location", frame=0); o.keyframe_insert("rotation_quaternion", frame=0)
-    fs = [f for f in range(t0, N + 1) if f == t0 or f == N or max(abs(a - b) for a, b in zip(KK[f], KK[f - 1])) > 2e-4]
-    for fc in o.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
-        j = fc.array_index + (0 if fc.data_path == "location" else 3)
-        fc.keyframe_points.clear(); fc.keyframe_points.add(len(fs)); fc.keyframe_points.foreach_set("co", [q for f in fs for q in (f, KK[f][j])])
-        fc.keyframe_points.foreach_set("interpolation", [1] * len(fs)); fc.update()
+import numpy as np
+if not C.get("final"):                                                # todo en una malla; el movimiento de cada pedazo va aparte (.npz) y el motor mueve los vértices
+    mov = [o for o, _ in PIEZAS if "t" in o]; ce = np.zeros((len(mov) + 1, 3), np.float32); tr = np.zeros((N + 1, len(mov) + 1, 7), np.float32); tr[:, 0, 3] = 1
+    for o, _ in PIEZAS:
+        k = mov.index(o) + 1 if "t" in o else 0
+        o.data.attributes.new("pz", "INT", "POINT").data.foreach_set("value", [k] * len(o.data.vertices)); o.animation_data_clear()
+    for k, o in enumerate(mov): ce[k + 1] = o.location; tr[:, k + 1] = np.array(reg[o.name]); del o["t"]
+    np.savez_compressed(sal[:-6] + ".npz", ce=ce, tr=tr); reg = {}
 if C.get("final"):                                                    # solo interesa cómo queda: todo quieto en una malla
     for o, _ in PIEZAS:
         if o.name in reg: k = reg[o.name][-1]; o.animation_data_clear(); o.location = k[:3]; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = k[3:]; del o["t"]
@@ -197,8 +193,14 @@ if C.get("final"):                                                    # solo int
     vivos = set(bpy.data.objects); PIEZAS = [q for q in PIEZAS if _hay(q)]; reg = {}
 quietas = [o for o, _ in PIEZAS if "t" not in o]                          # lo que no se mueve va todo junto en una sola malla (más rápido)
 if quietas:
-    with bpy.context.temp_override(active_object=quietas[0], selected_editable_objects=quietas, selected_objects=quietas): bpy.ops.object.join()
-    quietas[0].name = "pz_quieta"
+    bpy.ops.object.select_all(action="DESELECT"); bpy.context.view_layer.update()
+    for o in quietas: o.select_set(True)
+    bpy.context.view_layer.objects.active = quietas[0]
+    bpy.ops.object.join(); q0 = quietas[0]
+    for o in list(bpy.data.objects):
+        if o != q0: bpy.data.objects.remove(o)
+    print("junta", len(bpy.data.objects), len(q0.data.vertices))
+    q0.name = "pz_quieta"
 print("LISTO", len(PIEZAS), "piezas,", sueltas, "sueltas")
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=sal, compress=True)

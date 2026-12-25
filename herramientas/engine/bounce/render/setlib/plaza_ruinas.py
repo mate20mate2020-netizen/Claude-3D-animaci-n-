@@ -1,4 +1,5 @@
 """La plaza del pueblo después de que cae la bestia: municipalidad aplastada, casas quemadas, sin guirnaldas (especial de Año Nuevo)."""
+import math
 import random
 
 import pueblo_kit as PK
@@ -29,9 +30,11 @@ class Ruina(PK.Kit):
             self.B.box((a, b, u * h), s, realista.pbr("red_brick_03", None, 3.0, 0.4, brillo=1.4) if i % 3 else realista.pbr("concrete_debris", None, 5.0, 0.4), yaw=self.r.uniform(0, 180))
 
     def casa(self, x, y, w, d, h, c, techo, yaw=0.0, frente="alero", puerta=0.0):
-        if (x, y) == (25, -31) and not getattr(PK, "CASA_SANA", False):                                  # a esta le pega el zarpazo
-            return realista.derrumbe("ruina_3", (x, y, 0), yaw, c, techo, 0.6, fijo=0, ventana="#ff6a1c", fuerza=1.2)
-        if y < 40 and abs(x) < 50 and (x, y) != (25, -31):          # las que se ven de cerca: rotas de verdad
+        if (x, y) == (25, -31) and getattr(PK, "CASA_SANA", False):
+            return None if PK.CASA_SANA == "sin" else realista.derrumbe("zarpazo_antes", (x, y, 0), yaw, c, techo, 0.45, fijo=0, ventana="#ff9a38", fuerza=1.1)
+        if (x, y) == (25, -31):                                  # a esta le pega el zarpazo
+            return realista.derrumbe("zarpazo_rota", (x, y, 0), yaw, c, techo, 0.45, fijo=0, ventana="#ff6a1c", fuerza=1.2)
+        if y < 40 and abs(x) < 53 and math.hypot(x, y) < 70 and (x, y) != (25, -31):          # las que se ven de cerca: rotas de verdad
             Ruina._i += 1
             return realista.derrumbe("ruina_%d" % (1 + Ruina._i % 2), (x, y, 0), yaw, c, techo, 0.6, fijo=0, ventana="#ff6a1c", fuerza=1.2)
         super().casa(x, y, w, d, h, c, techo, yaw=yaw, frente=frente, puerta=puerta)

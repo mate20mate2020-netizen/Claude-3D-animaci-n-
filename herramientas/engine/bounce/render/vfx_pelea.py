@@ -16,6 +16,17 @@ ARCOIRIS = ("#ff2d55", "#ff9500", "#ffe600", "#34e36a", "#22d3ff", "#3b6bff", "#
 COLOR_SOLO = {"diez": ("#74c0fc", "#ffffff", "#ffd25a"), "siete": ("#e5162a", "#19b45a", "#ffd23f"), "pueblo": ("#ffe07a", "#ffffff", "#ffb3c7")}
 
 
+def _cubo():
+    """Cubo de 1 sin pasar por bpy.ops (que recalcula toda la escena cada vez)."""
+    v = [(x, y, z) for x in (-.5, .5) for y in (-.5, .5) for z in (-.5, .5)]
+    me = bpy.data.meshes.new("cubo")
+    me.from_pydata(v, [], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+    me.update()
+    ob = bpy.data.objects.new("cubo", me)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+
 def _mat(n, c, s, a=1.0):
     if n not in _M:
         _M[n] = B.emit_mat("vfx_" + n, c, s, alpha=a)
@@ -550,7 +561,7 @@ def _add(e, f0):
             _nubes([(r, pos, pos + Vector((r.uniform(-0.5, 0.5), r.uniform(-0.5, 0.5), r.uniform(2.4, 3.8) * s)), s * r.uniform(0.28, 0.5))], m, a, n * 2 // 3, 1.0, 0.95)
     elif t == "derrumbe":                                     # casa real que se rompe (simulada antes con herramientas/simula_casa.py)
         import realista
-        realista.derrumbe(e["archivo"], pos, e.get("yaw", 0.0), *e.get("cols", ("#f4c08a", "#a03c32")), hollin=e.get("hollin", 0.35), f0=f0, fijo=e.get("fijo"), espejo=e.get("espejo", False))
+        realista.derrumbe(e["archivo"], pos, e.get("yaw", 0.0), *e.get("cols", ("#f4c08a", "#a03c32")), hollin=e.get("hollin", 0.35), f0=f0 + e.get("corre", 0), fijo=e.get("fijo"), espejo=e.get("espejo", False))
     elif t == "polvo_real":
         import realista
         realista.polvo(e, r, pos, f0, n, _pivote, B._key_life)
@@ -588,8 +599,7 @@ def _add(e, f0):
     elif t == "brasas":                                       # chispitas de fuego que suben flotando
         m = _mat("brasa", "#ff9a3a", 4.0)
         for _ in range(e.get("n", 40)):
-            bpy.ops.mesh.primitive_cube_add(size=1)
-            ob = bpy.context.object
+            ob = _cubo()
             ob.data.materials.append(m)
             ob.visible_shadow = False
             w = r.uniform(0.05, 0.13)
@@ -618,11 +628,14 @@ def _add(e, f0):
     elif t == "piedras":                                      # el piso salta en pedazos, con peso
         c1, c2 = e.get("cols", ("#3f9a3c", "#5b4433"))
         gs, tierra = B.mat("trozo" + c1, c1, 0.8), B.mat("trozo_t" + c2, c2, 0.95)
+        if c1 in ("#c98a78", "#f0a9b4", "#8a6a58", "#dba768"):               # ladrillo, piso y madera con foto de verdad
+            import realista
+            gs = realista.pbr("dark_wooden_planks", None, 0.8, brillo=2.2) if c1 == "#dba768" else realista.pbr("concrete_debris" if c1 != "#f0a9b4" else "painted_brick", c1, 1.6)
+            tierra = gs if c1 == "#dba768" else realista.pbr("red_brick_03", None, 0.7, brillo=1.4)
         v0, G = e.get("fuerza", 9.0), 26.0
         for _ in range(e.get("n", 16)):
             w = s * r.uniform(0.12, 0.42)
-            bpy.ops.mesh.primitive_cube_add(size=1)
-            ob = bpy.context.object
+            ob = _cubo()
             for v in ob.data.vertices:
                 v.co = Vector([c * r.uniform(0.6, 1.15) for c in v.co])
             ob.data.materials.append(gs)
@@ -659,11 +672,11 @@ def _add(e, f0):
         ob = _ob(V, F, [B.mat("grieta", "#1c241b", 1.0)])
         ob.location = pos
         _crece(ob, f0, n, 0.5, 1.0) if n < 6 else (_crece(ob, f0, 5, 0.4, 1.0), B._key_life(ob, f0, f0 + n))
+        e = dict({"cols": ("#c98a78", "#5b4038")}, **e)
         gs, tierra = (B.mat("trozo" + e["cols"][0], e["cols"][0], 0.8), B.mat("trozo_t" + e["cols"][1], e["cols"][1], 0.95)) if e.get("cols") else (B.mat("trozo", "#4db648", 0.8), B.mat("trozo_t", "#5b4433", 0.95))
         for i in range(14):
             a, w = 6.283 * i / 14 + r.uniform(-.1, .1), s * r.uniform(0.28, 0.42)
-            bpy.ops.mesh.primitive_cube_add(size=1)
-            ob = bpy.context.object
+            ob = _cubo()
             ob.data.materials.append(gs)
             ob.data.materials.append(tierra)
             for f in ob.data.polygons:
@@ -748,8 +761,7 @@ def _add(e, f0):
                     B._key_life(ob, f, min(f + 1, f0 + n))
         for _ in range(e.get("n", 34)):                              # chispas alargadas que suben
             a, R0, fa, vel = r.uniform(0, 6.283), s * r.uniform(1.8, 5.0), r.uniform(0, 1), r.uniform(9, 17)
-            bpy.ops.mesh.primitive_cube_add(size=1)
-            ob = bpy.context.object
+            ob = _cubo()
             ob.data.materials.append(r.choice(IRIS or (ray, ray, bl)))
             ob.visible_shadow = False
             w = s * r.uniform(0.025, 0.055)

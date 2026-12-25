@@ -114,16 +114,18 @@ T.c(0, (2.5, 31, 3.0), (0, -12, 11.5), 56, -3).c(55, (-2.0, 28, 2.6), (0, -12, 1
 T.tiembla = [(0, 56, 0.16)]
 
 # ---------------------------------------------------------------- 6: el zarpazo que revienta una casa
-for nom, n, d, fondo in (("6a", 13, 0, "plaza_ruinas_casa"), ("6b", 38, 13, RUINAS)):          # d = cuadros que ya pasaron
+for nom, n, d, fondo in (("6a", 13, 0, "plaza_ruinas_casa"), ("6b", 38, 13, "plaza_ruinas_sin")):          # d = cuadros que ya pasaron
     T = E[nom] = Tramo(n, fondo)
     bestia(T, "golpe:%.4f" % (d / 24), 10.5, -47, yaw=-14)
     incendio(T, 0, [q for q in FUEGOS if q[0] != 25])
     if d:
-        T.e(0, "piedras", pos=(24, -25, 4), s=5.0, frames=38, n=44, fuerza=20, seed=6)
-        T.e(0, "fuego", pos=(24, -25, 7), s=14, frames=30, n=14, seed=2)
-        T.e(0, "corona", pos=(24, -25, 0), s=17, frames=14)
+        T.e(0, "derrumbe", archivo="zarpazo", pos=(25, -31, 0), yaw=8, cols=("#f2dd8c", "#b8433a"), frames=38, hollin=0.45)
+        for q in ((2, 25, -22, 2, 9), (9, 20, -21, 0, 11), (16, 29, -21, 0, 11)):
+            T.e(q[0], "polvo_real", pos=q[1:4], s=q[4], frames=38 - q[0], n=3, seed=q[0])
+        T.e(0, "fuego", pos=(27, -25, 8), s=6, frames=12, n=9, seed=2)
+        T.e(0, "corona", pos=(24, -25, 0), s=9, frames=9)
         T.e(1, "onda", pos=(24, -22, 7), yaw=0, seed=5, frames=11, s=16)
-        T.e(5, "llamas", pos=(25, -26, 2.5), s=15, ancho=17, frames=36, seed=9)
+        T.e(12, "llamas", pos=(25, -26, 2.5), s=15, ancho=17, frames=28, prende=1, seed=9)
         T.c(0, (31, 13, 2.6), (20, -28, 10.6), 56, -3).c(37, (28, 15, 3.0), (19, -28, 11.0), 56, 1)
         T.tiembla = [(0, 18, 0.9)]
     else:

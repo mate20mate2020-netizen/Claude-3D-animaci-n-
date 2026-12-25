@@ -639,6 +639,9 @@ for _fi, _fr in enumerate(frames):
         if _st and _st["loc"][2] < -0.08:
             HOLE_Z[(_n, _fi + 1)] = _ground_z(_st["loc"][0], _st["loc"][1])
 bpy.app.handlers.frame_change_pre.append(_apply_frame)
+if os.environ.get("UNA_SOMBRA"):                                       # solo la luz principal hace sombra (3 veces más rápido)
+    for _l in bpy.data.lights:
+        if _l.type != "SUN": _l.use_shadow = False
 
 # linear interpolation between the per-frame keys (motion blur samples between frames)
 for ob in list(bpy.data.objects) + [cam.data]:

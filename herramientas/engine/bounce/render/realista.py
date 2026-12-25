@@ -90,74 +90,104 @@ def materiales(pared, techo, hollin=0.35, ventana="#ff9a38", fuerza=1.1):
                 marco=pbr("dark_wooden_planks", "#e9e4d8", 5.0, hollin * 0.7, True), vidrio=vidrio(ventana, fuerza), mueble=pbr("dark_wooden_planks", "#b98a5c", 4.0, hollin, True))
 
 
+def _anima(ob, npz, f0):
+    """Mueve los pedazos cuadro por cuadro en una sola malla (mucho más rápido que miles de objetos)."""
+    import numpy as np
+    d = np.load(npz); tr, ce = d["tr"], d["ce"]
+    me = ob.data; n = len(me.vertices)
+    co = np.empty(n * 3, np.float32); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3) + np.array(ob.location, np.float32)
+    ob.location = (0, 0, 0)
+    pz = np.empty(n, np.int32); me.attributes["pz"].data.foreach_get("value", pz)
+    rel = co - ce[pz]
+    nombre = me.name
+
+    def pon(sc, dg=None):
+        t = tr[max(0, min(len(tr) - 1, sc.frame_current - f0))][pz]
+        w, u = t[:, 3:4], t[:, 4:7]
+        c = 2 * np.cross(u, rel)
+        m = bpy.data.meshes[nombre]
+        m.vertices.foreach_set("co", (rel + w * c + np.cross(u, c) + t[:, :3]).ravel()); m.update()
+    pon.__name__ = "casa_" + nombre
+    bpy.app.handlers.frame_change_pre.append(pon)
+    pon(bpy.context.scene)
+
+
 def derrumbe(archivo, pos=(0, 0, 0), yaw=0.0, pared="#f4c08a", techo="#a03c32", hollin=0.35, f0=None, fijo=None, espejo=False, escala=1.0, **k):
     """Trae una casa simulada. f0: cuadro del video en que arranca su animación; fijo: deja la casa quieta como estaba en ese cuadro de la simulación."""
     ruta = archivo if os.path.isabs(archivo) else f"{RAIZ}/casas/{archivo}.blend"
-    with bpy.data.libraries.load(ruta) as (de, a):
-        a.objects = [o for o in de.objects if o.startswith("pz_")]
+    if ruta not in _M:
+        with bpy.data.libraries.load(ruta) as (de, a):
+            a.objects = [o for o in de.objects if o.startswith("pz_")]
+        _M[ruta] = list(a.objects)
+    obs = [o.copy() for o in _M[ruta]]                                   # la misma malla sirve para todas las casas iguales
+    if fijo is None and os.path.exists(ruta[:-6] + ".npz"):
+        for o in obs: o.data = o.data.copy()
     M = {}
     base = materiales(pared, techo, hollin, **k)
     guia = bpy.data.objects.new("casa_guia", None)
     bpy.context.scene.collection.objects.link(guia)
     guia.location, guia.rotation_euler = pos, (0, 0, math.radians(yaw))
     guia.scale = (-escala if espejo else escala, escala, escala)
-    for ob in a.objects:
+    for ob in obs:
         bpy.context.scene.collection.objects.link(ob)
         ob.parent = guia
         for i, m in enumerate(ob.data.materials):
             q = m.name.split("cr_")[-1].split(".")[0]
-            ob.data.materials[i] = base[q]
-        ad = ob.animation_data
-        if ad and ad.action:
-            fcs = ad.action.layers[0].strips[0].channelbags[0].fcurves
-            if fijo is not None:
-                for fc in fcs:
-                    v = fc.evaluate(fijo)
-                    if fc.data_path == "location": ob.location[fc.array_index] = v
-                    else: ob.rotation_quaternion[fc.array_index] = v
-                ob.animation_data_clear()
-            elif f0:
-                for fc in fcs:
-                    n = len(fc.keyframe_points); co = [0.0] * (2 * n)
-                    fc.keyframe_points.foreach_get("co", co)
-                    co[::2] = [x + f0 for x in co[::2]]
-                    fc.keyframe_points.foreach_set("co", co); fc.update()
-    if fijo is not None and len(a.objects) > 1:                      # todo en una malla: se dibuja más rápido
-        with bpy.context.temp_override(active_object=a.objects[0], selected_editable_objects=a.objects, selected_objects=a.objects):
-            bpy.ops.object.join()
+            ob.material_slots[i].link = "OBJECT"; ob.material_slots[i].material = base[q]
+    if fijo is None and os.path.exists(ruta[:-6] + ".npz"):
+        _anima(obs[0], ruta[:-6] + ".npz", f0 or 0)
     return guia
 
 
-def _cartel(carpeta, frames, luz, sumar, ciclo, corr=0, desde=1, humo=None, alfa=1.0):
-    """Material de una secuencia PNG. sumar: el negro es transparente (fuego)."""
-    fs = sorted(glob.glob(f"{RAIZ}/fx/{carpeta}/*.png"))
-    m = bpy.data.materials.new("cartel_" + carpeta)
+LAMINAS = {"fuego": (58, 8, 8), "polvo": (46, 7, 7)}                       # cuadros, columnas, filas
+
+
+def _cartel(tipo, luz, sumar, tinte=None):
+    """Un solo material para todas las llamas (o nubes): la lámina tiene todos los cuadros. El color del objeto dice qué cuadro (rojo, /100) y cuánto se ve (verde)."""
+    k = ("cartel", tipo, luz, tinte)
+    if k in _M:
+        return _M[k]
+    _, C, F = LAMINAS[tipo]
+    m = bpy.data.materials.new("cartel_" + tipo)
     m.use_nodes = True
     m["no_haze"] = True
     nt = m.node_tree
     nt.nodes.clear()
     N, L = nt.nodes.new, nt.links.new
-    t = N("ShaderNodeTexImage")
-    t.image = bpy.data.images.load(fs[0])
-    t.image.source = "SEQUENCE"
-    t.extension = "CLIP"
-    u = t.image_user
-    u.frame_duration, u.frame_start, u.frame_offset, u.use_cyclic, u.use_auto_refresh = len(fs), desde - corr, int(os.path.basename(fs[0])[:4]) - 1, ciclo, True
+
+    def mate(op, a, b):
+        x = N("ShaderNodeMath"); x.operation = op
+        for q, v in ((0, a), (1, b)):
+            if hasattr(v, "node"): L(v, x.inputs[q])
+            else: x.inputs[q].default_value = v
+        return x.outputs[0]
+    oi, uv = N("ShaderNodeObjectInfo"), N("ShaderNodeUVMap")
+    sc, su = N("ShaderNodeSeparateColor"), N("ShaderNodeSeparateXYZ")
+    L(oi.outputs["Color"], sc.inputs[0]); L(uv.outputs[0], su.inputs[0])
+    n = mate("ROUND", mate("MULTIPLY", sc.outputs[0], 100.0), 0)
+    fila = mate("FLOOR", mate("DIVIDE", mate("ADD", n, 0.01), C), 0)
+    col = mate("SUBTRACT", n, mate("MULTIPLY", fila, C))
+    u = mate("DIVIDE", mate("ADD", col, mate("ADD", mate("MULTIPLY", su.outputs[0], 0.99), 0.005)), C)
+    v = mate("SUBTRACT", 1.0, mate("DIVIDE", mate("SUBTRACT", mate("ADD", fila, 1.0), mate("ADD", mate("MULTIPLY", su.outputs[1], 0.99), 0.005)), F))
+    cv = N("ShaderNodeCombineXYZ"); L(u, cv.inputs[0]); L(v, cv.inputs[1])
+    t = N("ShaderNodeTexImage"); t.image = bpy.data.images.load(f"{RAIZ}/fx/{tipo}_lamina.png", check_existing=True); L(cv.outputs[0], t.inputs[0])
     em, tr, mx, out = N("ShaderNodeEmission"), N("ShaderNodeBsdfTransparent"), N("ShaderNodeMixShader"), N("ShaderNodeOutputMaterial")
+    L(t.outputs[0], em.inputs[0]); em.inputs[1].default_value = luz
     if sumar:
-        L(t.outputs[0], em.inputs[0]); em.inputs[1].default_value = luz
         sp = N("ShaderNodeSeparateColor"); L(t.outputs[0], sp.inputs[0])
         r = N("ShaderNodeMapRange"); r.inputs[1].default_value, r.inputs[2].default_value = 0.02, 0.75; L(sp.outputs[0], r.inputs[0]); fac = r.outputs[0]
     else:
-        if humo:
-            x = N("ShaderNodeMix"); x.data_type, x.blend_type = "RGBA", "MULTIPLY"; x.inputs[0].default_value = 1; L(t.outputs[0], x.inputs[6]); x.inputs[7].default_value = _hex(humo); L(x.outputs[2], em.inputs[0])
-        else:
-            L(t.outputs[0], em.inputs[0])
-        em.inputs[1].default_value = luz; fac = t.outputs[1]
-    mu = N("ShaderNodeMath"); mu.operation = "MULTIPLY"; L(fac, mu.inputs[0]); mu.inputs[1].default_value = alfa
-    L(mu.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0])
+        fac = t.outputs[1]
+        if tinte:
+            x = N("ShaderNodeMix"); x.data_type, x.blend_type = "RGBA", "MULTIPLY"; x.inputs[0].default_value = 1; L(t.outputs[0], x.inputs[6]); x.inputs[7].default_value = _hex(tinte); L(x.outputs[2], em.inputs[0])
+    L(mate("MULTIPLY", fac, sc.outputs[1]), mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0])
     m.surface_render_method = "BLENDED"
-    return m, mu.inputs[1]
+    _M[k] = m
+    return m
+
+
+def _cuadro(ob, f, n, alfa=1.0):
+    ob.color = (n / 100.0, alfa, 0, 1); ob.keyframe_insert("color", frame=f)
 
 
 def _plano(w, h, base=0.0):
@@ -175,22 +205,23 @@ def fuego(e, r, pos, f0, n, pivote, vida):
     s, w = 0.66 * e.get("s", 6.0), 0.55 * e.get("ancho", e.get("s", 6.0))
     k = max(1, round(w / (s * 0.62)))
     for i in range(k + 1):
-        m, _ = _cartel("fuego", 0, 1.7, True, True, r.randrange(56), 1)
+        m, ini = _cartel("fuego", 1.7, True), r.randrange(58)
         q = pivote(pos + Vector(((i / max(1, k) - 0.5) * w * 0.72, r.uniform(-0.6, 0.6) - 0.4 * (i % 2), -0.06 * s)))
         ob = _plano(s * 1.12, s * 1.68 * r.uniform(0.8, 1.15), 0.0); ob.data.materials.append(m); ob.parent = q
         if r.random() < 0.5: ob.scale.x = -1
         ob.location.z = 0.12 * i
+        for f in range(max(0, f0 - 1), f0 + n + 1): _cuadro(ob, f, (f + ini) % 58)
         if not e.get("ya", True) or e.get("prende"):
             for f, v in ((f0, 0.05), (f0 + 10, 1.0)): ob.scale.y = v; ob.keyframe_insert("scale", frame=f)
         vida(ob, f0, f0 + n)
     for i in range(e.get("humo", 2)):                                # humo negro que sube despacio
         per = 46; 
         for a in range(f0 - r.randrange(per), f0 + n, per // 2):
-            m, al = _cartel("polvo", 46, 0.5, False, False, 0, a, "#3a3034", 0.0)
+            m = _cartel("polvo", 0.5, False, "#3a3034")
             q = pivote(pos + Vector((r.uniform(-.3, .3) * w, -2.0, s * 0.8))); ob = _plano(s * 2.4, s * 1.9, 0.0); ob.data.materials.append(m); ob.parent = q
-            for f in range(max(f0, a), min(a + per, f0 + n) + 1, 3):
-                u = (f - a) / per; ob.location.y = s * 1.5 * u; ob.scale = (0.6 + 0.8 * u,) * 3; al.default_value = 0.55 * math.sin(math.pi * min(1, u))
-                ob.keyframe_insert("location", frame=f); ob.keyframe_insert("scale", frame=f); al.keyframe_insert("default_value", frame=f)
+            for f in range(max(f0, a), min(a + per, f0 + n) + 1):
+                u = (f - a) / per; ob.location.y = s * 1.5 * u; ob.scale = (0.6 + 0.8 * u,) * 3; _cuadro(ob, f, min(45, f - a), 0.55 * math.sin(math.pi * min(1, u)))
+                ob.keyframe_insert("location", frame=f); ob.keyframe_insert("scale", frame=f)
             vida(ob, max(f0, a), min(a + per, f0 + n))
     if e.get("luz", True):
         d = bpy.data.lights.new("fuego_luz", "POINT"); d.color, d.shadow_soft_size = _hex("#ff7a2a")[:3], 0.35 * s
@@ -203,12 +234,12 @@ def polvo(e, r, pos, f0, n, pivote, vida):
     s = e.get("s", 6.0)
     for i in range(e.get("n", 4)):
         a = f0 + (i * 2 if i else 0)
-        m, al = _cartel("polvo", 46, e.get("luz", 0.62), False, False, 0, a, e.get("color", "#c9a894"), 0.0)
+        m = _cartel("polvo", e.get("luz", 0.62), False, e.get("color", "#c9a894"))
         q = pivote(pos + Vector((r.uniform(-.45, .45) * s, r.uniform(-.3, .3) * s, 0))); g = r.uniform(0.8, 1.3)
         ob = _plano(s * 2.6 * g, s * 2.05 * g, 0.12 * s); ob.data.materials.append(m); ob.parent = q
         if i % 2: ob.scale.x = -1
         sx = ob.scale.x; T = min(44, n - (a - f0))
-        for f in range(a, a + T + 1, 2):
-            u = (f - a) / 44; ob.location.y = s * 0.35 * u; ob.scale = (sx * (0.75 + 0.7 * u ** 0.6), 0.75 + 0.7 * u ** 0.6, 1); al.default_value = e.get("alfa", 0.85) * (1 - u) ** 0.8
-            ob.keyframe_insert("location", frame=f); ob.keyframe_insert("scale", frame=f); al.keyframe_insert("default_value", frame=f)
+        for f in range(a, a + T + 1):
+            u = (f - a) / 44; ob.location.y = s * 0.35 * u; ob.scale = (sx * (0.75 + 0.7 * u ** 0.6), 0.75 + 0.7 * u ** 0.6, 1); _cuadro(ob, f, min(45, f - a), e.get("alfa", 0.85) * (1 - u) ** 0.8)
+            ob.keyframe_insert("location", frame=f); ob.keyframe_insert("scale", frame=f)
         vida(ob, a, a + T)

@@ -19,12 +19,7 @@ def sigue(T, a, f0, f1, s=0.7, rojo=False, seed=2, piso=True, **k):
     T.e(f0, "aura_viva", camino=cam, s=s, frames=f1 - f0, seed=seed, piso=piso, **dict(dict(luz=900, n=18), **(AURA_R if rojo else {}), **k))
 
 
-COLORES = (("#f4c08a", "#a03c32"), ("#86bdea", "#3f5f94"), ("#a5d69a", "#5a6b80"), ("#f2dd8c", "#b8433a"), ("#c3aeec", "#4a6fae"))
-
-
-def casa(T, x, y, col, golpes=(), seed=1, **k):
-    """Casa que se rompe de verdad: golpes = [(cuadro, (x, y, z), radio, fuerza, empuje)]."""
-    T.e(0, "rompe", pos=(x, y, 0), cols=COLORES[col], golpes=list(golpes), frames=T.n, seed=seed, **k)
+from casas import COLORES, casa, pide  # noqa: E402
 
 
 def mudar(k, fondo, dy=Y):
@@ -122,7 +117,8 @@ for f in range(13, 33, 3):
     T.e(f, "chispas", pos=(0, Y + 0.7, 4.3), s=1.5, frames=4, n=8, seed=f)
     T.e(f, "luz", pos=(0, Y + 4, 5), color="#ffffff" if f % 2 else "#c9a0ff", energia=450, frames=2, radio=0.6)
 for i, sx in enumerate((1, -1)):                                        # la onda se lleva puestas las dos casas de atrás
-    casa(T, 11.0 * sx, -14, i + 1, [(35, (3.0 * sx, -4, 3), 30, 26, (10 * sx, -12, 8))], seed=3 + i)
+    casa(T, 11.0 * sx, -14, i + 1, dict(f=35, de=[-5.5 * sx, 5.5, 3.0], a=[4.5 * sx, -4.0, 6.0], tarda=4, r=6.2, fuerza=420), seed=3 + i, cae=0.95)
+    T.e(37, "polvo_real", pos=(9.0 * sx, -8, 0), s=8, frames=15, n=3, seed=i)
 T.e(33, "esfera", pos=(0, Y - 1.5, 4.4), s=4.6, frames=9, seed=4, rayos=5)
 T.e(33, "onda", pos=(0, Y, 4.0), yaw=0, seed=8, frames=12, s=12)
 T.e(33, "fuego", pos=(0, Y - 2.0, 4.0), s=2.6, frames=16, n=10, seed=5)
@@ -153,8 +149,10 @@ for f in range(0, 31, 2):
 r.k(33, MANO_PISO, "lin", x=-42.5, z=0).k(53, dict(MANO_PISO, **{"head.nod": -30.0}), "out", x=-43.5)
 r.caras = [(0, "scream"), (32, "pain"), (44, "furious")]
 for i, cx in enumerate((-15.0, -25.5, -36.0)):
-    g = round((abs(cx) - 4 - 4.2) / 1.24)
-    casa(T, cx, Y, (0, 3, 4)[i], [(g, (cx + 3.0, Y + 5.5, 3.4), 17, 15, (-20, -15, 7))], seed=11 + i, w=8.5, d=9, h=8.5)
+    g = round((abs(cx) - 4 - 4.9) / 1.24)
+    casa(T, cx, Y, (0, 3, 4)[i], dict(f=g, de=[4.9, 3.4, 4.4], a=[-4.9, 3.4, 4.0], tarda=8, r=3.7, fuerza=340), seed=11 + i, w=8.5, d=9, h=8.5, cae=0.85)
+    for q in ((0, 4.5, 4.6, 2, 4.5), (8, -4.5, 4.6, 2, 5.5), (15, 0, 5.4, 0, 6.5)):
+        if g + q[0] < 50: T.e(g + q[0], "polvo_real", pos=(cx + q[1], Y + q[2], q[3]), s=q[4], frames=54 - g - q[0], n=3, seed=g + q[0])
     T.e(g, "fuego", pos=(cx + 3, Y + 1, 4.0), s=2.2 + 0.3 * i, frames=18, n=10, seed=20 + i)
     T.e(g, "onda", pos=(cx + 4.5, Y + 4.6, 4.0), yaw=0, seed=5 + i, frames=9, s=7)
     T.e(g, "luz", pos=(cx + 2, Y + 8, 6), color="#ffb060", energia=1300, frames=6, radio=1.5)
@@ -235,7 +233,8 @@ bestia(T, "rugido", 0, -40)
 incendio(T, 0)
 RELLENO(T, 0, 26, 1500)
 for i, (x, g, f) in enumerate(((13.0, 12, 10), (-13.0, 10, 24), (0.5, 0, 38))):          # y las casas de abajo pagan los platos rotos
-    casa(T, x, -13, (3, 0, 4)[i], [(f + 1, (x * 0.6, -6, 6), 26, 24, (x * 0.6, -14, 8))], seed=31 + i)
+    casa(T, x, -13, (3, 0, 4)[i], dict(f=f + 1, de=[-x * 0.35, 6.0, 7.5], a=[x * 0.25, -4.0, 3.5], tarda=4, r=5.4, fuerza=380), seed=31 + i, cae=0.9)
+    T.e(f + 4, "polvo_real", pos=(x, -7, 0), s=8, frames=T.n - f - 4, n=3, seed=i)
 p, r = T.act["pacu"], T.act["rival"]
 for i, (cx, cz, f) in enumerate(((0, 6.5, 0), (-3.4, 12, 7), (3.4, 9.5, 14), (-2.6, 5.5, 21), (1.6, 14, 28), (0, 7, 36))):
     f1 = min(50, f + (6 if i < 5 else 14))
@@ -275,7 +274,7 @@ r.caras = [(0, "scream")]
 r.no.append((9, 99))
 MADERA = ("#dba768", "#a86e3a")
 T.e(0, "piedras", pos=(59.6, Y, 4), s=2.4, frames=46, n=52, fuerza=10, empuje=(12, -2.5, 0), seed=7, cols=MADERA)
-T.e(0, "humo", pos=(60, Y, 4), s=4.0, frames=14, seed=7)
+T.e(0, "polvo_real", pos=(61, Y, 1), s=5, frames=46, n=4, seed=7, color="#d9b8b0")
 for f in (0, 2, 4):
     T.e(f, "chispas", pos=(62 + 3 * f, Y, 5), s=2.4, frames=4, n=9, seed=f)
 VEC(T)
