@@ -1400,13 +1400,127 @@ def globos_abuela(k):
         k.cyl(0.03, z - 1.0, (x * 0.5, y * 0.5, (z - 1.0) / 2 + 0.6), "#f8fafc")
 
 
+ROSA, ROSA2 = "#ff5fb0", "#d63a8c"
+
+
+def _cara(k, cara, w, y, z):
+    """Una cara de los personajes (assets/generated/faces) pegada delante de un objeto."""
+    if cara in ("evil", "furious", "talk", "angry", "scream"):
+        cara = "enojo_" + cara                                 # con las cejas de enojado
+    img = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "generated", "faces", cara + ".png"), check_existing=True)
+    me = bpy.data.meshes.new("cara_" + cara)
+    h = w / 2
+    me.from_pydata([(h, y, z - h), (-h, y, z - h), (-h, y, z + h), (h, y, z + h)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        uv.data[i].uv = c
+    m = bpy.data.materials.new("cara_" + cara)
+    m.use_nodes = True
+    b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    tx = m.node_tree.nodes.new("ShaderNodeTexImage")
+    tx.image, tx.extension = img, "CLIP"
+    m.node_tree.links.new(tx.outputs["Color"], b.inputs["Base Color"])
+    m.node_tree.links.new(tx.outputs["Alpha"], b.inputs["Alpha"])
+    b.inputs["Roughness"].default_value = 0.8
+    m.surface_render_method = "DITHERED"
+    me.materials.append(m)
+    o = bpy.data.objects.new("cara_" + cara, me)
+    bpy.context.scene.collection.objects.link(o)
+    o.parent = k.root
+
+
+def _brillos(k, n, w, d, h, z0, s0=0):
+    for i in range(n):
+        a, b, c = (math.sin((i + s0) * 12.9898) * 43758.5) % 1, (math.sin((i + s0) * 78.233) * 12543.1) % 1, i % 4
+        x, z = (a - 0.5) * w * 0.86, z0 + b * h
+        pos = (x, d / 2 + 0.02, z) if c < 2 else ((1 if c == 2 else -1) * (w / 2 + 0.02), (a - 0.5) * d * 0.8, z)
+        k.box((0.15, 0.05, 0.15) if c < 2 else (0.05, 0.15, 0.15), pos, ("#fff6c9", "#ffffff", "#ffd1ec")[i % 3], rot=(0, 45, 0) if c < 2 else (45, 0, 0), emit=2.4, bevel=0)
+
+
+def pantalon_pierna(k):
+    """Una pierna del pantalón vivo: el origen es la cadera."""
+    k.box((1.24, 1.3, 2.7), (0, 0, -1.3), ROSA, rough=0.7, bevel=0.14)
+    k.box((1.34, 1.4, 0.34), (0, 0, -2.6), ROSA2, rough=0.7, bevel=0.08)
+    _brillos(k, 12, 1.24, 1.3, 2.2, -2.4, 40)
+
+
+def _pantalon(k, cara):
+    """Cuerpo del pantalón vivo: cadera con cara y cintura con botón (la cadera queda en z=0)."""
+    k.box((2.6, 1.45, 2.3), (0, 0, 0.95), ROSA, rough=0.7, bevel=0.16)
+    k.box((2.76, 1.6, 0.5), (0, 0, 2.15), ROSA2, rough=0.7, bevel=0.1)
+    k.box((2.2, 1.1, 0.06), (0, 0, 2.41), "#5e123c", bevel=0)
+    for x in (-0.95, 0.95):
+        k.box((0.2, 1.7, 0.66), (x, 0, 2.15), ROSA, rough=0.7, bevel=0.04)
+    k.cyl(0.2, 0.12, (0, 0.84, 2.15), "#ffd84d", rot=(90, 0, 0), rough=0.25)
+    _brillos(k, 9, 2.6, 1.45, 0.4, 1.4); _brillos(k, 8, 2.6, 1.45, 2.0, 0.0, 20)
+    if cara:
+        _cara(k, cara, 2.35, 0.79, 0.78)
+
+
+for _c in ("", "evil", "furious", "sus", "talk", "smug", "sleep", "angry", "scream", "neutral"):
+    globals()["pantalon_" + (_c or "nada")] = (lambda c: lambda k: _pantalon(k, c))(_c)
+
+CAJA, MONO = "#c81e2b", "#ffd84d"
+
+
+def caja_regalo(k):
+    """Caja de regalo abierta (hueca) de 4 de ancho y 3 de alto; la tapa va aparte."""
+    k.box((4, 4, 0.2), (0, 0, 0.1), CAJA, bevel=0.03)
+    for s in (-1, 1):
+        k.box((4, 0.2, 3), (0, s * 1.9, 1.5), CAJA, bevel=0.03); k.box((0.2, 4, 3), (s * 1.9, 0, 1.5), CAJA, bevel=0.03)
+        k.box((0.8, 0.06, 3.0), (0, s * 2.02, 1.5), MONO, bevel=0); k.box((0.06, 0.8, 3.0), (s * 2.02, 0, 1.5), MONO, bevel=0)
+
+
+def caja_tapa(k):
+    k.box((4.4, 4.4, 0.6), (0, 0, 0.3), "#a81420", bevel=0.05)
+    k.box((0.8, 4.46, 0.64), (0, 0, 0.3), MONO, bevel=0); k.box((4.46, 0.8, 0.64), (0, 0, 0.3), MONO, bevel=0)
+    for s in (-1, 1):
+        k.torus(0.55, 0.17, (s * 0.6, 0, 0.95), MONO, rot=(90, 0, 0)); k.box((0.4, 0.3, 0.9), (s * 0.45, 0.45, 0.62), MONO, rot=(75, 0, s * 25), bevel=0.04)
+    k.ball(0.32, (0, 0, 0.85), MONO)
+
+
+def caja_viva(k):
+    """Regalo enojado: cae encima de la gente y se la lleva."""
+    k.box((4, 4, 3.4), (0, 0, 1.7), "#1f6fd6", bevel=0.05)
+    k.box((4.3, 4.3, 0.7), (0, 0, 3.3), "#1857ad", bevel=0.05)
+    k.box((0.8, 4.36, 0.74), (0, 0, 3.3), MONO, bevel=0); k.box((4.36, 0.8, 0.74), (0, 0, 3.3), MONO, bevel=0)
+    k.box((0.06, 0.8, 3.0), (2.0, 0, 1.5), MONO, bevel=0); k.box((0.06, 0.8, 3.0), (-2.0, 0, 1.5), MONO, bevel=0)
+    for s in (-1, 1):
+        k.torus(0.6, 0.18, (s * 0.65, 0, 4.1), MONO, rot=(90, 0, 0))
+    _cara(k, "furious", 3.3, 2.05, 1.4)
+
+
+def _etiqueta(k, txt, col):
+    import sets_school
+    w = 0.62 * len(txt) + 0.9
+    k.box((w, 0.12, 1.5), (0, 0, 0), "#fffbe6", bevel=0.1, emit=0.25); k.box((w, 0.13, 0.22), (0, 0, 0.64), col, bevel=0, emit=0.3)
+    sets_school.text(txt, (0, 0.1, -0.1), 1.02, col, emit=0.3).parent = k.root
+
+
+def etiqueta_099(k): _etiqueta(k, "$0,99", "#d3202f")
+def etiqueta_2x1(k): _etiqueta(k, "2x1", "#d3202f")
+def etiqueta_oferta(k): _etiqueta(k, "OFERTA", "#d3202f")
+
+
+def sueter(k):
+    """Suéter doblado y ofendido (el que hizo echar al alcalde)."""
+    k.box((2.6, 1.0, 2.4), (0, 0, 1.2), "#2f9e44", rough=0.9, bevel=0.2)
+    for s in (-1, 1):
+        k.box((0.9, 0.9, 2.1), (s * 1.6, 0, 1.25), "#2b8a3e", rot=(0, s * -14, 0), rough=0.9, bevel=0.2)
+    for i in range(6):
+        k.box((0.3, 0.05, 0.3), (-1.0 + i * 0.4, 0.53, 0.45), ("#ffffff", "#e03131")[i % 2], rot=(0, 45, 0), bevel=0)
+    k.box((1.5, 0.9, 0.4), (0, 0, 2.5), "#237032", rough=0.9, bevel=0.15)
+    _cara(k, "furious", 1.9, 0.56, 1.45)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
-    "globos_abuela mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
+    "pantalon_pierna pantalon_nada pantalon_evil pantalon_furious pantalon_sus pantalon_talk pantalon_smug pantalon_sleep pantalon_angry pantalon_scream pantalon_neutral "
+    "caja_regalo caja_tapa caja_viva etiqueta_099 etiqueta_2x1 etiqueta_oferta sueter globos_abuela mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
     "sillon_doble banquito bisturi pozo_pared luz_rayo gorro bufanda bota abrigo manga papel_carta helado marco_ventana "
     "ventana_abierta regalos mesa_alcalde basketball gorro_huss reloj_torre reloj_torre_antes campana_torre poste mesa_rota portal_azul portal_dorado pelo_siete pelo_diez "
     "cabeza_palo bate_palo bate cabeza_giga musculos biceps cabeza_6 cabeza_7 gorra_dictador medallas cabeza_cheems cola_cheems diablito diablito_alado").split()}
