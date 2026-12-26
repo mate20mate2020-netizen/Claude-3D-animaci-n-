@@ -1,0 +1,6040 @@
+{
+ "cast": {
+  "pacu": "pacu",
+  "abuela": "grandma",
+  "alc": "mayor",
+  "doc": "doctor",
+  "enf": "nora",
+  "pac": "teacher",
+  "nene": "remy",
+  "vec": "gary",
+  "mia": "mia",
+  "kai": "jax",
+  "rojo": "red"
+ },
+ "belly": false,
+ "wear": {
+  "pacu": [
+   [
+    "zapatilla",
+    "Left Leg"
+   ],
+   [
+    "zapatilla",
+    "Right Leg"
+   ]
+  ]
+ },
+ "beats": [
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "place": {
+    "pacu": [
+     2.2,
+     2.0,
+     0
+    ],
+    "rojo": [
+     -2.0,
+     2.4,
+     0
+    ],
+    "mia": [
+     -6.6,
+     0.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "drop_in",
+     "at": 0.2,
+     "height": 5.0,
+     "time": 0.2
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0.3,
+     "kind": "dance_pump"
+    },
+    {
+     "who": "rojo",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "rojo",
+     "do": "plunge",
+     "at": 0.3,
+     "dur": 0.55
+    },
+    {
+     "who": "mia",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_floss",
+     "until": "w5"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w5",
+     "face": "blank"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w7",
+     "face": "worried"
+    },
+    {
+     "who": "mia",
+     "do": "look",
+     "at": "w7",
+     "nod": 30
+    },
+    {
+     "who": "mia",
+     "do": "plunge",
+     "at": "w11",
+     "dur": 0.6
+    }
+   ],
+   "holes": [
+    [
+     -2.0,
+     2.4,
+     0.12,
+     1.0
+    ],
+    [
+     -6.6,
+     0.2,
+     "w9",
+     1.0
+    ]
+   ],
+   "props": [
+    {
+     "prop": "grieta",
+     "name": "grieta",
+     "pos": [
+      -6.6,
+      0.2,
+      0
+     ],
+     "show": "w7"
+    }
+   ],
+   "frames": [
+    {
+     "name": "gancho",
+     "pos": [
+      0.1,
+      2.2,
+      0
+     ],
+     "size": [
+      6.6,
+      4.0,
+      5.4
+     ]
+    },
+    {
+     "name": "boca",
+     "pos": [
+      -6.6,
+      0.2,
+      -1.0
+     ],
+     "size": [
+      5.0,
+      5.0,
+      3.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:gancho",
+     "size": "medium",
+     "height": "high",
+     "az": 8,
+     "world_az": true,
+     "amount": 0.45,
+     "kick": 0.3
+    },
+    {
+     "at": "w3",
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": -12,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "mia",
+     "size": "medium",
+     "height": "high",
+     "az": 25,
+     "world_az": true,
+     "kick": "w9"
+    },
+    {
+     "at": "w12",
+     "on": "prop:boca",
+     "size": "medium",
+     "height": "top",
+     "az": 10,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0.2,
+     0.7
+    ],
+    [
+     "openverse/ov_scream_0",
+     0.35,
+     0.25
+    ],
+    [
+     "openverse/ov_creak_0",
+     "w7",
+     0.5
+    ],
+    [
+     "thud",
+     "w9",
+     0.8
+    ],
+    [
+     "openverse/ov_shriek_0",
+     "w12",
+     0.25
+    ]
+   ],
+   "text": "En este pueblo, si dejas de bailar, el piso se abre y te caes al vacío."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "place": {
+    "pacu": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "wear": {
+    "pacu": [
+     [
+      "zapatilla_suelta",
+      "Left Leg"
+     ],
+     [
+      "zapatilla",
+      "Right Leg"
+     ]
+    ]
+   },
+   "frames": [
+    {
+     "name": "zapato",
+     "pos": [
+      0,
+      1.7,
+      -1.2
+     ],
+     "size": [
+      3.4,
+      2.4,
+      2.6
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_pump"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w5",
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": "w5",
+     "nod": 30
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "prop:zapato",
+     "size": "medium",
+     "height": "chest",
+     "az": 24,
+     "world_az": true,
+     "punch": "w9"
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_sting_0",
+     "w8",
+     0.35
+    ]
+   ],
+   "text": "¡Y a mí se me acaba de desatar un zapato!"
+  },
+  {
+   "set": "driveway",
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "mud": "falso aviso: mudé = mudanza"
+   },
+   "place": {
+    "pacu": [
+     -2.4,
+     2.0,
+     0
+    ],
+    "abuela": [
+     2.4,
+     1.6,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "moving_box",
+     "name": "caja",
+     "pos": [
+      -5.4,
+      0.4,
+      0
+     ]
+    },
+    {
+     "prop": "moving_box",
+     "name": "caja2",
+     "pos": [
+      -5.2,
+      0.4,
+      1.8
+     ],
+     "yaw": 12
+    },
+    {
+     "prop": "moving_box",
+     "name": "caja3",
+     "pos": [
+      5.6,
+      0.2,
+      0
+     ],
+     "yaw": -15
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_feet"
+    },
+    {
+     "who": "pacu",
+     "do": "wave",
+     "at": 0.05
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w2",
+     "face": "happy"
+    },
+    {
+     "who": "abuela",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_disco"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": "w3",
+     "kind": "dance_pump"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "world_az": true
+    }
+   ],
+   "text": "Soy Pacu. Hoy me mudé con mi abuela."
+  },
+  {
+   "set": "driveway",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -1.8,
+     2.0,
+     0
+    ],
+    "abuela": [
+     3.0,
+     1.2,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_bad"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "dizzy"
+    },
+    {
+     "who": "abuela",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_feet"
+    },
+    {
+     "who": "abuela",
+     "do": "pose",
+     "at": 0.1,
+     "pose": "facepalm",
+     "keep": true
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "ground",
+     "az": 12,
+     "world_az": true
+    },
+    {
+     "at": "w1",
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.2,
+     0.5
+    ],
+    [
+     "boing",
+     "w2",
+     0.5
+    ]
+   ],
+   "text": "Y bailo horrible."
+  },
+  {
+   "set": "doctor_office",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "doc": [
+     -2.0,
+     -9.0,
+     0
+    ],
+    "pac": [
+     -2.0,
+     -6.5,
+     90
+    ],
+    "enf": [
+     3.6,
+     -7.6,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "pac",
+     "do": "lie",
+     "at": 0,
+     "x": -2.0,
+     "y": -6.5,
+     "z": 3.0,
+     "yaw": 90
+    },
+    {
+     "who": "pac",
+     "do": "loop",
+     "at": 0,
+     "kind": "foot"
+    },
+    {
+     "who": "pac",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "doc",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_pump"
+    },
+    {
+     "who": "doc",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "enf",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_up"
+    },
+    {
+     "who": "enf",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "doc",
+     "do": "hold",
+     "at": 0,
+     "item": "bisturi",
+     "arm": "down"
+    }
+   ],
+   "contacts": [
+    [
+     "doc",
+     "pac",
+     -1,
+     "end"
+    ]
+   ],
+   "frames": [
+    {
+     "name": "mesa",
+     "pos": [
+      -2.0,
+      -7.2,
+      1.2
+     ],
+     "size": [
+      7.4,
+      4.0,
+      5.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mesa",
+     "size": "medium",
+     "height": "high",
+     "az": 12,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": [
+      "doc",
+      "enf"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": -12,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "metal",
+     0.2,
+     0.3
+    ]
+   ],
+   "text": "Aquí el doctor opera bailando."
+  },
+  {
+   "set": "bedroom",
+   "look": "room_night",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "nene": [
+     -8.6,
+     -3.6,
+     0
+    ]
+   },
+   "frames": [
+    {
+     "name": "pie",
+     "pos": [
+      -8.6,
+      -1.4,
+      1.3
+     ],
+     "size": [
+      3.2,
+      2.0,
+      2.8
+     ]
+    },
+    {
+     "name": "cama",
+     "pos": [
+      -8.4,
+      -3.4,
+      2.0
+     ],
+     "size": [
+      5.0,
+      6.0,
+      3.6
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nene",
+     "do": "sleep",
+     "at": 0,
+     "on": "bed"
+    },
+    {
+     "who": "nene",
+     "do": "loop",
+     "at": 0,
+     "kind": "foot"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:cama",
+     "size": "medium",
+     "height": "high",
+     "az": -40,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "prop:pie",
+     "size": "medium",
+     "height": "high",
+     "az": -28,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     "w6",
+     0.4
+    ],
+    [
+     "cloth",
+     "w8",
+     0.4
+    ]
+   ],
+   "text": "Y hasta para dormir, hay que mover un pie."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "place": {
+    "vec": [
+     0,
+     1.6,
+     0
+    ],
+    "mia": [
+     -5.4,
+     -1.0,
+     -10
+    ],
+    "kai": [
+     5.4,
+     -1.0,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "vec",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_disco",
+     "until": "w3"
+    },
+    {
+     "who": "vec",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mia",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_floss"
+    },
+    {
+     "who": "kai",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_up"
+    },
+    {
+     "who": "vec",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "torso.pitch": -14,
+      "head.nod": -26,
+      "arms.swing": [
+       30,
+       30
+      ]
+     },
+     "face": "pain",
+     "keep": true
+    },
+    {
+     "who": "vec",
+     "do": "pose",
+     "at": "w5 + 0.15",
+     "pose": {
+      "torso.pitch": 44,
+      "head.nod": 24,
+      "arms.swing": [
+       -40,
+       -40
+      ]
+     },
+     "face": "pain",
+     "keep": true
+    },
+    {
+     "who": "vec",
+     "do": "pose",
+     "at": "w6",
+     "pose": "neutral",
+     "face": "terror"
+    },
+    {
+     "who": "vec",
+     "do": "plunge",
+     "at": "w9",
+     "dur": 0.6
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w6",
+     "face": "terror"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "w6",
+     "face": "terror"
+    }
+   ],
+   "props": [
+    {
+     "prop": "grieta",
+     "name": "grieta",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "show": "w6"
+    }
+   ],
+   "holes": [
+    [
+     0,
+     1.6,
+     "w8",
+     1.0
+    ]
+   ],
+   "frames": [
+    {
+     "name": "pies",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      4.0,
+      4.0,
+      2.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "vec",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    },
+    {
+     "at": "w3",
+     "on": "vec",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w5 + 0.15"
+    },
+    {
+     "at": "w6",
+     "on": "prop:pies",
+     "size": "medium",
+     "height": "high",
+     "az": 15,
+     "world_az": true,
+     "kick": "w6"
+    },
+    {
+     "at": "w7",
+     "on": [
+      "vec",
+      "mia",
+      "kai"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "world_az": true,
+     "kick": "w9"
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     "w5",
+     0.6
+    ],
+    [
+     "thud",
+     "w6",
+     0.8
+    ],
+    [
+     "openverse/ov_creak_1",
+     "w6",
+     0.6
+    ],
+    [
+     "thud",
+     "w9",
+     0.6
+    ]
+   ],
+   "text": "Un vecino se paró a estornudar. ¡Crac! El piso se lo tragó."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "place": {
+    "mia": [
+     -4.9,
+     0.8,
+     -50
+    ],
+    "kai": [
+     4.9,
+     0.8,
+     50
+    ],
+    "abuela": [
+     0,
+     -2.8,
+     0
+    ]
+   },
+   "holes": [
+    [
+     0,
+     1.6,
+     -1,
+     1.15
+    ]
+   ],
+   "frames": [
+    {
+     "name": "boca",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      9.0,
+      5.0,
+      5.0
+     ]
+    },
+    {
+     "name": "fondo",
+     "pos": [
+      0,
+      1.6,
+      -0.5
+     ],
+     "size": [
+      4.6,
+      4.6,
+      2.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "mia",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_floss"
+    },
+    {
+     "who": "kai",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_pump"
+    },
+    {
+     "who": "abuela",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_disco"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mia",
+     "do": "look",
+     "at": 0.1,
+     "nod": 28
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "at": 0.1,
+     "nod": 28
+    },
+    {
+     "who": "abuela",
+     "do": "look",
+     "at": 0.1,
+     "nod": 28
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:boca",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:fondo",
+     "size": "medium",
+     "height": "top",
+     "az": 15,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_scream_1",
+     "w3",
+     0.12
+    ]
+   ],
+   "text": "Solo se escuchó un grito larguísimo:"
+  },
+  {
+   "set": "vacio",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "vec": [
+     0,
+     0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "pozo_pared",
+     "name": "pozo",
+     "pos": [
+      0,
+      0,
+      -150
+     ],
+     "path": [
+      [
+       0,
+       0,
+       0,
+       0,
+       -150
+      ],
+      [
+       3.0,
+       0,
+       0,
+       0,
+       -30
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      -7,
+      -6,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       -7,
+       -6,
+       0,
+       -20
+      ],
+      [
+       3.0,
+       -7,
+       -6,
+       0,
+       190
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      6,
+      -8,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       6,
+       -8,
+       0,
+       -33
+      ],
+      [
+       3.0,
+       6,
+       -8,
+       0,
+       177
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      -10,
+      2,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       -10,
+       2,
+       0,
+       -46
+      ],
+      [
+       3.0,
+       -10,
+       2,
+       0,
+       164
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      9,
+      1,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       9,
+       1,
+       0,
+       -59
+      ],
+      [
+       3.0,
+       9,
+       1,
+       0,
+       151
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      -3,
+      -11,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       -3,
+       -11,
+       0,
+       -72
+      ],
+      [
+       3.0,
+       -3,
+       -11,
+       0,
+       138
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      3,
+      -13,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       3,
+       -13,
+       0,
+       -85
+      ],
+      [
+       3.0,
+       3,
+       -13,
+       0,
+       125
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      12,
+      -6,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       12,
+       -6,
+       0,
+       -98
+      ],
+      [
+       3.0,
+       12,
+       -6,
+       0,
+       112
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      -13,
+      -8,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       -13,
+       -8,
+       0,
+       -111
+      ],
+      [
+       3.0,
+       -13,
+       -8,
+       0,
+       99
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      1,
+      -9,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       1,
+       -9,
+       0,
+       -124
+      ],
+      [
+       3.0,
+       1,
+       -9,
+       0,
+       86
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      -6,
+      -14,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       -6,
+       -14,
+       0,
+       -137
+      ],
+      [
+       3.0,
+       -6,
+       -14,
+       0,
+       73
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "vec",
+     "do": "float",
+     "at": 0,
+     "roll": 24
+    },
+    {
+     "who": "vec",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "keep": true,
+     "face": "scream"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "vec",
+     "size": "medium",
+     "height": "high",
+     "az": 20,
+     "move": "pull",
+     "amount": 0.6
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_whoosh_dark_0",
+     0,
+     0.5
+    ]
+   ],
+   "text": "¡Aaaaah!"
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "place": {
+    "mia": [
+     -3.4,
+     1.2,
+     -40
+    ],
+    "kai": [
+     3.4,
+     1.2,
+     40
+    ]
+   },
+   "holes": [
+    [
+     0,
+     1.6,
+     -1,
+     1.15
+    ]
+   ],
+   "props": [
+    {
+     "prop": "zapato_azul",
+     "name": "zapato",
+     "pos": [
+      1.0,
+      4.4,
+      0
+     ],
+     "yaw": 35
+    }
+   ],
+   "frames": [
+    {
+     "name": "boca",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      8.0,
+      5.0,
+      5.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "mia",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_tired"
+    },
+    {
+     "who": "kai",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_tired"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mia",
+     "do": "look",
+     "at": 0,
+     "nod": 24
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "at": 0,
+     "nod": 24
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:boca",
+     "size": "medium",
+     "height": "high",
+     "az": -14,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_sob_0",
+     0.2,
+     0.25
+    ]
+   ],
+   "text": "Nadie volvió nunca."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ],
+    [
+     -5.0,
+     -3.5,
+     0
+    ],
+    [
+     5.0,
+     -3.5,
+     0
+    ]
+   ],
+   "place": {
+    "alc": [
+     0,
+     1.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "alc",
+     "do": "hold",
+     "at": 0,
+     "item": "mic"
+    },
+    {
+     "who": "alc",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "alc",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_feet"
+    },
+    {
+     "who": "alc",
+     "do": "face",
+     "at": "w3",
+     "face": "furious"
+    },
+    {
+     "who": "alc",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "rarm.swing": 88,
+      "larm.swing": 168,
+      "larm.raise": -20
+     },
+     "keep": true,
+     "face": "furious"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "alc",
+     "size": "medium",
+     "height": "ground",
+     "az": -12
+    },
+    {
+     "at": "w3",
+     "on": "alc",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "punch": "w4"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0,
+     0.3
+    ]
+   ],
+   "text": "El alcalde gritaba: ¡Bailen, bailen!"
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -11,
+     -7,
+     0
+    ],
+    [
+     11,
+     -7,
+     0
+    ],
+    [
+     -14,
+     -3,
+     0
+    ],
+    [
+     14,
+     -3,
+     0
+    ]
+   ],
+   "place": {
+    "alc": [
+     -2.8,
+     2.6,
+     -8
+    ]
+   },
+   "props": [
+    {
+     "prop": "puesto_zapatos",
+     "name": "zapatos",
+     "pos": [
+      0.8,
+      -1.6,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "alc",
+     "do": "hold",
+     "at": 0,
+     "item": "zapato_azul"
+    },
+    {
+     "who": "alc",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_feet"
+    },
+    {
+     "who": "alc",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "alc",
+      "prop:zapatos"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -8,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "alc",
+     "size": "close",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w3",
+     0.6
+    ]
+   ],
+   "text": "¡Y compren mis zapatos!"
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "place": {
+    "abuela": [
+     1.4,
+     1.8,
+     0
+    ],
+    "pacu": [
+     -4.6,
+     1.0,
+     -15
+    ]
+   },
+   "signs": [
+    {
+     "text": "70 AÑOS",
+     "over": "abuela",
+     "show": "w4",
+     "z": 6.9
+    }
+   ],
+   "do": [
+    {
+     "who": "abuela",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_disco"
+    },
+    {
+     "who": "abuela",
+     "do": "loop",
+     "at": "w4",
+     "kind": "dance_up"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_bad"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "love"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "abuela",
+      "pacu"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -12,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "abuela",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "text": "Pero mi abuela llevaba setenta años bailando."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "look": "noche_baile",
+   "place": {
+    "abuela": [
+     0.8,
+     1.8,
+     0
+    ],
+    "pacu": [
+     -3.4,
+     1.2,
+     -20
+    ]
+   },
+   "frames": [
+    {
+     "name": "rodillas",
+     "pos": [
+      0.8,
+      1.8,
+      -1.5
+     ],
+     "size": [
+      3.0,
+      2.2,
+      3.2
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "abuela",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_tired"
+    },
+    {
+     "who": "abuela",
+     "do": "loop",
+     "at": "w2",
+     "kind": "shake"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": 0,
+     "face": "pain"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_pump"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w4",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "abuela",
+      "pacu"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:rodillas",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_heartbeat_0",
+     "w2",
+     0.5
+    ]
+   ],
+   "text": "Esa noche le temblaron las rodillas."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "look": "noche_baile",
+   "place": {
+    "abuela": [
+     1.8,
+     1.8,
+     20
+    ],
+    "pacu": [
+     -2.9,
+     1.4,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "abuela",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_tired"
+    },
+    {
+     "who": "abuela",
+     "do": "loop",
+     "at": 0,
+     "kind": "shake"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": "w1",
+     "face": "teary"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_pump"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "abuela",
+     "size": "close",
+     "height": "chest",
+     "az": -12
+    },
+    {
+     "at": "w3",
+     "on": [
+      "abuela",
+      "pacu"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "world_az": true
+    }
+   ],
+   "text": "Pacu... ya no puedo más."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "look": "noche_baile",
+   "place": {
+    "abuela": [
+     4.4,
+     1.0,
+     20
+    ],
+    "pacu": [
+     -0.8,
+     1.8,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_bad"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "abuela",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_tired"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w1"
+    },
+    {
+     "at": "w1",
+     "on": [
+      "abuela",
+      "pacu"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -12,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_heartbeat_1",
+     0,
+     0.5
+    ]
+   ],
+   "text": "¡Abuela, no pares!"
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "look": "noche_baile",
+   "place": {
+    "pacu": [
+     0,
+     1.0,
+     0
+    ],
+    "abuela": [
+     0,
+     2.2,
+     0
+    ]
+   },
+   "contacts": [
+    [
+     "pacu",
+     "abuela",
+     -1,
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_feet"
+    },
+    {
+     "who": "abuela",
+     "do": "fly",
+     "at": 0.1,
+     "h": 5.0,
+     "dur": 0.3
+    },
+    {
+     "who": "abuela",
+     "do": "pose",
+     "at": 0.05,
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -14,
+     "world_az": true,
+     "kick": 0.3,
+     "pose_at": 0.45
+    }
+   ],
+   "text": "La levanté."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "look": "noche_baile",
+   "place": {
+    "pacu": [
+     -2.0,
+     1.4,
+     -35
+    ],
+    "abuela": [
+     1.2,
+     2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_feet"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 140,
+      "rarm.raise": 24
+     },
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "abuela",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "abuela",
+     "do": "spin",
+     "at": 0.05,
+     "turns": 3,
+     "dur": 1.05
+    }
+   ],
+   "contacts": [
+    [
+     "pacu",
+     "abuela",
+     -1,
+     "end"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "world_az": true
+    }
+   ],
+   "text": "La hice girar."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "look": "noche_baile",
+   "place": {
+    "pacu": [
+     -2.6,
+     2.0,
+     0
+    ],
+    "abuela": [
+     2.4,
+     1.4,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_bad"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "furious"
+    },
+    {
+     "who": "abuela",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_tired"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": 0,
+     "face": "love"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "ground",
+     "az": -10,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_run_0",
+     0,
+     0.25
+    ]
+   ],
+   "text": "Bailé por los dos."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "look": "noche_baile",
+   "place": {
+    "pacu": [
+     -2.2,
+     1.8,
+     0
+    ],
+    "abuela": [
+     1.7,
+     1.8,
+     0
+    ]
+   },
+   "frames": [
+    {
+     "name": "pie",
+     "pos": [
+      0,
+      2.0,
+      -1.1
+     ],
+     "size": [
+      6.0,
+      2.4,
+      3.0
+     ]
+    },
+    {
+     "name": "pie2",
+     "pos": [
+      1.7,
+      2.0,
+      -1.2
+     ],
+     "size": [
+      2.8,
+      2.2,
+      2.6
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_pump"
+    },
+    {
+     "who": "abuela",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_tired",
+     "until": "w4"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": 0,
+     "face": "pain"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pie",
+     "size": "medium",
+     "height": "chest",
+     "az": 12,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "prop:pie2",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "world_az": true,
+     "punch": "w5"
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_sting_1",
+     "w5",
+     0.4
+    ]
+   ],
+   "text": "Pero su pie se quedó quieto."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "look": "noche_baile",
+   "place": {
+    "pacu": [
+     -2.8,
+     1.6,
+     -15
+    ],
+    "abuela": [
+     1.8,
+     1.6,
+     10
+    ]
+   },
+   "props": [
+    {
+     "prop": "grieta",
+     "name": "piso",
+     "pos": [
+      1.8,
+      1.6,
+      0
+     ],
+     "show": "w4"
+    }
+   ],
+   "frames": [
+    {
+     "name": "rotura",
+     "pos": [
+      1.8,
+      1.6,
+      0
+     ],
+     "size": [
+      4.0,
+      4.0,
+      2.6
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_pump"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": 0.2,
+     "turn": -25,
+     "nod": 26
+    },
+    {
+     "who": "abuela",
+     "do": "look",
+     "at": 0.2,
+     "nod": 26
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": "w4",
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w4",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -8,
+     "world_az": true
+    },
+    {
+     "at": "w3 + 0.6",
+     "on": "prop:rotura",
+     "size": "medium",
+     "height": "high",
+     "az": 18,
+     "world_az": true,
+     "kick": "w4"
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_creak_0",
+     "w3",
+     0.4
+    ],
+    [
+     "thud",
+     "w4",
+     0.9
+    ],
+    [
+     "openverse/ov_glass_0",
+     "w4",
+     0.3
+    ]
+   ],
+   "text": "Y el piso hizo... crac."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "look": "noche_baile",
+   "place": {
+    "abuela": [
+     1.0,
+     1.8,
+     35,
+     3.1
+    ],
+    "pacu": [
+     -2.6,
+     1.8,
+     -90
+    ]
+   },
+   "holes": [
+    [
+     1.0,
+     1.8,
+     -1,
+     1.1
+    ]
+   ],
+   "frames": [
+    {
+     "name": "borde",
+     "pos": [
+      -0.6,
+      1.8,
+      0
+     ],
+     "size": [
+      6.4,
+      4.0,
+      4.6
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "torso.pitch": 52,
+      "head.nod": -34,
+      "arms.swing": [
+       96,
+       96
+      ],
+      "arms.raise": [
+       -8,
+       -8
+      ]
+     },
+     "keep": true,
+     "face": "cry"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_feet"
+    },
+    {
+     "who": "abuela",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -14,
+       -14
+      ],
+      "head.nod": -10
+     },
+     "keep": true,
+     "face": "teary"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": "w1",
+     "face": "love"
+    }
+   ],
+   "contacts": [
+    [
+     "pacu",
+     "abuela",
+     -1,
+     "end"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:borde",
+     "size": "medium",
+     "height": "high",
+     "az": -16,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "abuela",
+     "size": "close",
+     "height": "high",
+     "az": -10,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_heartbeat_0",
+     0,
+     0.4
+    ]
+   ],
+   "text": "Suéltame, mi amor, me dijo."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "look": "noche_baile",
+   "place": {
+    "abuela": [
+     1.0,
+     1.8,
+     35,
+     3.1
+    ],
+    "pacu": [
+     -2.6,
+     1.8,
+     -90
+    ]
+   },
+   "holes": [
+    [
+     1.0,
+     1.8,
+     -1,
+     1.1
+    ],
+    [
+     -1.6,
+     1.8,
+     "w8 + 0.3",
+     1.5
+    ]
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "torso.pitch": 52,
+      "head.nod": -34,
+      "arms.swing": [
+       96,
+       96
+      ],
+      "arms.raise": [
+       -8,
+       -8
+      ]
+     },
+     "keep": true,
+     "face": "cry"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_feet",
+     "until": "w6"
+    },
+    {
+     "who": "abuela",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -14,
+       -14
+      ],
+      "head.nod": -10
+     },
+     "keep": true,
+     "face": "teary"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w4",
+     "face": "sad"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w6",
+     "face": "smug"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": "w7",
+     "face": "shock"
+    },
+    {
+     "who": "pacu",
+     "do": "plunge",
+     "at": "w8 + 0.4",
+     "dur": 0.5
+    },
+    {
+     "who": "abuela",
+     "do": "plunge",
+     "at": "w8 + 0.4",
+     "dur": 0.5
+    }
+   ],
+   "contacts": [
+    [
+     "pacu",
+     "abuela",
+     -1,
+     "end"
+    ]
+   ],
+   "frames": [
+    {
+     "name": "borde",
+     "pos": [
+      -0.6,
+      1.8,
+      0
+     ],
+     "size": [
+      6.4,
+      4.0,
+      4.6
+     ]
+    },
+    {
+     "name": "quietos",
+     "pos": [
+      -2.6,
+      1.8,
+      -1.1
+     ],
+     "size": [
+      3.4,
+      3.0,
+      2.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 35
+    },
+    {
+     "at": "w4",
+     "on": "prop:borde",
+     "size": "medium",
+     "height": "high",
+     "az": -16,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "prop:quietos",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "prop:borde",
+     "size": "medium",
+     "height": "high",
+     "az": -8,
+     "world_az": true,
+     "kick": "w8 + 0.35"
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_sting_0",
+     "w6",
+     0.35
+    ],
+    [
+     "thud",
+     "w8 + 0.3",
+     0.9
+    ]
+   ],
+   "text": "Y yo, en vez de soltarla... dejé de bailar."
+  },
+  {
+   "set": "vacio",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -1.7,
+     0,
+     -20
+    ],
+    "abuela": [
+     1.7,
+     0,
+     20
+    ]
+   },
+   "props": [
+    {
+     "prop": "pozo_pared",
+     "name": "pozo",
+     "pos": [
+      0,
+      0,
+      -150
+     ],
+     "path": [
+      [
+       0,
+       0,
+       0,
+       0,
+       -150
+      ],
+      [
+       3.0,
+       0,
+       0,
+       0,
+       -30
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      -7,
+      -6,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       -7,
+       -6,
+       0,
+       -20
+      ],
+      [
+       3.0,
+       -7,
+       -6,
+       0,
+       190
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      6,
+      -8,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       6,
+       -8,
+       0,
+       -33
+      ],
+      [
+       3.0,
+       6,
+       -8,
+       0,
+       177
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      -10,
+      2,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       -10,
+       2,
+       0,
+       -46
+      ],
+      [
+       3.0,
+       -10,
+       2,
+       0,
+       164
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      9,
+      1,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       9,
+       1,
+       0,
+       -59
+      ],
+      [
+       3.0,
+       9,
+       1,
+       0,
+       151
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      -3,
+      -11,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       -3,
+       -11,
+       0,
+       -72
+      ],
+      [
+       3.0,
+       -3,
+       -11,
+       0,
+       138
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      3,
+      -13,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       3,
+       -13,
+       0,
+       -85
+      ],
+      [
+       3.0,
+       3,
+       -13,
+       0,
+       125
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      12,
+      -6,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       12,
+       -6,
+       0,
+       -98
+      ],
+      [
+       3.0,
+       12,
+       -6,
+       0,
+       112
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      -13,
+      -8,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       -13,
+       -8,
+       0,
+       -111
+      ],
+      [
+       3.0,
+       -13,
+       -8,
+       0,
+       99
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      1,
+      -9,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       1,
+       -9,
+       0,
+       -124
+      ],
+      [
+       3.0,
+       1,
+       -9,
+       0,
+       86
+      ]
+     ]
+    },
+    {
+     "prop": "luz_rayo",
+     "name": "rayo",
+     "pos": [
+      -6,
+      -14,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       -6,
+       -14,
+       0,
+       -137
+      ],
+      [
+       3.0,
+       -6,
+       -14,
+       0,
+       73
+      ]
+     ]
+    }
+   ],
+   "contacts": [
+    [
+     "pacu",
+     "abuela",
+     -1,
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "float",
+     "at": 0,
+     "roll": 16
+    },
+    {
+     "who": "abuela",
+     "do": "float",
+     "at": 0,
+     "roll": 16
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "abuela",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w2",
+     "face": "scream"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": "w2",
+     "face": "scream"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "ground",
+     "az": -15,
+     "world_az": true,
+     "move": "pull",
+     "amount": 0.4
+    },
+    {
+     "at": "w2",
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 20,
+     "world_az": true,
+     "move": "push",
+     "amount": 0.5
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_whoosh_dark_1",
+     0,
+     0.6
+    ],
+    [
+     "openverse/ov_whoosh_dark_0",
+     "w2",
+     0.5
+    ]
+   ],
+   "text": "Caímos juntos. ¡Aaaaah!"
+  },
+  {
+   "set": "sillones",
+   "life": [
+    0,
+    0
+   ],
+   "sitters": [
+    [
+     "s4"
+    ],
+    [
+     "s5"
+    ],
+    [
+     "s6"
+    ],
+    [
+     "s7"
+    ],
+    [
+     "s8"
+    ]
+   ],
+   "place": {
+    "pacu": [
+     -1.25,
+     0,
+     0
+    ],
+    "abuela": [
+     1.25,
+     0,
+     0
+    ]
+   },
+   "contacts": [
+    [
+     "pacu",
+     "abuela",
+     -1,
+     "end"
+    ]
+   ],
+   "frames": [
+    {
+     "name": "sillón",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      7.6,
+      3.0,
+      6.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "at": 0,
+     "on": "pacu",
+     "ready": true,
+     "face": "scream"
+    },
+    {
+     "who": "abuela",
+     "do": "sit",
+     "at": 0,
+     "on": "abuela",
+     "ready": true,
+     "face": "scream"
+    },
+    {
+     "who": "pacu",
+     "do": "drop_in",
+     "at": "w1 + 0.3",
+     "height": 22
+    },
+    {
+     "who": "abuela",
+     "do": "drop_in",
+     "at": "w1 + 0.36",
+     "height": 22
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w1 + 0.35",
+     "face": "dizzy"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": "w1 + 0.4",
+     "face": "dizzy"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w3",
+     "face": "blank"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": "w3",
+     "face": "blank"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": "w3",
+     "turn": -30
+    },
+    {
+     "who": "abuela",
+     "do": "look",
+     "at": "w4",
+     "turn": 30
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:sillón",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "world_az": true,
+     "kick": "w1 + 0.32"
+    },
+    {
+     "at": "w3",
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w1 + 0.3",
+     1.0
+    ],
+    [
+     "boing",
+     "w1 + 0.34",
+     0.7
+    ]
+   ],
+   "text": "Y aterrizamos... en un sillón."
+  },
+  {
+   "set": "sillones",
+   "life": [
+    0,
+    0
+   ],
+   "sitters": [
+    [
+     "s4"
+    ],
+    [
+     "s5"
+    ],
+    [
+     "s6"
+    ],
+    [
+     "s7"
+    ],
+    [
+     "s8"
+    ],
+    [
+     "s0"
+    ],
+    [
+     "s1"
+    ],
+    [
+     "s2"
+    ],
+    [
+     "s3"
+    ]
+   ],
+   "place": {
+    "pacu": [
+     -1.25,
+     0,
+     0
+    ],
+    "abuela": [
+     1.25,
+     0,
+     0
+    ]
+   },
+   "contacts": [
+    [
+     "pacu",
+     "abuela",
+     -1,
+     "end"
+    ]
+   ],
+   "frames": [
+    {
+     "name": "sillones",
+     "pos": [
+      0,
+      -20,
+      0
+     ],
+     "size": [
+      22,
+      16,
+      9
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "at": 0,
+     "on": "pacu",
+     "ready": true,
+     "face": "shock"
+    },
+    {
+     "who": "abuela",
+     "do": "sit",
+     "at": 0,
+     "on": "abuela",
+     "ready": true,
+     "face": "shock"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": 0.1,
+     "turn": 40
+    },
+    {
+     "who": "abuela",
+     "do": "look",
+     "at": 0.1,
+     "turn": -40
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 6,
+     "world_az": true,
+     "move": "pull",
+     "amount": 0.9
+    },
+    {
+     "at": "w2",
+     "on": "prop:sillones",
+     "size": "wide",
+     "height": "high",
+     "az": -14,
+     "world_az": true,
+     "move": "push",
+     "amount": 0.4
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0.1,
+     0.5
+    ],
+    [
+     "sparkle",
+     "w1",
+     0.5
+    ]
+   ],
+   "text": "Había miles de sillones."
+  },
+  {
+   "set": "sillones",
+   "life": [
+    0,
+    0
+   ],
+   "sitters": [
+    [
+     "s4"
+    ],
+    [
+     "s5"
+    ],
+    [
+     "s6"
+    ],
+    [
+     "s7"
+    ],
+    [
+     "s8"
+    ],
+    [
+     "s2"
+    ]
+   ],
+   "place": {
+    "vec": [
+     -8,
+     -1,
+     0
+    ],
+    "rojo": [
+     8,
+     -4.5,
+     0
+    ],
+    "mia": [
+     14.5,
+     -1,
+     0
+    ],
+    "pacu": [
+     -1.25,
+     0,
+     0
+    ],
+    "abuela": [
+     1.25,
+     0,
+     0
+    ]
+   },
+   "contacts": [
+    [
+     "pacu",
+     "abuela",
+     -1,
+     "end"
+    ]
+   ],
+   "frames": [
+    {
+     "name": "pies",
+     "pos": [
+      -8,
+      2.2,
+      0.3
+     ],
+     "size": [
+      4.2,
+      3.0,
+      3.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "vec",
+     "do": "sit",
+     "at": 0,
+     "on": "s0",
+     "ready": true,
+     "face": "joy"
+    },
+    {
+     "who": "rojo",
+     "do": "sit",
+     "at": 0,
+     "on": "s1",
+     "ready": true,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "sit",
+     "at": 0,
+     "on": "s3",
+     "ready": true,
+     "face": "happy"
+    },
+    {
+     "who": "pacu",
+     "do": "sit",
+     "at": 0,
+     "on": "pacu",
+     "ready": true,
+     "face": "shock"
+    },
+    {
+     "who": "abuela",
+     "do": "sit",
+     "at": 0,
+     "on": "abuela",
+     "ready": true,
+     "face": "shock"
+    },
+    {
+     "who": "vec",
+     "do": "loop",
+     "at": 0,
+     "kind": "foot"
+    },
+    {
+     "who": "rojo",
+     "do": "loop",
+     "at": 0,
+     "kind": "foot"
+    },
+    {
+     "who": "mia",
+     "do": "loop",
+     "at": 0,
+     "kind": "foot"
+    },
+    {
+     "who": "vec",
+     "do": "wave",
+     "at": "w6"
+    },
+    {
+     "who": "rojo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       176,
+       176
+      ],
+      "arms.raise": [
+       10,
+       10
+      ],
+      "head.nod": -4
+     },
+     "keep": true,
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "rojo",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": -14,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "vec",
+     "size": "medium",
+     "height": "chest",
+     "az": 18,
+     "world_az": true
+    },
+    {
+     "at": "w9",
+     "on": "prop:pies",
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "world_az": true
+    }
+   ],
+   "text": "Y todos los que se habían caído estaban ahí, con los pies en alto, haciendo:"
+  },
+  {
+   "set": "sillones",
+   "life": [
+    0,
+    0
+   ],
+   "sitters": [
+    [
+     "s4"
+    ],
+    [
+     "s5"
+    ],
+    [
+     "s6"
+    ],
+    [
+     "s7"
+    ],
+    [
+     "s8"
+    ]
+   ],
+   "place": {
+    "vec": [
+     -8,
+     -1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "vec",
+     "do": "sit",
+     "at": 0,
+     "on": "s0",
+     "ready": true,
+     "face": "love"
+    },
+    {
+     "who": "vec",
+     "do": "loop",
+     "at": 0,
+     "kind": "foot"
+    },
+    {
+     "who": "vec",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       176,
+       176
+      ],
+      "arms.raise": [
+       10,
+       10
+      ],
+      "head.nod": -4
+     },
+     "keep": true,
+     "face": "love"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "vec",
+     "size": "close",
+     "height": "chest",
+     "az": 14,
+     "amount": 0.4
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.05,
+     0.5
+    ]
+   ],
+   "text": "Aaaaah."
+  },
+  {
+   "set": "sillones",
+   "life": [
+    0,
+    0
+   ],
+   "sitters": [
+    [
+     "s4"
+    ],
+    [
+     "s5"
+    ],
+    [
+     "s6"
+    ],
+    [
+     "s7"
+    ],
+    [
+     "s8"
+    ]
+   ],
+   "place": {
+    "pacu": [
+     -1.25,
+     0,
+     0
+    ],
+    "abuela": [
+     1.25,
+     0,
+     0
+    ]
+   },
+   "contacts": [
+    [
+     "pacu",
+     "abuela",
+     -1,
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "at": 0,
+     "on": "pacu",
+     "ready": true,
+     "face": "shock"
+    },
+    {
+     "who": "abuela",
+     "do": "sit",
+     "at": 0,
+     "on": "abuela",
+     "ready": true,
+     "face": "blank"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": 0.1,
+     "turn": 30
+    },
+    {
+     "who": "abuela",
+     "do": "pose",
+     "at": "w6",
+     "pose": {
+      "arms.swing": [
+       176,
+       176
+      ],
+      "arms.raise": [
+       10,
+       10
+      ],
+      "head.nod": -4
+     },
+     "keep": true,
+     "face": "love"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": "w6",
+     "turn": 0
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w6",
+     "face": "joy"
+    },
+    {
+     "who": "abuela",
+     "do": "loop",
+     "at": "w6",
+     "kind": "foot"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 12
+    },
+    {
+     "at": "w6",
+     "on": [
+      "abuela",
+      "pacu"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -12,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w6",
+     0.6
+    ]
+   ],
+   "text": "No era un grito de miedo. ¡Era de alivio!"
+  },
+  {
+   "set": "sillones",
+   "life": [
+    0,
+    0
+   ],
+   "sitters": [
+    [
+     "s4"
+    ],
+    [
+     "s5"
+    ],
+    [
+     "s6"
+    ],
+    [
+     "s7"
+    ],
+    [
+     "s8"
+    ],
+    [
+     "s2"
+    ]
+   ],
+   "place": {
+    "vec": [
+     -8,
+     -1,
+     0
+    ],
+    "rojo": [
+     8,
+     -4.5,
+     0
+    ],
+    "mia": [
+     14.5,
+     -1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "vec",
+     "do": "sit",
+     "at": 0,
+     "on": "s0",
+     "ready": true,
+     "face": "joy"
+    },
+    {
+     "who": "rojo",
+     "do": "sit",
+     "at": 0,
+     "on": "s1",
+     "ready": true,
+     "face": "happy"
+    },
+    {
+     "who": "mia",
+     "do": "sit",
+     "at": 0,
+     "on": "s3",
+     "ready": true,
+     "face": "joy"
+    },
+    {
+     "who": "rojo",
+     "do": "hold",
+     "at": 0,
+     "item": "soda"
+    },
+    {
+     "who": "mia",
+     "do": "hold",
+     "at": 0,
+     "item": "cookie"
+    },
+    {
+     "who": "vec",
+     "do": "loop",
+     "at": 0,
+     "kind": "foot"
+    },
+    {
+     "who": "rojo",
+     "do": "loop",
+     "at": 0,
+     "kind": "foot"
+    },
+    {
+     "who": "vec",
+     "do": "look",
+     "at": 0.1,
+     "turn": 30
+    },
+    {
+     "who": "vec",
+     "do": "look",
+     "at": 0.4,
+     "turn": -30
+    },
+    {
+     "who": "vec",
+     "do": "look",
+     "at": 0.7,
+     "turn": 25
+    },
+    {
+     "who": "vec",
+     "do": "face",
+     "at": 0.95,
+     "face": "sleep"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "vec",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": [
+      "rojo",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -12,
+     "world_az": true
+    }
+   ],
+   "text": "Nadie volvía... porque nadie quería volver."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ]
+   ],
+   "place": {
+    "alc": [
+     -2.4,
+     0.8,
+     -40
+    ]
+   },
+   "holes": [
+    [
+     0.6,
+     2.4,
+     -1,
+     1.0
+    ]
+   ],
+   "do": [
+    {
+     "who": "alc",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_feet"
+    },
+    {
+     "who": "alc",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "torso.pitch": 24,
+      "head.nod": 14,
+      "arms.raise": [
+       26,
+       26
+      ],
+      "arms.twist": [
+       22,
+       22
+      ]
+     },
+     "keep": true,
+     "face": "evil"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "alc",
+     "size": "medium",
+     "height": "chest",
+     "az": -8,
+     "world_az": true,
+     "amount": 0.4
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_laugh_0",
+     0.1,
+     0.3
+    ]
+   ],
+   "text": "El alcalde lo sabía."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -11,
+     -7,
+     0
+    ],
+    [
+     11,
+     -7,
+     0
+    ]
+   ],
+   "place": {
+    "alc": [
+     -2.6,
+     2.4,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "puesto_zapatos",
+     "name": "zapatos",
+     "pos": [
+      1.4,
+      -1.6,
+      0
+     ]
+    },
+    {
+     "prop": "banquito",
+     "name": "sentada",
+     "pos": [
+      0.9,
+      3.0,
+      0
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "cartel",
+     "pos": [
+      -0.5,
+      2.7,
+      0
+     ],
+     "size": [
+      7.6,
+      3.0,
+      6.0
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "NO SENTARSE",
+     "pos": [
+      0.9,
+      3.0,
+      3.1
+     ],
+     "show": "w2",
+     "size": 0.5,
+     "color": "#ef4444"
+    }
+   ],
+   "do": [
+    {
+     "who": "alc",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_feet"
+    },
+    {
+     "who": "alc",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      2.0,
+      6.0
+     ],
+     "face": "angry"
+    },
+    {
+     "who": "alc",
+     "do": "pose",
+     "at": "w4",
+     "pose": "shrug",
+     "keep": true,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:cartel",
+     "size": "medium",
+     "height": "chest",
+     "az": 4,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "alc",
+      "prop:zapatos"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -8,
+     "world_az": true
+    }
+   ],
+   "text": "Pero la gente sentada no compra zapatos."
+  },
+  {
+   "set": "sillones",
+   "life": [
+    0,
+    0
+   ],
+   "sitters": [
+    [
+     "s4"
+    ],
+    [
+     "s5"
+    ],
+    [
+     "s6"
+    ],
+    [
+     "s7"
+    ],
+    [
+     "s8"
+    ]
+   ],
+   "place": {
+    "pacu": [
+     -1.25,
+     0,
+     0
+    ],
+    "abuela": [
+     1.25,
+     0,
+     0
+    ]
+   },
+   "contacts": [
+    [
+     "pacu",
+     "abuela",
+     -1,
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "at": 0,
+     "on": "pacu",
+     "ready": true,
+     "face": "smug"
+    },
+    {
+     "who": "abuela",
+     "do": "sit",
+     "at": 0,
+     "on": "abuela",
+     "ready": true,
+     "face": "joy"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": "w2",
+     "pose": {
+      "arms.swing": [
+       138,
+       138
+      ],
+      "arms.twist": [
+       30,
+       30
+      ],
+      "head.nod": -30
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "abuela",
+     "do": "look",
+     "at": "w2",
+     "turn": 30,
+     "nod": -10
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "pacu",
+     "size": "medium",
+     "height": "high",
+     "az": -10,
+     "world_az": true
+    }
+   ],
+   "text": "Así que grité por el agujero:"
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ],
+    [
+     -5.0,
+     -4.0,
+     0
+    ],
+    [
+     5.0,
+     -4.2,
+     0
+    ],
+    [
+     0.2,
+     -6.5,
+     0
+    ],
+    [
+     -9.5,
+     -0.5,
+     0
+    ],
+    [
+     9.5,
+     -0.8,
+     0
+    ],
+    [
+     -4.6,
+     1.2,
+     0
+    ],
+    [
+     4.8,
+     1.0,
+     0
+    ],
+    [
+     0.0,
+     -1.5,
+     0
+    ]
+   ],
+   "dancers_until": "w2",
+   "dancers_face": "shock",
+   "place": {
+    "alc": [
+     0,
+     3.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "alc",
+     "do": "loop",
+     "at": 0,
+     "kind": "dance_pump",
+     "until": "w2"
+    },
+    {
+     "who": "alc",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "alc",
+     "do": "look",
+     "at": 0.3,
+     "nod": 20
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "alc",
+     "size": "wide",
+     "height": "high",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "ui_toggle",
+     "w2",
+     0.8
+    ]
+   ],
+   "text": "¡Dejen de bailar!"
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [
+    [
+     -9.5,
+     -6.5,
+     5
+    ],
+    [
+     9.5,
+     -6.5,
+     -5
+    ],
+    [
+     -13,
+     -9.5,
+     15
+    ],
+    [
+     13,
+     -9.5,
+     -15
+    ],
+    [
+     -5.5,
+     -10,
+     0
+    ],
+    [
+     5,
+     -10.5,
+     0
+    ],
+    [
+     0,
+     -12,
+     0
+    ],
+    [
+     -5.0,
+     -4.0,
+     0
+    ],
+    [
+     5.0,
+     -4.2,
+     0
+    ],
+    [
+     0.2,
+     -6.5,
+     0
+    ],
+    [
+     -9.5,
+     -0.5,
+     0
+    ],
+    [
+     9.5,
+     -0.8,
+     0
+    ],
+    [
+     -4.6,
+     1.2,
+     0
+    ],
+    [
+     4.8,
+     1.0,
+     0
+    ],
+    [
+     0.0,
+     -1.5,
+     0
+    ]
+   ],
+   "dancers_until": -1,
+   "dancers_fall": 0.2,
+   "dancers_face": "terror",
+   "fall_step": 0.055,
+   "place": {
+    "alc": [
+     0,
+     5.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "alc",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "alc",
+     "do": "pose",
+     "at": 0.2,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    }
+   ],
+   "frames": [
+    {
+     "name": "todos",
+     "pos": [
+      0,
+      -4,
+      0
+     ],
+     "size": [
+      18,
+      8,
+      6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:todos",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "world_az": true,
+     "kick": 0.3
+    },
+    {
+     "at": "w2",
+     "on": "prop:todos",
+     "size": "wide",
+     "height": "high",
+     "az": 12,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0.2,
+     0.9
+    ],
+    [
+     "openverse/ov_scream_0",
+     0.25,
+     0.3
+    ],
+    [
+     "openverse/ov_scream_1",
+     0.5,
+     0.25
+    ],
+    [
+     "thud",
+     0.6,
+     0.7
+    ]
+   ],
+   "text": "Y cayeron todos."
+  },
+  {
+   "set": "plaza_baile",
+   "life": [
+    0,
+    0
+   ],
+   "dancers": [],
+   "place": {
+    "alc": [
+     0,
+     1.6,
+     0
+    ]
+   },
+   "holes": [
+    [
+     0,
+     1.6,
+     "w2",
+     1.0
+    ],
+    [
+     -9.5,
+     -6.5,
+     -1,
+     0.95
+    ],
+    [
+     9.5,
+     -6.5,
+     -1,
+     0.95
+    ],
+    [
+     -13,
+     -9.5,
+     -1,
+     0.95
+    ],
+    [
+     13,
+     -9.5,
+     -1,
+     0.95
+    ],
+    [
+     -5.5,
+     -10,
+     -1,
+     0.95
+    ],
+    [
+     5,
+     -10.5,
+     -1,
+     0.95
+    ],
+    [
+     0,
+     -12,
+     -1,
+     0.95
+    ],
+    [
+     -5.0,
+     -4.0,
+     -1,
+     0.95
+    ],
+    [
+     5.0,
+     -4.2,
+     -1,
+     0.95
+    ],
+    [
+     0.2,
+     -6.5,
+     -1,
+     0.95
+    ],
+    [
+     -9.5,
+     -0.5,
+     -1,
+     0.95
+    ],
+    [
+     9.5,
+     -0.8,
+     -1,
+     0.95
+    ],
+    [
+     0.0,
+     -1.5,
+     -1,
+     0.95
+    ]
+   ],
+   "do": [
+    {
+     "who": "alc",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "alc",
+     "do": "pose",
+     "at": 0,
+     "pose": "shrug",
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "alc",
+     "do": "plunge",
+     "at": "w2 + 0.12",
+     "dur": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "alc",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "kick": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w2",
+     0.5
+    ]
+   ],
+   "text": "Hasta el alcalde."
+  },
+  {
+   "set": "sillones",
+   "life": [
+    0,
+    0
+   ],
+   "sitters": [
+    [
+     "s4"
+    ],
+    [
+     "s5"
+    ],
+    [
+     "s6"
+    ],
+    [
+     "s7"
+    ],
+    [
+     "s8"
+    ]
+   ],
+   "place": {
+    "alc": [
+     8.6,
+     2.6,
+     0
+    ],
+    "rojo": [
+     14.5,
+     -1,
+     0
+    ],
+    "kai": [
+     8,
+     -4.5,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "banquito",
+     "name": "banquito",
+     "pos": [
+      8.6,
+      2.6,
+      0
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "asiento",
+     "pos": [
+      8.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      3.0,
+      6.4
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "alc",
+     "do": "sit",
+     "at": 0,
+     "on": "banquito",
+     "ready": true,
+     "face": "scream",
+     "recline": -6
+    },
+    {
+     "who": "rojo",
+     "do": "sit",
+     "at": 0,
+     "on": "s3",
+     "ready": true,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "sit",
+     "at": 0,
+     "on": "s1",
+     "ready": true,
+     "face": "joy"
+    },
+    {
+     "who": "alc",
+     "do": "drop_in",
+     "at": "w3",
+     "height": 20
+    },
+    {
+     "who": "alc",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "arms.swing": [
+       20,
+       20
+      ],
+      "head.nod": 22
+     },
+     "keep": true,
+     "face": "sad"
+    },
+    {
+     "who": "alc",
+     "do": "face",
+     "at": "w3 + 0.1",
+     "face": "blank"
+    },
+    {
+     "who": "rojo",
+     "do": "point",
+     "at": "w5",
+     "xy": [
+      8.6,
+      2.6
+     ],
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:asiento",
+     "size": "medium",
+     "height": "chest",
+     "az": 12,
+     "world_az": true,
+     "kick": "w3"
+    },
+    {
+     "at": "w5",
+     "on": [
+      "alc",
+      "rojo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -14,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w3",
+     0.7
+    ],
+    [
+     "boing",
+     "w3 + 0.05",
+     0.7
+    ],
+    [
+     "openverse/ov_laugh_0",
+     "w6",
+     0.3
+    ]
+   ],
+   "text": "A él le tocó el banquito sin respaldo."
+  },
+  {
+   "set": "sillones",
+   "life": [
+    0,
+    0
+   ],
+   "sitters": [
+    [
+     "s4"
+    ],
+    [
+     "s5"
+    ],
+    [
+     "s6"
+    ],
+    [
+     "s7"
+    ],
+    [
+     "s8"
+    ]
+   ],
+   "place": {
+    "pacu": [
+     -1.25,
+     0,
+     0
+    ],
+    "abuela": [
+     1.25,
+     0,
+     0
+    ],
+    "kai": [
+     8,
+     -4.5,
+     0
+    ]
+   },
+   "contacts": [
+    [
+     "pacu",
+     "abuela",
+     -1,
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "at": 0,
+     "on": "pacu",
+     "ready": true,
+     "face": "happy"
+    },
+    {
+     "who": "abuela",
+     "do": "sit",
+     "at": 0,
+     "on": "abuela",
+     "ready": true,
+     "face": "sleep"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0.1,
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.raise": 8
+     },
+     "keep": true,
+     "face": "talk"
+    },
+    {
+     "who": "kai",
+     "do": "sit",
+     "at": 0,
+     "on": "s1",
+     "ready": true,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "stand",
+     "at": "w7",
+     "face": "happy"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "w9",
+     "face": "scream"
+    },
+    {
+     "who": "kai",
+     "do": "launch",
+     "at": "w9",
+     "h": 46,
+     "dur": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w3",
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "kai",
+     "size": "wide",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w5",
+     0.5
+    ],
+    [
+     "boing",
+     "w9",
+     0.6
+    ]
+   ],
+   "text": "Aquí abajo solo hay una regla: si te levantas, vuelves arriba."
+  },
+  {
+   "set": "sillones",
+   "life": [
+    0,
+    0
+   ],
+   "sitters": [
+    [
+     "s4"
+    ],
+    [
+     "s5"
+    ],
+    [
+     "s6"
+    ],
+    [
+     "s7"
+    ],
+    [
+     "s8"
+    ]
+   ],
+   "place": {
+    "pacu": [
+     -1.25,
+     0,
+     0
+    ],
+    "abuela": [
+     1.25,
+     0,
+     0
+    ]
+   },
+   "contacts": [
+    [
+     "pacu",
+     "abuela",
+     -1,
+     "end"
+    ]
+   ],
+   "signs": [
+    {
+     "text": "LIKE",
+     "pos": [
+      -1.9,
+      0.6,
+      6.3
+     ],
+     "show": "w1",
+     "color": "#3b82f6",
+     "size": 0.7
+    },
+    {
+     "text": "SUSCRÍBETE",
+     "pos": [
+      1.2,
+      0.6,
+      7.7
+     ],
+     "show": "w3",
+     "color": "#ef4444",
+     "size": 0.7
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "at": 0,
+     "on": "pacu",
+     "ready": true,
+     "face": "joy"
+    },
+    {
+     "who": "abuela",
+     "do": "sit",
+     "at": 0,
+     "on": "abuela",
+     "ready": true,
+     "face": "happy"
+    },
+    {
+     "who": "pacu",
+     "do": "point",
+     "at": 0.05,
+     "xy": [
+      -1.0,
+      12.0
+     ],
+     "face": "joy"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w5",
+     "face": "happy"
+    },
+    {
+     "who": "pacu",
+     "do": "stand",
+     "at": "w8",
+     "face": "happy"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": "w9",
+     "face": "shock"
+    },
+    {
+     "who": "abuela",
+     "do": "look",
+     "at": "w8",
+     "turn": 35
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w1",
+     0.5
+    ]
+   ],
+   "text": "Dale like y suscríbete, que yo voy por un vaso de agua."
+  },
+  {
+   "set": "sillones",
+   "life": [
+    0,
+    0
+   ],
+   "sitters": [
+    [
+     "s4"
+    ],
+    [
+     "s5"
+    ],
+    [
+     "s6"
+    ],
+    [
+     "s7"
+    ],
+    [
+     "s8"
+    ]
+   ],
+   "place": {
+    "pacu": [
+     -1.25,
+     5.2,
+     0
+    ],
+    "abuela": [
+     1.25,
+     0,
+     0
+    ]
+   },
+   "contacts": [
+    [
+     "pacu",
+     "abuela",
+     -1,
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "who": "abuela",
+     "do": "sit",
+     "at": 0,
+     "on": "abuela",
+     "ready": true,
+     "face": "shock"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0.05,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "launch",
+     "at": "w1",
+     "h": 46,
+     "dur": 0.55
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w1",
+     "face": "scream"
+    },
+    {
+     "who": "abuela",
+     "do": "look",
+     "at": "w1",
+     "nod": -25
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "ground",
+     "az": 6,
+     "world_az": true,
+     "punch": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w1",
+     0.7
+    ]
+   ],
+   "text": "¡Ay, no!"
+  }
+ ]
+}

@@ -1,0 +1,4392 @@
+{
+ "cast": {
+  "pacu": "pacu",
+  "abuela": "grandma",
+  "vec": "gary",
+  "nora": "nora",
+  "nene": "remy",
+  "zoe": "zoe"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "set": "patio_nieve",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "vec": [
+     2.3,
+     2.2,
+     0
+    ]
+   },
+   "prendas": {
+    "vec": [
+     [
+      "bufanda",
+      "Torso",
+      0,
+      "w7"
+     ]
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -5.2,
+      -1.2,
+      -45
+     ],
+     "style": "muneco:garra",
+     "scale": 1.1,
+     "hide": "w7",
+     "walk": [
+      [
+       0,
+       -1.2,
+       1.3
+      ]
+     ],
+     "speed": 5.5
+    },
+    {
+     "id": "b",
+     "at": [
+      -2.3,
+      0.7,
+      -12
+     ],
+     "style": "muneco:garra:bufanda",
+     "scale": 1.1,
+     "show": "w7"
+    }
+   ],
+   "do": [
+    {
+     "who": "vec",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "vec",
+     "do": "hop",
+     "at": 0.0
+    },
+    {
+     "who": "vec",
+     "do": "look",
+     "at": 0.1,
+     "turn": 30
+    },
+    {
+     "who": "vec",
+     "do": "face",
+     "at": "w7",
+     "face": "scream"
+    },
+    {
+     "who": "vec",
+     "do": "pose",
+     "at": "w7",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "scream"
+    }
+   ],
+   "frames": [
+    {
+     "name": "robo",
+     "pos": [
+      0.6,
+      1.6,
+      0
+     ],
+     "size": [
+      7.4,
+      3.0,
+      7.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:robo",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "world_az": true,
+     "amount": 0.5,
+     "kick": 0.15
+    },
+    {
+     "at": "w6",
+     "on": "prop:robo",
+     "size": "medium",
+     "height": "chest",
+     "az": -14,
+     "world_az": true,
+     "punch": "w7"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0.05,
+     0.7
+    ],
+    [
+     "openverse/ov_shriek_0",
+     0.05,
+     0.3
+    ],
+    [
+     "cloth",
+     "w7",
+     0.8
+    ],
+    [
+     "whoosh",
+     "w7",
+     0.7
+    ]
+   ],
+   "text": "En este pueblo, tu muñeco de nieve te roba la ropa..."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "vec": [
+     6.0,
+     0.6,
+     150
+    ],
+    "nora": [
+     4,
+     -10,
+     0
+    ],
+    "nene": [
+     -4,
+     -10,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      0,
+      -9.3,
+      0
+     ],
+     "style": "muneco:mesa:bufanda",
+     "scale": 1.1,
+     "z": 0.9
+    }
+   ],
+   "props": [
+    {
+     "prop": "helado",
+     "name": "copa1",
+     "pos": [
+      1.4,
+      -4.4,
+      3.08
+     ]
+    },
+    {
+     "prop": "helado",
+     "name": "copa2",
+     "pos": [
+      -2.6,
+      -4.4,
+      3.08
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "sit",
+     "at": 0,
+     "on": "chair4",
+     "ready": true,
+     "face": "shock",
+     "recline": 0
+    },
+    {
+     "who": "nene",
+     "do": "sit",
+     "at": 0,
+     "on": "chair2",
+     "ready": true,
+     "face": "terror",
+     "recline": 0
+    },
+    {
+     "who": "vec",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "vec",
+     "do": "point",
+     "at": 0.3,
+     "xy": [
+      0,
+      -9
+     ]
+    },
+    {
+     "who": "nora",
+     "do": "look",
+     "at": 0.1,
+     "turn": 30
+    },
+    {
+     "who": "nene",
+     "do": "look",
+     "at": 0.1,
+     "turn": -30
+    }
+   ],
+   "frames": [
+    {
+     "name": "mesa",
+     "pos": [
+      0,
+      -8,
+      2.6
+     ],
+     "size": [
+      11.0,
+      3.0,
+      6.4
+     ]
+    },
+    {
+     "name": "cara",
+     "pos": [
+      0,
+      -9,
+      3.6
+     ],
+     "size": [
+      4.6,
+      3.0,
+      5.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mesa",
+     "size": "medium",
+     "height": "chest",
+     "az": -8,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:cara",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "world_az": true,
+     "punch": "w5"
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_sting_0",
+     "w3",
+     0.35
+    ]
+   ],
+   "text": "y en Nochebuena, te roba el lugar."
+  },
+  {
+   "set": "patio_nieve",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     2.9,
+     2.4,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -2.1,
+      0.6,
+      -10
+     ],
+     "style": "muneco:quieto:gorro",
+     "scale": 1.1
+    }
+   ],
+   "frames": [
+    {
+     "name": "los dos",
+     "pos": [
+      0.5,
+      1.6,
+      0
+     ],
+     "size": [
+      8.0,
+      3.0,
+      7.4
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "pacu",
+     "do": "point",
+     "at": 0.1,
+     "xy": [
+      -1.9,
+      0.6
+     ]
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w4",
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:los dos",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true,
+     "kick": "w6"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w6",
+     0.5
+    ]
+   ],
+   "text": "¡Y el mío ya tiene mi gorro!"
+  },
+  {
+   "set": "patio_nieve",
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "mud": "falso aviso: mudé = mudanza"
+   },
+   "place": {
+    "pacu": [
+     -2.0,
+     2.4,
+     0
+    ],
+    "abuela": [
+     2.2,
+     1.8,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "moving_box",
+     "name": "caja",
+     "pos": [
+      5.4,
+      0.8,
+      0
+     ]
+    },
+    {
+     "prop": "moving_box",
+     "name": "caja2",
+     "pos": [
+      5.4,
+      0.8,
+      1.8
+     ],
+     "yaw": 12
+    },
+    {
+     "prop": "moving_box",
+     "name": "caja3",
+     "pos": [
+      -5.2,
+      0.8,
+      0
+     ],
+     "yaw": -15
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "wave",
+     "at": 0.05
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "abuela",
+     "do": "wave",
+     "at": "w4"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w3",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w2",
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -12,
+     "world_az": true
+    }
+   ],
+   "text": "Soy Pacu. Hoy me mudé con mi abuela."
+  },
+  {
+   "set": "patio_nieve",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     0,
+     2.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       62,
+       62
+      ],
+      "arms.raise": [
+       -16,
+       -16
+      ],
+      "torso.pitch": 8,
+      "head.nod": 6
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "shake"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": "w3",
+     "nod": 22
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "ground",
+     "az": 14,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w4",
+     0.35
+    ]
+   ],
+   "text": "Y casi no tengo ropa."
+  },
+  {
+   "set": "patio_nieve",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     2.8,
+     3.4,
+     -140
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -1.4,
+      -2.0,
+      -20
+     ],
+     "style": "muneco:quieto:gorro",
+     "scale": 1.1
+    }
+   ],
+   "signs": [
+    {
+     "text": "NO DEJES DE MIRARLO",
+     "pos": [
+      0.2,
+      -1.0,
+      9.0
+     ],
+     "show": "w5",
+     "color": "#ef4444",
+     "size": 0.62
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": 0,
+     "turn": 0
+    }
+   ],
+   "frames": [
+    {
+     "name": "ojos",
+     "pos": [
+      0.4,
+      0.4,
+      0
+     ],
+     "size": [
+      9.0,
+      3.0,
+      10.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:ojos",
+     "size": "medium",
+     "height": "chest",
+     "az": -6,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w5",
+     0.5
+    ]
+   ],
+   "text": "Aquí la regla es simple: no dejes de mirarlo."
+  },
+  {
+   "set": "patio_nieve",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     2.9,
+     3.0,
+     -8
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -3.8,
+      -5.2,
+      -20
+     ],
+     "style": "muneco:quieto:gorro",
+     "scale": 1.1,
+     "hide": "w2"
+    },
+    {
+     "id": "b",
+     "at": [
+      -2.0,
+      0.6,
+      -14
+     ],
+     "style": "muneco:garra:gorro",
+     "scale": 1.1,
+     "show": "w2"
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w1",
+     "face": "sleep"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w2 + 0.1",
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "shock",
+     "at": "w2 + 0.1"
+    }
+   ],
+   "frames": [
+    {
+     "name": "cerca",
+     "pos": [
+      0.5,
+      1.6,
+      0
+     ],
+     "size": [
+      8.4,
+      3.0,
+      7.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:cerca",
+     "size": "medium",
+     "height": "chest",
+     "az": -4,
+     "world_az": true,
+     "kick": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_toggle",
+     "w1",
+     0.5
+    ],
+    [
+     "thud",
+     "w2",
+     0.9
+    ]
+   ],
+   "text": "Si parpadeas, se acerca."
+  },
+  {
+   "set": "patio_nieve",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "vec": [
+     2.4,
+     2.6,
+     0
+    ]
+   },
+   "prendas": {
+    "vec": [
+     [
+      "bufanda",
+      "Torso",
+      0,
+      "end"
+     ],
+     [
+      "bota",
+      "Left Leg",
+      0,
+      "end"
+     ],
+     [
+      "bota",
+      "Right Leg",
+      0,
+      "end"
+     ]
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -3.6,
+      -4.6,
+      -20
+     ],
+     "style": "muneco:quieto",
+     "scale": 1.1
+    }
+   ],
+   "do": [
+    {
+     "who": "vec",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "vec",
+     "do": "face",
+     "at": "w2 + 0.2",
+     "face": "sleep"
+    }
+   ],
+   "frames": [
+    {
+     "name": "vecino",
+     "pos": [
+      0.4,
+      1.0,
+      0
+     ],
+     "size": [
+      8.4,
+      3.0,
+      7.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:vecino",
+     "size": "medium",
+     "height": "chest",
+     "az": -6,
+     "world_az": true,
+     "amount": 0.4
+    }
+   ],
+   "sfx": [
+    [
+     "ui_toggle",
+     "w2 + 0.2",
+     0.5
+    ]
+   ],
+   "text": "El vecino parpadeó."
+  },
+  {
+   "set": "patio_nieve",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "vec": [
+     2.4,
+     2.6,
+     0
+    ]
+   },
+   "prendas": {
+    "vec": [
+     [
+      "bota",
+      "Left Leg",
+      0,
+      "end"
+     ],
+     [
+      "bota",
+      "Right Leg",
+      0,
+      "end"
+     ]
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -1.9,
+      -1.6,
+      -20
+     ],
+     "style": "muneco:garra:bufanda",
+     "scale": 1.1
+    }
+   ],
+   "do": [
+    {
+     "who": "vec",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "vec",
+     "do": "pose",
+     "at": 0.05,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "vec",
+     "do": "look",
+     "at": "w3",
+     "nod": 20
+    },
+    {
+     "who": "vec",
+     "do": "face",
+     "at": "w5",
+     "face": "blank"
+    },
+    {
+     "who": "vec",
+     "do": "face",
+     "at": "w6",
+     "face": "sleep"
+    }
+   ],
+   "frames": [
+    {
+     "name": "vecino",
+     "pos": [
+      0.4,
+      1.4,
+      0
+     ],
+     "size": [
+      8.4,
+      3.0,
+      7.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:vecino",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "world_az": true,
+     "kick": 0.1
+    },
+    {
+     "at": "w5",
+     "on": "vec",
+     "size": "close",
+     "height": "chest",
+     "az": -8
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     0,
+     0.9
+    ],
+    [
+     "thud",
+     0.05,
+     0.8
+    ],
+    [
+     "ui_toggle",
+     "w6",
+     0.5
+    ]
+   ],
+   "text": "¡Zas! Le faltaba la bufanda. Parpadeó otra vez."
+  },
+  {
+   "set": "patio_nieve",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "vec": [
+     2.4,
+     2.6,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "bota",
+     "name": "botas",
+     "pos": [
+      -0.2,
+      3.2,
+      0
+     ]
+    },
+    {
+     "prop": "bota",
+     "name": "bota2",
+     "pos": [
+      -1.6,
+      3.5,
+      0
+     ],
+     "yaw": 20
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -2.2,
+      0.0,
+      -14
+     ],
+     "style": "muneco:garra:bufanda",
+     "scale": 1.1
+    }
+   ],
+   "do": [
+    {
+     "who": "vec",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "vec",
+     "do": "hop",
+     "at": 0.1
+    },
+    {
+     "who": "vec",
+     "do": "loop",
+     "at": 0.2,
+     "kind": "shake"
+    },
+    {
+     "who": "vec",
+     "do": "look",
+     "at": "w3",
+     "nod": 26
+    }
+   ],
+   "frames": [
+    {
+     "name": "vecino",
+     "pos": [
+      0.4,
+      1.8,
+      0
+     ],
+     "size": [
+      8.4,
+      3.0,
+      7.4
+     ]
+    },
+    {
+     "name": "pies",
+     "pos": [
+      1.4,
+      2.8,
+      0
+     ],
+     "size": [
+      6.2,
+      3.0,
+      4.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:vecino",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true,
+     "kick": 0.1
+    },
+    {
+     "at": "w2",
+     "on": "prop:pies",
+     "size": "medium",
+     "height": "high",
+     "az": 12,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     0,
+     0.9
+    ],
+    [
+     "thud",
+     0.05,
+     0.9
+    ]
+   ],
+   "text": "¡Zas! Le faltaban las botas."
+  },
+  {
+   "set": "patio_nieve",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "vec": [
+     2.4,
+     2.6,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "bota",
+     "name": "bota",
+     "pos": [
+      1.6,
+      3.0,
+      0
+     ],
+     "yaw": -30
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -2.0,
+      0.5,
+      -14
+     ],
+     "style": "muneco:garra:bufanda",
+     "scale": 1.1,
+     "hide": "w3"
+    }
+   ],
+   "do": [
+    {
+     "who": "vec",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "vec",
+     "do": "face",
+     "at": "w1",
+     "face": "sleep"
+    },
+    {
+     "who": "vec",
+     "do": "hide",
+     "at": "w3"
+    }
+   ],
+   "frames": [
+    {
+     "name": "lugar",
+     "pos": [
+      0.8,
+      2.2,
+      0
+     ],
+     "size": [
+      7.4,
+      3.0,
+      7.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:lugar",
+     "size": "medium",
+     "height": "chest",
+     "az": 6,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:lugar",
+     "size": "medium",
+     "height": "high",
+     "az": -8,
+     "world_az": true,
+     "kick": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_heartbeat_0",
+     0,
+     0.4
+    ],
+    [
+     "whoosh",
+     "w3",
+     0.8
+    ],
+    [
+     "openverse/ov_creak_1",
+     "w5",
+     0.4
+    ]
+   ],
+   "text": "A la tercera... faltaba el vecino."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "nora": [
+     4,
+     -10,
+     0
+    ],
+    "nene": [
+     -4,
+     -10,
+     0
+    ],
+    "zoe": [
+     8,
+     -10,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      0,
+      -9.3,
+      0
+     ],
+     "style": "muneco:mesa:bufanda",
+     "scale": 1.1,
+     "z": 0.9
+    }
+   ],
+   "props": [
+    {
+     "prop": "helado",
+     "name": "copa1",
+     "pos": [
+      1.4,
+      -4.4,
+      3.08
+     ]
+    },
+    {
+     "prop": "helado",
+     "name": "copa2",
+     "pos": [
+      -2.6,
+      -4.4,
+      3.08
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "sit",
+     "at": 0,
+     "on": "chair4",
+     "ready": true,
+     "face": "happy",
+     "recline": 0
+    },
+    {
+     "who": "nene",
+     "do": "sit",
+     "at": 0,
+     "on": "chair2",
+     "ready": true,
+     "face": "happy",
+     "recline": 0
+    },
+    {
+     "who": "zoe",
+     "do": "sit",
+     "at": 0,
+     "on": "chair5",
+     "ready": true,
+     "face": "joy",
+     "recline": 0
+    },
+    {
+     "who": "nora",
+     "do": "look",
+     "at": "w6",
+     "turn": 35
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w8",
+     "face": "worried"
+    },
+    {
+     "who": "nene",
+     "do": "look",
+     "at": "w6",
+     "turn": -35
+    },
+    {
+     "who": "nene",
+     "do": "face",
+     "at": "w9",
+     "face": "terror"
+    }
+   ],
+   "frames": [
+    {
+     "name": "mesa",
+     "pos": [
+      1.4,
+      -8,
+      2.4
+     ],
+     "size": [
+      12.0,
+      3.0,
+      6.6
+     ]
+    },
+    {
+     "name": "cara",
+     "pos": [
+      0,
+      -9,
+      3.6
+     ],
+     "size": [
+      4.6,
+      3.0,
+      5.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mesa",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "prop:cara",
+     "size": "medium",
+     "height": "chest",
+     "az": -8,
+     "world_az": true,
+     "amount": 0.5
+    }
+   ],
+   "sfx": [
+    [
+     "plate",
+     0.3,
+     0.4
+    ],
+    [
+     "openverse/ov_sting_1",
+     "w8",
+     0.35
+    ]
+   ],
+   "text": "Y en su mesa, cenando con su familia, había alguien muy blanco."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "nora": [
+     4,
+     -10,
+     0
+    ],
+    "nene": [
+     -4,
+     -10,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      0,
+      -9.3,
+      0
+     ],
+     "style": "muneco:mesa:bufanda",
+     "scale": 1.1,
+     "z": 0.9
+    }
+   ],
+   "props": [
+    {
+     "prop": "helado",
+     "name": "copa1",
+     "pos": [
+      1.4,
+      -4.4,
+      3.08
+     ]
+    },
+    {
+     "prop": "helado",
+     "name": "copa2",
+     "pos": [
+      -2.6,
+      -4.4,
+      3.08
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "sit",
+     "at": 0,
+     "on": "chair4",
+     "ready": true,
+     "face": "pain",
+     "recline": 0
+    },
+    {
+     "who": "nene",
+     "do": "sit",
+     "at": 0,
+     "on": "chair2",
+     "ready": true,
+     "face": "pain",
+     "recline": 0
+    },
+    {
+     "who": "nene",
+     "do": "loop",
+     "at": 0,
+     "kind": "shake"
+    },
+    {
+     "who": "nora",
+     "do": "loop",
+     "at": 0,
+     "kind": "shake"
+    }
+   ],
+   "frames": [
+    {
+     "name": "mesa",
+     "pos": [
+      0,
+      -8,
+      2.4
+     ],
+     "size": [
+      10.0,
+      3.0,
+      6.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mesa",
+     "size": "medium",
+     "height": "chest",
+     "az": -6,
+     "world_az": true
+    }
+   ],
+   "text": "Y muy frío."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     0.9,
+     3.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "marco_ventana",
+     "name": "marco",
+     "pos": [
+      0,
+      4.6,
+      0
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "ventana",
+     "pos": [
+      0,
+      4.6,
+      0.6
+     ],
+     "size": [
+      7.4,
+      1.0,
+      6.8
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": 0.4,
+     "turn": -12,
+     "nod": 4
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:ventana",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "amount": 0.4
+    }
+   ],
+   "text": "Esa noche miré por la ventana."
+  },
+  {
+   "set": "patio_nieve",
+   "life": [
+    0,
+    0
+   ],
+   "look": "noche_nieve",
+   "place": {},
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      0,
+      0.6,
+      0
+     ],
+     "style": "muneco:quieto:gorro",
+     "scale": 1.15
+    }
+   ],
+   "frames": [
+    {
+     "name": "muñeco",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      6.4,
+      3.0,
+      8.2
+     ]
+    },
+    {
+     "name": "jardín",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      16,
+      3.0,
+      11
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:jardín",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "world_az": true,
+     "move": "push",
+     "amount": 0.6
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_whoosh_dark_0",
+     0,
+     0.4
+    ]
+   ],
+   "text": "Mi muñeco estaba en el jardín."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     0.9,
+     3.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "marco_ventana",
+     "name": "marco",
+     "pos": [
+      0,
+      4.6,
+      0
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "ventana",
+     "pos": [
+      0,
+      4.6,
+      0.6
+     ],
+     "size": [
+      7.4,
+      1.0,
+      6.8
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "torso.pitch": -10,
+      "head.nod": -24
+     },
+     "face": "pain",
+     "keep": true
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0.4,
+     "pose": {
+      "torso.pitch": 22,
+      "head.nod": 22
+     },
+     "face": "pain",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:ventana",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "punch": 0.4
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     0.4,
+     0.6
+    ]
+   ],
+   "text": "Estornudé."
+  },
+  {
+   "set": "patio_nieve",
+   "life": [
+    0,
+    0
+   ],
+   "look": "noche_nieve",
+   "place": {},
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      0,
+      -5.6,
+      0
+     ],
+     "style": "muneco:garra:gorro",
+     "scale": 1.15
+    }
+   ],
+   "frames": [
+    {
+     "name": "puerta",
+     "pos": [
+      0,
+      -5.6,
+      0
+     ],
+     "size": [
+      8.4,
+      3.0,
+      8.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:puerta",
+     "size": "medium",
+     "height": "ground",
+     "az": -8,
+     "world_az": true,
+     "kick": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     0.1,
+     0.9
+    ],
+    [
+     "openverse/ov_sting_0",
+     0,
+     0.4
+    ]
+   ],
+   "text": "Estaba en la puerta."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -0.6,
+     2.0,
+     -35
+    ],
+    "abuela": [
+     4.6,
+     0.6,
+     -12
+    ]
+   },
+   "props": [
+    {
+     "prop": "sillon",
+     "name": "sillón",
+     "pos": [
+      4.6,
+      0.6,
+      0
+     ],
+     "yaw": -12
+    }
+   ],
+   "do": [
+    {
+     "who": "abuela",
+     "do": "sit",
+     "at": 0,
+     "on": "sillon",
+     "ready": true,
+     "face": "happy"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       80,
+       80
+      ],
+      "arms.raise": [
+       14,
+       14
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "abuela",
+     "do": "look",
+     "at": 0.2,
+     "turn": -25
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 14,
+     "punch": "w1"
+    },
+    {
+     "at": "w1",
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_heartbeat_1",
+     0,
+     0.45
+    ]
+   ],
+   "text": "¡Abuela, no parpadees!"
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     -0.6,
+     2.0,
+     -35
+    ],
+    "abuela": [
+     4.6,
+     0.6,
+     -12
+    ]
+   },
+   "props": [
+    {
+     "prop": "sillon",
+     "name": "sillón",
+     "pos": [
+      4.6,
+      0.6,
+      0
+     ],
+     "yaw": -12
+    }
+   ],
+   "signs": [
+    {
+     "text": "Z z z",
+     "pos": [
+      4.0,
+      0.8,
+      7.4
+     ],
+     "show": "w8",
+     "color": "#60a5fa",
+     "size": 1.0
+    }
+   ],
+   "do": [
+    {
+     "who": "abuela",
+     "do": "sit",
+     "at": 0,
+     "on": "sillon",
+     "ready": true,
+     "face": "love"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": "w8",
+     "face": "sleep"
+    },
+    {
+     "who": "abuela",
+     "do": "look",
+     "at": "w8",
+     "nod": 18,
+     "turn": 14
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w8 + 0.2",
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": "w8 + 0.2",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "abuela",
+     "size": "medium",
+     "height": "chest",
+     "az": -6
+    },
+    {
+     "at": "w6",
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w8",
+     0.4
+    ]
+   ],
+   "text": "Tranquilo, mi amor, me dijo. Y se quedó dormida."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "look": "cena_oscura",
+   "place": {
+    "pacu": [
+     0,
+     2.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       62,
+       62
+      ],
+      "arms.raise": [
+       -16,
+       -16
+      ],
+      "torso.pitch": 8,
+      "head.nod": 6
+     },
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "shake"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": "w4",
+     "turn": 50
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": "w5",
+     "turn": -45
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": -8
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_switch_0",
+     0.1,
+     0.8
+    ],
+    [
+     "openverse/ov_creak_0",
+     "w4",
+     0.5
+    ]
+   ],
+   "text": "Se apagó la luz. Escuché pasos."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "look": "cena_oscura",
+   "place": {
+    "pacu": [
+     2.2,
+     3.2,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -7.4,
+      -1.0,
+      -35
+     ],
+     "style": "muneco:quieto:gorro",
+     "scale": 1.1,
+     "hide": "w1"
+    },
+    {
+     "id": "b",
+     "at": [
+      -4.6,
+      0.6,
+      -35
+     ],
+     "style": "muneco:garra:gorro",
+     "scale": 1.1,
+     "show": "w1",
+     "hide": "w2"
+    },
+    {
+     "id": "c",
+     "at": [
+      -1.3,
+      1.4,
+      -35
+     ],
+     "style": "muneco:garra:gorro",
+     "scale": 1.1,
+     "show": "w2"
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       62,
+       62
+      ],
+      "arms.raise": [
+       -16,
+       -16
+      ],
+      "torso.pitch": 8,
+      "head.nod": 6
+     },
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "shake"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w2",
+     "face": "scream"
+    }
+   ],
+   "frames": [
+    {
+     "name": "pasillo",
+     "pos": [
+      -1.6,
+      1.6,
+      0
+     ],
+     "size": [
+      11.0,
+      3.0,
+      8.0
+     ]
+    },
+    {
+     "name": "encima",
+     "pos": [
+      0.5,
+      2.2,
+      0
+     ],
+     "size": [
+      7.6,
+      3.0,
+      7.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pasillo",
+     "size": "medium",
+     "height": "chest",
+     "az": 4,
+     "world_az": true,
+     "kick": "w1"
+    },
+    {
+     "at": "w2",
+     "on": "prop:encima",
+     "size": "medium",
+     "height": "ground",
+     "az": -6,
+     "world_az": true,
+     "kick": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_creak_1",
+     "w0",
+     0.9
+    ],
+    [
+     "openverse/ov_creak_1",
+     "w1",
+     1.0
+    ],
+    [
+     "openverse/ov_creak_1",
+     "w2",
+     1.1
+    ],
+    [
+     "thud",
+     "w2",
+     0.6
+    ]
+   ],
+   "text": "Crac... crac... crac."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     5.0,
+     1.0,
+     140
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      0,
+      -9.3,
+      0
+     ],
+     "style": "muneco:mesa:gorro:bufanda",
+     "scale": 1.1,
+     "z": 0.9
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "pacu",
+     "do": "shock",
+     "at": "w4"
+    }
+   ],
+   "frames": [
+    {
+     "name": "silla",
+     "pos": [
+      0,
+      -9,
+      2.6
+     ],
+     "size": [
+      6.4,
+      3.0,
+      6.8
+     ]
+    },
+    {
+     "name": "sala",
+     "pos": [
+      1.8,
+      -4,
+      0
+     ],
+     "size": [
+      11.0,
+      3.0,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:sala",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "prop:silla",
+     "size": "medium",
+     "height": "chest",
+     "az": 6,
+     "world_az": true,
+     "punch": "w8"
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_switch_1",
+     0.1,
+     0.8
+    ],
+    [
+     "openverse/ov_sting_1",
+     "w5",
+     0.4
+    ]
+   ],
+   "text": "Cuando volvió la luz, estaba sentado en mi silla."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {},
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      0,
+      -9.3,
+      0
+     ],
+     "style": "muneco:mesa:gorro:bufanda",
+     "scale": 1.1,
+     "z": 0.9,
+     "hide": "w6"
+    },
+    {
+     "id": "b",
+     "at": [
+      0,
+      -9.3,
+      0
+     ],
+     "style": "muneco:mesa:gorro:bufanda:cara",
+     "scale": 1.1,
+     "z": 0.9,
+     "show": "w6"
+    }
+   ],
+   "frames": [
+    {
+     "name": "gorro",
+     "pos": [
+      0,
+      -7.8,
+      6.4
+     ],
+     "size": [
+      2.8,
+      3.0,
+      2.4
+     ]
+    },
+    {
+     "name": "bufanda",
+     "pos": [
+      0,
+      -8.6,
+      3.4
+     ],
+     "size": [
+      3.4,
+      3.0,
+      2.6
+     ]
+    },
+    {
+     "name": "cara",
+     "pos": [
+      0,
+      -6.4,
+      4.4
+     ],
+     "size": [
+      3.2,
+      3.0,
+      3.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:gorro",
+     "size": "medium",
+     "height": "chest",
+     "az": -12,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:bufanda",
+     "size": "medium",
+     "height": "chest",
+     "az": 12,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "prop:cara",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "amount": 0.5,
+     "punch": "w9"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w2",
+     0.5
+    ],
+    [
+     "ui_pop",
+     "w5",
+     0.5
+    ],
+    [
+     "ding",
+     "w9",
+     0.5
+    ]
+   ],
+   "text": "Con mi gorro. Con mi bufanda. Con mi cara dibujada."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     0,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "shake"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_scream_0",
+     0.05,
+     0.25
+    ]
+   ],
+   "text": "¡Aaaaah!"
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     3.0,
+     2.4,
+     -40
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -1.6,
+      0.8,
+      -35
+     ],
+     "style": "muneco:quieto:gorro:bufanda",
+     "scale": 1.1
+    }
+   ],
+   "frames": [
+    {
+     "name": "los dos",
+     "pos": [
+      0.8,
+      1.6,
+      0
+     ],
+     "size": [
+      8.4,
+      3.0,
+      7.8
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       130,
+       130
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ],
+      "torso.pitch": -8,
+      "head.nod": 14
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w3",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:los dos",
+     "size": "medium",
+     "height": "chest",
+     "az": 6,
+     "world_az": true
+    }
+   ],
+   "text": "Pero no me atacó."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     3.4,
+     2.4,
+     -40
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -1.6,
+      0.8,
+      -25
+     ],
+     "style": "muneco:quieto:gorro:bufanda",
+     "scale": 1.1,
+     "hide": "w1"
+    },
+    {
+     "id": "b",
+     "at": [
+      -1.6,
+      0.8,
+      -25
+     ],
+     "style": "muneco:papel:gorro:bufanda",
+     "scale": 1.1,
+     "show": "w1",
+     "hide": "w7"
+    },
+    {
+     "id": "c",
+     "at": [
+      -1.6,
+      0.8,
+      -25
+     ],
+     "style": "muneco:mesa:gorro:bufanda:carta",
+     "scale": 1.1,
+     "show": "w7"
+    }
+   ],
+   "frames": [
+    {
+     "name": "mano",
+     "pos": [
+      -1.6,
+      1.2,
+      1.2
+     ],
+     "size": [
+      7.0,
+      3.0,
+      6.8
+     ]
+    },
+    {
+     "name": "los dos",
+     "pos": [
+      0.8,
+      1.6,
+      0
+     ],
+     "size": [
+      8.8,
+      3.0,
+      7.8
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w7",
+     "face": "blank"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mano",
+     "size": "medium",
+     "height": "chest",
+     "az": -8,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "prop:los dos",
+     "size": "medium",
+     "height": "chest",
+     "az": 6,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_creak_1",
+     "w1",
+     0.4
+    ],
+    [
+     "cloth",
+     "w7",
+     0.6
+    ]
+   ],
+   "text": "Levantó una mano de rama... y me mostró un papel."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {},
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      0,
+      0.8,
+      0
+     ],
+     "style": "muneco:mesa:gorro:bufanda:carta",
+     "scale": 1.1
+    }
+   ],
+   "frames": [
+    {
+     "name": "papel",
+     "pos": [
+      0,
+      4.0,
+      2.2
+     ],
+     "size": [
+      4.4,
+      3.0,
+      2.8
+     ]
+    },
+    {
+     "name": "carita",
+     "pos": [
+      0,
+      2.0,
+      2.2
+     ],
+     "size": [
+      5.0,
+      3.0,
+      6.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:papel",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "amount": 0.3
+    },
+    {
+     "at": "w4",
+     "on": "prop:carita",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_sob_0",
+     "w1",
+     0.2
+    ]
+   ],
+   "text": "Decía: nunca me invitaron a cenar."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     2.8,
+     2.6,
+     -20
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -1.8,
+      0.8,
+      -20
+     ],
+     "style": "muneco:quieto:gorro:bufanda",
+     "scale": 1.1
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": 0,
+     "turn": 0
+    }
+   ],
+   "frames": [
+    {
+     "name": "los dos",
+     "pos": [
+      0.6,
+      1.6,
+      0
+     ],
+     "size": [
+      8.4,
+      3.0,
+      7.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": 12
+    }
+   ],
+   "text": "No quería mi lugar."
+  },
+  {
+   "set": "patio_nieve",
+   "life": [
+    0,
+    0
+   ],
+   "look": "noche_nieve",
+   "place": {},
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      1.0,
+      1.5,
+      155
+     ],
+     "style": "muneco:quieto",
+     "scale": 1.15
+    }
+   ],
+   "frames": [
+    {
+     "name": "solo",
+     "pos": [
+      0,
+      -2,
+      0
+     ],
+     "size": [
+      14,
+      3.0,
+      11
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:solo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true,
+     "move": "pull",
+     "amount": 0.5
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.3,
+     0.3
+    ]
+   ],
+   "text": "¡Quería un lugar!"
+  },
+  {
+   "set": "cocina",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "vec": [
+     2.9,
+     0.9,
+     -15
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -2.2,
+      0.2,
+      -25
+     ],
+     "style": "muneco:mesa:bufanda",
+     "scale": 1.1,
+     "hide": "w12"
+    },
+    {
+     "id": "b",
+     "at": [
+      -2.2,
+      0.2,
+      -25
+     ],
+     "style": "muneco:fiesta:bufanda",
+     "scale": 1.1,
+     "show": "w12"
+    }
+   ],
+   "props": [
+    {
+     "prop": "banquito",
+     "name": "banquito",
+     "pos": [
+      -1.4,
+      3.1,
+      0
+     ]
+    },
+    {
+     "prop": "helado",
+     "name": "helado2",
+     "pos": [
+      -1.4,
+      3.1,
+      1.7
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "vec",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "vec",
+     "do": "wave",
+     "at": 0.2
+    },
+    {
+     "who": "vec",
+     "do": "face",
+     "at": "w8",
+     "face": "happy"
+    },
+    {
+     "who": "vec",
+     "do": "look",
+     "at": "w9",
+     "turn": -25
+    },
+    {
+     "who": "vec",
+     "do": "face",
+     "at": "w11",
+     "face": "joy"
+    }
+   ],
+   "frames": [
+    {
+     "name": "cocina",
+     "pos": [
+      0.5,
+      1.2,
+      0
+     ],
+     "size": [
+      9.8,
+      3.0,
+      8.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "vec",
+     "size": "medium",
+     "height": "chest",
+     "az": 8
+    },
+    {
+     "at": "w6",
+     "on": "prop:cocina",
+     "size": "medium",
+     "height": "chest",
+     "az": -6,
+     "world_az": true
+    },
+    {
+     "at": "w10",
+     "on": "prop:cocina",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "world_az": true,
+     "punch": "w12"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.1,
+     0.5
+    ],
+    [
+     "plate",
+     "w10",
+     0.4
+    ],
+    [
+     "ui_pop",
+     "w12",
+     0.5
+    ]
+   ],
+   "text": "Y al vecino no se lo comió: estaba en la cocina, sirviéndole más helado."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "abuela": [
+     1.9,
+     2.8,
+     125
+    ],
+    "pacu": [
+     5.4,
+     1.6,
+     -15
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -1.0,
+      1.2,
+      -52
+     ],
+     "style": "muneco:abrazo:gorro",
+     "scale": 1.1
+    }
+   ],
+   "do": [
+    {
+     "who": "abuela",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       86,
+       86
+      ],
+      "arms.raise": [
+       14,
+       14
+      ]
+     },
+     "keep": true,
+     "face": "love"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "love"
+    }
+   ],
+   "frames": [
+    {
+     "name": "abrazo",
+     "pos": [
+      0.8,
+      1.8,
+      0
+     ],
+     "size": [
+      8.4,
+      3.0,
+      7.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:abrazo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "world_az": true,
+     "amount": 0.4
+    }
+   ],
+   "sfx": [
+    [
+     "openverse/ov_hug_0",
+     "w4",
+     0.3
+    ],
+    [
+     "sparkle",
+     "w6",
+     0.4
+    ]
+   ],
+   "text": "Entonces mi abuela le dio un abrazo."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "abuela": [
+     3.3,
+     0.6,
+     -30
+    ],
+    "pacu": [
+     6.6,
+     2.0,
+     -30
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -1.5,
+      1.2,
+      -4
+     ],
+     "style": "muneco:derrite:0.4:gorro",
+     "scale": 1.1
+    }
+   ],
+   "props": [
+    {
+     "prop": "puddle",
+     "name": "charco",
+     "pos": [
+      -1.5,
+      1.6,
+      0.02
+     ],
+     "show": "w3"
+    }
+   ],
+   "do": [
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": "w3",
+     "face": "terror"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w3",
+     "face": "terror"
+    },
+    {
+     "who": "abuela",
+     "do": "pose",
+     "at": "w3",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    }
+   ],
+   "frames": [
+    {
+     "name": "muñeco",
+     "pos": [
+      -1.5,
+      1.4,
+      0
+     ],
+     "size": [
+      6.0,
+      3.0,
+      7.6
+     ]
+    },
+    {
+     "name": "todos",
+     "pos": [
+      1.6,
+      1.6,
+      0
+     ],
+     "size": [
+      10.0,
+      3.0,
+      7.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:todos",
+     "size": "medium",
+     "height": "chest",
+     "az": -6,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:muñeco",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "fall",
+     "w3",
+     0.5
+    ],
+    [
+     "openverse/ov_hug_1",
+     "w5",
+     0.4
+    ]
+   ],
+   "text": "Y el muñeco empezó a derretirse."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     2.6,
+     1.6,
+     0
+    ],
+    "abuela": [
+     -2.6,
+     1.2,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "ventana_abierta",
+     "name": "ventana",
+     "pos": [
+      0,
+      -12.35,
+      4.0
+     ],
+     "show": "w2"
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "hide",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "hide",
+     "at": "w2"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": 0,
+     "kind": "shake"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "abuela",
+     "do": "pose",
+     "at": 0.1,
+     "pose": "both_arms_up",
+     "keep": true,
+     "face": "shock"
+    }
+   ],
+   "frames": [
+    {
+     "name": "ventana",
+     "pos": [
+      0,
+      -10,
+      2.8
+     ],
+     "size": [
+      9.0,
+      3.0,
+      6.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pacu",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 6,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "prop:ventana",
+     "size": "medium",
+     "height": "chest",
+     "az": -4,
+     "world_az": true,
+     "kick": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w2",
+     0.8
+    ],
+    [
+     "openverse/ov_whoosh_dark_1",
+     "w2",
+     0.6
+    ]
+   ],
+   "text": "¡Rápido, abran las ventanas!"
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "vec": [
+     -8,
+     -10,
+     0
+    ],
+    "pacu": [
+     -4,
+     -10,
+     0
+    ],
+    "abuela": [
+     4,
+     -10,
+     0
+    ],
+    "nora": [
+     8,
+     -10,
+     0
+    ]
+   },
+   "prendas": {
+    "vec": [
+     [
+      "abrigo",
+      "Torso",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Left Arm",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Right Arm",
+      0,
+      "end"
+     ]
+    ],
+    "pacu": [
+     [
+      "abrigo",
+      "Torso",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Left Arm",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Right Arm",
+      0,
+      "end"
+     ]
+    ],
+    "abuela": [
+     [
+      "abrigo",
+      "Torso",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Left Arm",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Right Arm",
+      0,
+      "end"
+     ]
+    ],
+    "nora": [
+     [
+      "abrigo",
+      "Torso",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Left Arm",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Right Arm",
+      0,
+      "end"
+     ]
+    ]
+   },
+   "props": [
+    {
+     "prop": "ventana_abierta",
+     "name": "ventana",
+     "pos": [
+      0,
+      -12.35,
+      4.0
+     ]
+    },
+    {
+     "prop": "helado",
+     "name": "copa1",
+     "pos": [
+      1.4,
+      -4.4,
+      3.08
+     ]
+    },
+    {
+     "prop": "helado",
+     "name": "copa2",
+     "pos": [
+      -2.6,
+      -4.4,
+      3.08
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      0,
+      -9.3,
+      0
+     ],
+     "style": "muneco:mesa:gorro:bufanda",
+     "scale": 1.1,
+     "z": 0.9
+    }
+   ],
+   "signs": [
+    {
+     "text": "-10 °C",
+     "pos": [
+      0,
+      -7.5,
+      9.6
+     ],
+     "show": "w8",
+     "color": "#60a5fa",
+     "size": 0.8
+    }
+   ],
+   "do": [
+    {
+     "who": "vec",
+     "do": "sit",
+     "at": 0,
+     "on": "chair1",
+     "ready": true,
+     "face": "joy",
+     "recline": 0
+    },
+    {
+     "who": "pacu",
+     "do": "sit",
+     "at": 0,
+     "on": "chair2",
+     "ready": true,
+     "face": "joy",
+     "recline": 0
+    },
+    {
+     "who": "abuela",
+     "do": "sit",
+     "at": 0,
+     "on": "chair4",
+     "ready": true,
+     "face": "joy",
+     "recline": 0
+    },
+    {
+     "who": "nora",
+     "do": "sit",
+     "at": 0,
+     "on": "chair5",
+     "ready": true,
+     "face": "joy",
+     "recline": 0
+    },
+    {
+     "who": "vec",
+     "do": "loop",
+     "at": "w6",
+     "kind": "shake"
+    },
+    {
+     "who": "nora",
+     "do": "loop",
+     "at": "w6",
+     "kind": "shake"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w8",
+     "face": "pain"
+    },
+    {
+     "who": "vec",
+     "do": "face",
+     "at": "w8",
+     "face": "pain"
+    },
+    {
+     "who": "pacu",
+     "do": "loop",
+     "at": "w8",
+     "kind": "shake"
+    }
+   ],
+   "frames": [
+    {
+     "name": "mesa",
+     "pos": [
+      0,
+      -8,
+      2.0
+     ],
+     "size": [
+      19.0,
+      3.0,
+      7.6
+     ]
+    },
+    {
+     "name": "centro",
+     "pos": [
+      0,
+      -8,
+      2.4
+     ],
+     "size": [
+      11.0,
+      3.0,
+      6.6
+     ]
+    },
+    {
+     "name": "lado",
+     "pos": [
+      -6,
+      -9,
+      2.4
+     ],
+     "size": [
+      6.4,
+      3.0,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mesa",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "move": "push",
+     "amount": 0.4
+    },
+    {
+     "at": "w3",
+     "on": "prop:lado",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "prop:centro",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "plate",
+     0.2,
+     0.4
+    ],
+    [
+     "ding",
+     "w8",
+     0.4
+    ]
+   ],
+   "text": "Cenamos todos juntos, con abrigo, y a diez grados bajo cero."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "vec": [
+     -8,
+     -10,
+     0
+    ],
+    "pacu": [
+     -4,
+     -10,
+     0
+    ],
+    "abuela": [
+     4,
+     -10,
+     0
+    ],
+    "nora": [
+     8,
+     -10,
+     0
+    ]
+   },
+   "prendas": {
+    "vec": [
+     [
+      "abrigo",
+      "Torso",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Left Arm",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Right Arm",
+      0,
+      "end"
+     ]
+    ],
+    "pacu": [
+     [
+      "abrigo",
+      "Torso",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Left Arm",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Right Arm",
+      0,
+      "end"
+     ]
+    ],
+    "abuela": [
+     [
+      "abrigo",
+      "Torso",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Left Arm",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Right Arm",
+      0,
+      "end"
+     ]
+    ],
+    "nora": [
+     [
+      "abrigo",
+      "Torso",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Left Arm",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Right Arm",
+      0,
+      "end"
+     ]
+    ]
+   },
+   "props": [
+    {
+     "prop": "ventana_abierta",
+     "name": "ventana",
+     "pos": [
+      0,
+      -12.35,
+      4.0
+     ]
+    },
+    {
+     "prop": "regalos",
+     "name": "regalos",
+     "pos": [
+      5.0,
+      -1.4,
+      0
+     ]
+    },
+    {
+     "prop": "helado",
+     "name": "copa1",
+     "pos": [
+      1.4,
+      -4.4,
+      3.08
+     ]
+    },
+    {
+     "prop": "helado",
+     "name": "copa2",
+     "pos": [
+      -2.6,
+      -4.4,
+      3.08
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      0,
+      -9.3,
+      0
+     ],
+     "style": "muneco:fiesta:gorro:bufanda",
+     "scale": 1.1,
+     "z": 0.9
+    }
+   ],
+   "do": [
+    {
+     "who": "vec",
+     "do": "sit",
+     "at": 0,
+     "on": "chair1",
+     "ready": true,
+     "face": "joy",
+     "recline": 0
+    },
+    {
+     "who": "pacu",
+     "do": "sit",
+     "at": 0,
+     "on": "chair2",
+     "ready": true,
+     "face": "joy",
+     "recline": 0
+    },
+    {
+     "who": "abuela",
+     "do": "sit",
+     "at": 0,
+     "on": "chair4",
+     "ready": true,
+     "face": "joy",
+     "recline": 0
+    },
+    {
+     "who": "nora",
+     "do": "sit",
+     "at": 0,
+     "on": "chair5",
+     "ready": true,
+     "face": "joy",
+     "recline": 0
+    },
+    {
+     "who": "pacu",
+     "do": "pose",
+     "at": 0.05,
+     "pose": {
+      "arms.swing": [
+       168,
+       168
+      ],
+      "arms.raise": [
+       16,
+       16
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "abuela",
+     "do": "pose",
+     "at": 0.15,
+     "pose": {
+      "arms.swing": [
+       168,
+       168
+      ],
+      "arms.raise": [
+       16,
+       16
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    }
+   ],
+   "frames": [
+    {
+     "name": "centro",
+     "pos": [
+      0,
+      -8,
+      2.4
+     ],
+     "size": [
+      11.0,
+      3.0,
+      7.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:centro",
+     "size": "medium",
+     "height": "chest",
+     "az": -6,
+     "world_az": true,
+     "amount": 0.4
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.05,
+     0.6
+    ],
+    [
+     "openverse/ov_applause_0",
+     0.1,
+     0.2
+    ]
+   ],
+   "text": "Fue la mejor Nochebuena del mundo."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     0,
+     2.0,
+     0
+    ]
+   },
+   "prendas": {
+    "pacu": [
+     [
+      "abrigo",
+      "Torso",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Left Arm",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Right Arm",
+      0,
+      "end"
+     ]
+    ]
+   },
+   "props": [
+    {
+     "prop": "regalos",
+     "name": "regalos",
+     "pos": [
+      5.4,
+      0.2,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "pacu",
+     "do": "point",
+     "at": 0.05,
+     "xy": [
+      0.2,
+      12.0
+     ],
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pacu",
+     "size": "medium",
+     "height": "chest",
+     "az": 8
+    },
+    {
+     "at": "w3",
+     "on": "pacu",
+     "size": "close",
+     "height": "chest",
+     "az": -6
+    }
+   ],
+   "text": "¿Y tú, a quién invitarías a tu mesa?"
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     2.2,
+     2.0,
+     0
+    ]
+   },
+   "prendas": {
+    "pacu": [
+     [
+      "abrigo",
+      "Torso",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Left Arm",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Right Arm",
+      0,
+      "end"
+     ]
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -2.2,
+      1.2,
+      -5
+     ],
+     "style": "muneco:fiesta:gorro:bufanda",
+     "scale": 1.0
+    }
+   ],
+   "frames": [
+    {
+     "name": "los dos",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      8.2,
+      3.0,
+      9.6
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "COMENTA",
+     "pos": [
+      0.2,
+      1.0,
+      8.9
+     ],
+     "show": "w3",
+     "color": "#3b82f6",
+     "size": 0.6
+    },
+    {
+     "text": "SUSCRÍBETE",
+     "pos": [
+      0.2,
+      1.0,
+      7.7
+     ],
+     "show": "w5",
+     "color": "#ef4444",
+     "size": 0.6
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "pacu",
+     "do": "wave",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:los dos",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w3",
+     0.5
+    ],
+    [
+     "ui_pop",
+     "w5",
+     0.5
+    ]
+   ],
+   "text": "Dímelo en los comentarios, y suscríbete."
+  },
+  {
+   "set": "cena_navidad",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "pacu": [
+     4,
+     -10,
+     0
+    ]
+   },
+   "prendas": {
+    "pacu": [
+     [
+      "abrigo",
+      "Torso",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Left Arm",
+      0,
+      "end"
+     ],
+     [
+      "manga",
+      "Right Arm",
+      0,
+      "end"
+     ]
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      -2.4,
+      0.6,
+      -15
+     ],
+     "style": "muneco:fiesta:gorro:pantalones",
+     "scale": 1.1
+    }
+   ],
+   "props": [
+    {
+     "prop": "helado",
+     "name": "copa1",
+     "pos": [
+      1.4,
+      -4.4,
+      3.08
+     ]
+    },
+    {
+     "prop": "helado",
+     "name": "copa2",
+     "pos": [
+      -2.6,
+      -4.4,
+      3.08
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "pacu",
+     "do": "sit",
+     "at": 0,
+     "on": "chair4",
+     "ready": true,
+     "face": "blank",
+     "recline": 0
+    },
+    {
+     "who": "pacu",
+     "do": "look",
+     "at": 0.1,
+     "nod": 16
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w1",
+     "face": "shock"
+    },
+    {
+     "who": "pacu",
+     "do": "face",
+     "at": "w3",
+     "face": "scream"
+    }
+   ],
+   "frames": [
+    {
+     "name": "sentado",
+     "pos": [
+      4,
+      -9,
+      2.8
+     ],
+     "size": [
+      5.0,
+      3.0,
+      4.6
+     ]
+    },
+    {
+     "name": "pantalones",
+     "pos": [
+      -2.4,
+      0.8,
+      0
+     ],
+     "size": [
+      6.4,
+      3.0,
+      7.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:sentado",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w1 + 0.1",
+     "on": "prop:pantalones",
+     "size": "medium",
+     "height": "ground",
+     "az": 6,
+     "world_az": true,
+     "punch": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w1 + 0.1",
+     0.7
+    ]
+   ],
+   "text": "Oye... ¿y mis pantalones?"
+  }
+ ]
+}

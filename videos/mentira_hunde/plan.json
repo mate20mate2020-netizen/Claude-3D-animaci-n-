@@ -1,0 +1,1208 @@
+{
+ "cast": {
+  "leo": "red",
+  "jax": "jax",
+  "ben": "ben",
+  "mia": "mia",
+  "teacher": "teacher",
+  "lunchlady": "lunchlady",
+  "dad": "dad",
+  "mom": "mom"
+ },
+ "beats": [
+  {
+   "text": "En este pueblo, si dices una mentira, te hundes en el suelo.",
+   "set": "school_front",
+   "place": {
+    "jax": [
+     -9,
+     0.5,
+     -90
+    ],
+    "leo": [
+     8,
+     2.5,
+     -20
+    ]
+   },
+   "life": [
+    3,
+    1
+   ],
+   "do": [
+    {
+     "who": "jax",
+     "do": "run",
+     "to": [
+      -1,
+      0.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "sink",
+     "to": 2.6,
+     "slam": true,
+     "at": "w2"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "scream",
+     "at": "w2"
+    },
+    {
+     "who": "jax",
+     "do": "sink",
+     "to": 3.8,
+     "at": "w8"
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w3"
+    }
+   ]
+  },
+  {
+   "text": "Mi compañero dijo que hizo la tarea y se hundió hasta las rodillas.",
+   "set": "school_hall",
+   "place": {
+    "ben": [
+     -2,
+     0.5,
+     10
+    ],
+    "teacher": [
+     3,
+     0.5,
+     -15
+    ]
+   },
+   "life": [
+    3,
+    0
+   ],
+   "do": [
+    {
+     "who": "ben",
+     "do": "hold",
+     "item": "homework",
+     "at": 0,
+     "until": "w8"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "smug",
+     "at": "w2"
+    },
+    {
+     "who": "ben",
+     "do": "sink",
+     "to": 1.4,
+     "slam": true,
+     "at": "w9"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "shock",
+     "at": "w9"
+    },
+    {
+     "who": "teacher",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "sus",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "ben",
+      "teacher"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": "ben",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    },
+    {
+     "at": "w8",
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "La señora del comedor dijo que su comida era rica y desapareció entera.",
+   "set": "cafeteria",
+   "place": {
+    "lunchlady": [
+     -1,
+     0.5,
+     0
+    ],
+    "leo": [
+     4.5,
+     1.5,
+     -15
+    ]
+   },
+   "life": [
+    2,
+    2
+   ],
+   "do": [
+    {
+     "who": "lunchlady",
+     "do": "hold",
+     "item": "tray",
+     "at": 0,
+     "until": "w11"
+    },
+    {
+     "who": "lunchlady",
+     "do": "face",
+     "face": "grin",
+     "at": "w4"
+    },
+    {
+     "who": "lunchlady",
+     "do": "sink",
+     "to": 7.5,
+     "dur": 0.4,
+     "slam": true,
+     "at": "w11"
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w12"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "lunchlady",
+      "leo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "lunchlady",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    },
+    {
+     "at": "w10",
+     "on": [
+      "lunchlady",
+      "leo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "pose_at": "w12"
+    }
+   ]
+  },
+  {
+   "text": "Por eso aquí nadie miente.",
+   "set": "school_front",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     -4.5,
+     0,
+     10
+    ],
+    "ben": [
+     4.5,
+     0,
+     -10
+    ]
+   },
+   "life": [
+    3,
+    1
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "cover",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "ben",
+     "do": "nod",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "mia",
+      "ben"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 10
+    }
+   ]
+  },
+  {
+   "text": "Nadie, menos mi papá.",
+   "set": "driveway",
+   "place": {
+    "leo": [
+     -2.5,
+     2,
+     10
+    ],
+    "dad": [
+     2.5,
+     1,
+     -10
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      2,
+      1
+     ],
+     "face": "sus",
+     "at": "w1"
+    },
+    {
+     "who": "dad",
+     "do": "wave",
+     "face": "happy",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Papá dice mentiras chiquitas para que yo no esté triste.",
+   "set": "driveway",
+   "place": {
+    "leo": [
+     -2.5,
+     2,
+     10
+    ],
+    "dad": [
+     2.5,
+     1,
+     -10,
+     0.6
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "flex_r",
+     "face": "grin",
+     "at": "w1"
+    },
+    {
+     "who": "dad",
+     "do": "sink",
+     "by": 0.5,
+     "at": "w3"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "happy",
+     "at": "w8"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": [
+      "leo",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "pose_at": "w5"
+    },
+    {
+     "at": "w7",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "Cada noche en la cena se hunde un poquito más.",
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -3,
+     -2,
+     10
+    ],
+    "dad": [
+     2.5,
+     -2,
+     -10,
+     1.1
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sink",
+     "to": 2.3,
+     "at": "w6"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "worried",
+     "at": "w7"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": [
+      "leo",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "pose_at": "w8"
+    }
+   ]
+  },
+  {
+   "text": "Hasta que una noche solo le quedaba la cabeza afuera.",
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -3,
+     -2,
+     10
+    ],
+    "dad": [
+     2.5,
+     -2,
+     -10,
+     2.3
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "sink",
+     "to": 3.3,
+     "slam": true,
+     "at": "w5"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "worried",
+     "at": "w5"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "terror",
+     "at": "w7"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Pero la regla tiene un secreto que nadie cuenta.",
+   "set": "baseplate",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "think",
+     "face": "sus",
+     "at": "w2"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "smug",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    },
+    {
+     "at": "w5",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "Si dices una verdad que te da mucha vergüenza, sales disparado hacia arriba.",
+   "set": "baseplate",
+   "place": {
+    "mia": [
+     0,
+     0.5,
+     0,
+     2.4
+    ],
+    "ben": [
+     -5,
+     -1,
+     30
+    ]
+   },
+   "life": [
+    1,
+    1
+   ],
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "blushing",
+     "at": "w3"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "blushing",
+     "at": "w6"
+    },
+    {
+     "who": "mia",
+     "do": "pop",
+     "at": "w9"
+    },
+    {
+     "who": "mia",
+     "do": "jump",
+     "height": 6,
+     "at": "w10"
+    },
+    {
+     "who": "ben",
+     "do": "shock",
+     "at": "w11"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w9",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mia",
+      "ben"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    },
+    {
+     "at": "w5",
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w8",
+     "on": [
+      "mia",
+      "ben"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "pose_at": "w11"
+    }
+   ]
+  },
+  {
+   "text": "Así que me paré en la silla y grité la peor verdad de mi vida.",
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -3,
+     -2,
+     10
+    ],
+    "dad": [
+     2.5,
+     -2,
+     -10,
+     3.3
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w3"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "scream",
+     "at": "w8"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "shock",
+     "at": "w10"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": [
+      "leo",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "pose_at": "w5"
+    },
+    {
+     "at": "w7",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "¡Todavía duermo con la lucecita de noche prendida!",
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "props": [
+    {
+     "prop": "night_light",
+     "name": "lucecita",
+     "pos": [
+      -3.4,
+      -1.0,
+      0.0
+     ],
+     "yaw": 0
+    }
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "sleep",
+     "on": "bed",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -5.9,
+      "y": -3,
+      "yaw": 0
+     },
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "prop:lucecita",
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w4",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Salí disparado como un cohete y agarré a papá de la mano.",
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -3.5,
+     -2,
+     10
+    ],
+    "dad": [
+     2,
+     -2,
+     -10,
+     3.3
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "jump",
+     "height": 4,
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "joy",
+     "at": "w1"
+    },
+    {
+     "who": "dad",
+     "do": "sink",
+     "to": 0,
+     "dur": 0.3,
+     "at": "w9"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "joy",
+     "at": "w9"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w1",
+     0.6
+    ],
+    [
+     "boing",
+     "w9",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w8",
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "pose_at": "w11"
+    }
+   ]
+  },
+  {
+   "text": "Papá salió volando conmigo.",
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.5,
+     -2,
+     10
+    ],
+    "dad": [
+     2.5,
+     -2,
+     -10
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "jump",
+     "height": 4,
+     "at": "w1"
+    },
+    {
+     "who": "dad",
+     "do": "jump",
+     "height": 4,
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w2",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 10
+    }
+   ]
+  },
+  {
+   "text": "Ahora en casa nadie miente.",
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -4,
+     -2,
+     10
+    ],
+    "dad": [
+     0.5,
+     -2,
+     0
+    ],
+    "mom": [
+     5,
+     -1,
+     -10
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "wave",
+     "face": "happy",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "dad",
+      "mom"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Anoche papá probó mi comida y dijo que era horrible.",
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -3,
+     -2,
+     10
+    ],
+    "dad": [
+     2.5,
+     -2,
+     -10
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "hold",
+     "item": "pizza_slice",
+     "at": 0,
+     "until": "w6"
+    },
+    {
+     "who": "dad",
+     "do": "eat",
+     "item": "pizza_slice",
+     "at": "w2",
+     "until": "w5"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "pain",
+     "at": "w6"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w9"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    },
+    {
+     "at": "w5",
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w8",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Y no se hundió ni un centímetro.",
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.5,
+     -2,
+     10
+    ],
+    "dad": [
+     2.5,
+     -2,
+     -10
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w3"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "flex_r",
+     "face": "grin",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  }
+ ]
+}
