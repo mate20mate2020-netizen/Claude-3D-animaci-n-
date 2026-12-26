@@ -8,6 +8,7 @@ from scipy.signal import butter, sosfilt
 sys.path.insert(0, "bounce/tools")
 import post
 base, voz, out, cancion = sys.argv[1:5]
+post.STYLES["word_top"] = dict(post.STYLES["word"], base=0.20)           # en el estante van arriba: no tapan los precios
 post.STYLES["word"] = dict(post.STYLES["word"], base=0.735)               # letras más abajo: no tapan las caras
 SR, FPS, W, H = 48000, 24, 1080, 1920
 TR = list("abcdefghijklmnopqrst")
@@ -78,19 +79,20 @@ for i in range(8): pon(wav("step_concrete_%d" % (i % 5)), "r", 1 + 4 * i, 0.4)
 pon(pop(500), "s", 1, 0.35); pon(ding(1320), "s", 31, 0.3); pon(fiu(.5, 300, 2500), "t", 32, 0.4); pon(golpe(60, .7), "t", 42, 1.1); pon(tension(1.3), "t", 46, 0.9); pon(golpe(55, .9), "t", 60, 0.9)
 fx = fx[:N]
 
+def suaviza(x, n): c = np.cumsum(np.pad(x, (n // 2 + 1, n - n // 2 - 1))); c = np.append(c, c[-1]); return (c[n:n + len(x)] - c[:len(x)]) / n
 def nivel(x): n = SR // 50; r = np.sqrt((x[:len(x) // n * n].reshape(-1, n) ** 2).mean(1)); return np.sqrt((r[r > r.max() * 0.15] ** 2).mean())
 habla, baja, caps = np.zeros(N + SR * 3), np.zeros(N + SR * 3), []
 for t, s, a, b, v, q, ws in V:
     x = leer(voz, "-ss", str(a), "-to", str(b), "-af", f"highpass=f=70,rubberband=tempo={v}:pitch={TONO[q]}:formant=shifted,acompressor=threshold=0.1:ratio=3:attack=5:release=120")
     x = x / nivel(x) * 0.22; r = int(0.012 * SR); x[:r] *= np.linspace(0, 1, r); x[-r:] *= np.linspace(1, 0, r)
     s0 = ini[t] + s; k = int(s0 * SR); habla[k:k + len(x)] += x; baja[max(0, k - 1200):k + len(x)] = 1
-    ts = [s0 + max(0, c - a) / v for _, c in ws] + [s0 + (b - a) / v + 0.05]; caps += [[ts[i], ts[i + 1], p, "word"] for i, (p, _) in enumerate(ws)]
+    ts = [s0 + max(0, c - a) / v for _, c in ws] + [s0 + (b - a) / v + 0.05]; caps += [[ts[i], ts[i + 1], p, "word_top" if t in "klp" else "word"] for i, (p, _) in enumerate(ws)]
     print(f"{s0:6.2f} a {s0 + (b - a) / v:6.2f} (tramo hasta {(ini[t] + len(glob.glob(f'{base}/{t}/f/*.png')) / FPS):6.2f}) {q:7s}", " ".join(p for p, _ in ws))
 for i in range(len(caps) - 1): caps[i][1] = min(caps[i][1], caps[i + 1][0]) if caps[i + 1][0] > caps[i][0] else caps[i][1]
-n = int(0.05 * SR); baja = np.convolve(baja, np.ones(n) / n, "same")[:N]
+n = int(0.05 * SR); baja = suaviza(baja, n)[:N]
 # canción de fondo: 17 dB por debajo de la voz mientras hablan, un poco más fuerte en los huecos, con final suave
-mu = leer(cancion)[:N]; mu = np.pad(mu, (0, N - len(mu))); mu *= 0.22 / np.sqrt((mu[mu != 0] ** 2).mean()); mu[-int(0.7 * SR):] *= np.linspace(1, 0, int(0.7 * SR))
-m2 = np.ones(int(0.25 * SR)); suave = np.convolve(baja, m2 / len(m2), "same")[:N]; mu *= 10 ** ((-13 - 4 * suave) / 20)
+mu = leer(cancion)[:N] if cancion != "sin" else np.full(N, 1e-9); mu = np.pad(mu, (0, N - len(mu))); mu *= 0.22 / np.sqrt((mu[mu != 0] ** 2).mean()); mu[-int(0.7 * SR):] *= np.linspace(1, 0, int(0.7 * SR))
+suave = suaviza(baja, int(0.25 * SR))[:N]; mu *= 10 ** ((-13 - 4 * suave) / 20) * (cancion != "sin")
 mix = fx * (1 - 0.5 * baja) * 0.75 + mu + habla[:N]
 print("voz/musica dB", round(20 * np.log10(np.sqrt((habla[:N][baja > .9] ** 2).mean()) / np.sqrt((mu[baja > .9] ** 2).mean())), 1))
 print("voz/efectos dB", round(20 * np.log10(np.sqrt((habla[:N][baja > .9] ** 2).mean()) / np.sqrt(((fx * .375)[baja > .9] ** 2).mean())), 1))
