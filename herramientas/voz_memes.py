@@ -100,7 +100,7 @@ sx = load(A + "saxofones_musica.wav")
 put(nivel(cut(sx, 0.35, 2.15, b=0.12), -1), T["sax"])
 put(nivel(cut(sx, 2.03, 2.15 + nt[words.index("golpe...")][1] + 0.05 - T["sax"] - 1.8, a=0.12, b=0.02), -13), T["sax"] + 1.68)      # sigue bajito y se corta de golpe en "silencio"
 put(nivel(cut(load(A + "cortisol.wav"), 6.38, 8.98, b=0.04), -1), T["cort"])
-put(nivel(cut(load(A + "folk.wav"), 6.42, 8.98, b=0.12), -1), T["folk"])
+put(nivel(cut(load(A + "folk.wav"), 6.42, 8.98, b=0.12), 2 if os.environ.get("FONDO_SAX") == "0" else -1), T["folk"])
 g = load(A + "glorp.wav")
 put(nivel(cut(g, 0, 3.17), 0), T["glorp"])
 put(nivel(cut(g, 11.74, 13.0), 0), T["glorp"] + 3.17)
@@ -118,7 +118,8 @@ put(nivel(cut(sx, 7.9, 11.1, b=0.3), -1), T["vuelven"])
 rest = np.concatenate([sx[int(10.8 * SR):], sx, sx])
 end = nt[words.index("Oye...")][0] - 0.1
 y = fade(rest[:int((end - T["vuelven"] - 2.9) * SR)], 0.3, 0.6)
-put(nivel(y, -15), T["vuelven"] + 2.9)                     # queda de fondo hasta el chiste final
+if os.environ.get("FONDO_SAX", "1") == "1":
+    put(nivel(y, -15), T["vuelven"] + 2.9)                 # queda de fondo hasta el chiste final
 x = np.tanh(x * 1.05) / 1.05
 w = wave.open(clip + "/audio/vo.wav", "wb")
 w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
