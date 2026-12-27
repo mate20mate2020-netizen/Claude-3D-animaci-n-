@@ -115,6 +115,12 @@ PROPS = {
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
     # the shadows (2026-12-22)
+    "spinner_rojo": dict(size=(2.3, 0.3, 2.3), hand=True, grip=(0.0, 0.70, -1.75)),
+    "spinner_azul": dict(size=(2.3, 0.3, 2.3), hand=True, grip=(0.0, 0.70, -1.75)),
+    "spinner_verde": dict(size=(2.3, 0.3, 2.3), hand=True, grip=(0.0, 0.70, -1.75)),
+    "spinner_amarillo": dict(size=(2.3, 0.3, 2.3), hand=True, grip=(0.0, 0.70, -1.75)),
+    "spinner_violeta": dict(size=(2.3, 0.3, 2.3), hand=True, grip=(0.0, 0.70, -1.75)),
+    "botella": dict(size=(0.8, 0.8, 1.9), hand=True),
     "mic":          dict(size=(0.7, 0.7, 1.5), hand=True),
     "soup":         dict(size=(2.0, 2.0, 0.9)),
     "car":          dict(size=(14.5, 6.2, 4.4)),

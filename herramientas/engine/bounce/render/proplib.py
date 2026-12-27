@@ -1513,6 +1513,156 @@ def sueter(k):
     _cara(k, "furious", 1.9, 0.56, 1.45)
 
 
+def _spinner(k, col, loc=(0, 0, 0), e=1.0, vel=430):
+    """Spinner de 2017: mira a +y, centro en loc, radio 1.15*e; gira solo."""
+    g = bpy.data.objects.new("spinner_giro", None)
+    bpy.context.scene.collection.objects.link(g)
+    g.parent, g.location = k.root, loc
+    obs = [k.cyl(0.36 * e, 0.24 * e, (0, 0, 0), col, rot=(90, 0, 0)), k.cyl(0.24 * e, 0.34 * e, (0, 0, 0), "#e9edf3", rot=(90, 0, 0), rough=0.2)]
+    for i in range(3):
+        a = math.radians(90 + 120 * i)
+        x, z = 0.72 * e * math.cos(a), 0.72 * e * math.sin(a)
+        obs += [k.box((0.72 * e, 0.2 * e, 0.42 * e), (x / 2, 0, z / 2), col, rot=(0, -math.degrees(a), 0)), k.cyl(0.43 * e, 0.24 * e, (x, 0, z), col, rot=(90, 0, 0)),
+                k.torus(0.25 * e, 0.06 * e, (x, 0.1 * e, z), "#f4f6fa", rot=(90, 0, 0), rough=0.2), k.cyl(0.19 * e, 0.28 * e, (x, 0, z), "#22252d", rot=(90, 0, 0))]
+    for o in obs:
+        o.parent = g
+    for f in (1, 301):
+        g.rotation_euler = (0, math.radians(vel * (f - 1) / 24), 0)
+        g.keyframe_insert("rotation_euler", frame=f)
+    for fc in S_fcurves(g):
+        for kp in fc.keyframe_points:
+            kp.interpolation = "LINEAR"
+
+
+for _n, _c in dict(rojo="#ef2b3d", azul="#1f7bff", verde="#22c55e", amarillo="#ffc61a", violeta="#a24bff").items():
+    globals()["spinner_" + _n] = (lambda c: lambda k: _spinner(k, c, e=0.8))(_c)
+
+
+def perro_spinner(k):
+    """Perro con un spinner en la boca."""
+    import creatures
+    creatures.dog(k, "#d79a55")
+    _spinner(k, "#1f7bff", (0, 2.95, 1.6), 0.55)
+
+
+def gorro_panadero(k):
+    k.cyl(0.70, 0.62, (0, 0, 1.36), "#ffffff", sides=32, rough=0.8)
+    for i in range(7):
+        a = 2 * math.pi * i / 7
+        k.ball(0.40, (0.46 * math.cos(a), 0.46 * math.sin(a), 1.92), "#ffffff", rough=0.9)
+    k.ball(0.55, (0, 0, 2.1), "#ffffff", rough=0.9)
+    k.box((1.0, 0.1, 0.14), (0, 0.66, -0.02), "#5b3a1e", bevel=0.03)              # bigote
+    for s in (-1, 1):
+        k.box((0.3, 0.1, 0.12), (s * 0.58, 0.66, 0.05), "#5b3a1e", rot=(0, -s * 32, 0), bevel=0.03)
+
+
+def delantal(k):
+    """Delantal de panadero, para el torso."""
+    k.box((1.75, 0.1, 1.75), (0, 0.56, 0.85), "#ffffff", bevel=0.04, rough=0.9)
+    k.box((0.8, 0.12, 0.5), (0, 0.60, 0.6), "#ffd89b", bevel=0.04)
+    k.box((2.06, 1.08, 0.16), (0, 0, 0.75), "#f1f1f1", bevel=0.03)
+
+
+def gorra_policia(k):
+    n, v, o = "#10131c", "#1d3f8f", "#ffcf3f"
+    k.cyl(0.70, 0.30, (0, 0, 1.16), n, sides=32, bevel=0.04)
+    k.cyl(0.72, 0.40, (0, 0.03, 1.48), v, r2=1.0, sides=32, rot=(6, 0, 0), bevel=0.05)
+    k.cyl(1.0, 0.12, (0, 0.03, 1.72), v, sides=32, rot=(6, 0, 0), bevel=0.05)
+    k.box((1.06, 0.62, 0.09), (0, 0.78, 1.02), n, rot=(-16, 0, 0), rough=0.15, bevel=0.04)
+    k.cyl(0.24, 0.1, (0, 0.90, 1.50), o, rot=(84, 0, 0), sides=6, rough=0.2)
+
+
+def uniforme_policia(k):
+    k.box((2.08, 1.08, 2.04), (0, 0, 1.0), "#1d3f8f", bevel=0.05, rough=0.8)
+    k.box((2.12, 1.12, 0.26), (0, 0, 0.16), "#10131c", bevel=0.03)
+    k.box((0.34, 0.1, 0.24), (0, 0.56, 0.16), "#ffcf3f", bevel=0.03)
+    k.box((0.22, 0.08, 1.3), (0, 0.56, 1.25), "#10131c", bevel=0.02)
+    k.cyl(0.22, 0.1, (0.55, 0.57, 1.4), "#ffcf3f", rot=(90, 0, 0), sides=6, rough=0.2)
+
+
+def botella(k):
+    """Botella de agua para el reto: 1.9 de alto."""
+    k.cyl(0.36, 0.62, (0, 0, 0.32), "#3aa9ff", rough=0.15, emit=0.15)
+    k.cyl(0.36, 0.66, (0, 0, 0.95), "#d6f1ff", rough=0.12)
+    k.cyl(0.375, 0.42, (0, 0, 0.86), "#ff4d5e", bevel=0.0)
+    k.cyl(0.36, 0.34, (0, 0, 1.44), "#d6f1ff", r2=0.15, rough=0.12)
+    k.cyl(0.17, 0.2, (0, 0, 1.70), "#1f5fd6")
+
+
+def _slime(k, w):
+    """Slime estirado entre dos manos separadas w; centro en z = 0."""
+    c = "#5dff3b"
+    n = max(5, int(w * 5))
+    for i in range(n + 1):
+        u = i / n * 2 - 1
+        r = 0.20 + 0.36 * abs(u) ** 2.2 + 0.24 / w
+        z = -0.55 * w * 0.45 * (1 - u * u)
+        k.sphere(r, (u * w / 2, 0, z), c, rough=0.08, emit=0.25)
+        if i % 3 == 1:
+            L = 0.35 + 0.25 * ((i * 7) % 3)
+            k.cyl(0.10, L, (u * w / 2, 0, z - r - L / 2 + 0.08), c, rough=0.08, emit=0.25)
+            k.ball(0.16, (u * w / 2, 0, z - r - L + 0.05), c, rough=0.08, emit=0.25)
+
+
+SLIMES = (1.2, 1.7, 2.2, 2.7, 3.2, 3.7)
+for _i, _w in enumerate(SLIMES):
+    globals()["slime_%d" % _i] = (lambda w: lambda k: _slime(k, w))(_w)
+
+
+def balde_slime(k):
+    k.cyl(0.75, 1.1, (0, 0, 0.55), "#ff5fa8", r2=0.95)
+    k.sphere(0.9, (0, 0, 1.1), "#5dff3b", scale=(1, 1, 0.5), rough=0.08, emit=0.25)
+    for a, L in ((60, 0.7), (100, 0.45), (135, 0.8)):
+        k.cyl(0.14, L, (0.9 * math.cos(math.radians(a)), 0.9 * math.sin(math.radians(a)), 1.05 - L / 2), "#5dff3b", rough=0.08, emit=0.25)
+
+
+def _ficha(k, txt, x, z):
+    import sets_school
+    k.box((2.2, 0.5, 3.2), (x, 0, z), "#1c2440", bevel=0.12)
+    k.box((2.0, 0.56, 3.0), (x, 0, z), "#fff7e0", bevel=0.10)
+    sets_school.text(txt, (x, 0.32, z), 3.3, "#e11d48", emit=0.5).parent = k.root
+
+
+def cartel_anio(k):
+    """Cartel de Año Nuevo con el año en fichas: 2 0 _ 7 (la tercera ficha va aparte, en x = -1.2, z = 6.6). Mira a +y."""
+    import sets_school
+    k.box((10.6, 0.5, 6.4), (0, -0.35, 7.3), "#23356e", bevel=0.2)
+    k.box((10.9, 0.4, 6.7), (0, -0.5, 7.3), "#ffcf3f", bevel=0.2, emit=0.2)
+    for s in (-1, 1):
+        k.box((0.6, 0.6, 10.4), (s * 4.6, -0.95, 5.2), "#8a5a30")
+        for i in range(8):
+            k.ball(0.2, (s * 5.25, 0.0, 4.4 + i * 0.83), "#fff2b0", emit=3.0)
+    for i in range(13):
+        for z in (4.2, 10.4):
+            k.ball(0.2, (-4.8 + i * 0.8, 0.0, z), "#fff2b0", emit=3.0)
+    sets_school.text("FELIZ", (0, 0, 9.35), 1.9, "#ffffff", emit=0.9).parent = k.root
+    for t, x in (("2", 3.6), ("0", 1.2), ("7", -3.6)):
+        _ficha(k, t, x, 6.6)
+
+
+def ficha_2(k): _ficha(k, "2", 0, 0)
+def ficha_1(k): _ficha(k, "1", 0, 0)
+def ficha_0(k): _ficha(k, "0", 0, 0)
+
+
+def nube_idea(k):
+    """Globo de pensamiento (chato, mira a +y), centro en z = 0, 7 de ancho; adentro va el auto volador."""
+    for x, z, r in ((0, 0, 2.3), (-1.9, 0.2, 1.7), (1.9, 0.1, 1.7), (-1.0, 1.2, 1.6), (1.1, 1.2, 1.6), (-1.0, -1.0, 1.5), (1.1, -1.0, 1.5)):
+        k.sphere(r, (x, -1.0, z), "#ffffff", scale=(1, 0.18, 1), rough=0.9, emit=0.45)
+    for x, z, r in ((0.8, -2.9, 0.42), (1.2, -3.7, 0.26)):
+        k.sphere(r, (x, -1.0, z), "#ffffff", scale=(1, 0.4, 1), rough=0.9, emit=0.45)
+
+
+def auto_volador(k):
+    car(k)
+    for x in (-4.4, 4.4):
+        for y in (-2.0, 2.0):
+            k.cyl(0.9, 1.6, (x, y, -0.5), "#ffd84d", r2=0.1, rot=(180, 0, 0), emit=2.5, bevel=0)
+            k.cyl(0.55, 1.1, (x, y, -0.3), "#ff7a2a", r2=0.05, rot=(180, 0, 0), emit=3.0, bevel=0)
+    for y in (-3.6, 3.6):
+        k.box((4.0, 2.2, 0.25), (0.8, y, 1.9), "#ffffff", rot=(10 if y > 0 else -10, 0, 0))
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -1523,6 +1673,8 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "caja_regalo caja_tapa caja_viva etiqueta_099 etiqueta_2x1 etiqueta_oferta sueter globos_abuela mic soup car window_broken glass_shard moving_box void_hole grieta zapatilla zapatilla_suelta zapato_azul puesto_zapatos sillon "
     "sillon_doble banquito bisturi pozo_pared luz_rayo gorro bufanda bota abrigo manga papel_carta helado marco_ventana "
     "ventana_abierta regalos mesa_alcalde basketball gorro_huss reloj_torre reloj_torre_antes campana_torre poste mesa_rota portal_azul portal_dorado pelo_siete pelo_diez "
+    "spinner_rojo spinner_azul spinner_verde spinner_amarillo spinner_violeta perro_spinner gorro_panadero delantal gorra_policia uniforme_policia botella "
+    "slime_0 slime_1 slime_2 slime_3 slime_4 slime_5 balde_slime cartel_anio ficha_0 ficha_1 ficha_2 nube_idea auto_volador "
     "cabeza_palo bate_palo bate cabeza_giga musculos biceps cabeza_6 cabeza_7 gorra_dictador medallas cabeza_cheems cola_cheems diablito diablito_alado").split()}
 
 
