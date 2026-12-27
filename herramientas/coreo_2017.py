@@ -82,10 +82,10 @@ T.c(0, (2.6, 14, 4.2), (1.8, -1, 5.0), 46, 0).c(16, (0.6, 18.5, 4.4), (0.3, -4, 
 
 # -------- e: "Salí a la calle, y todos tenían un spinner en la mano"
 T = Tramo("e", C1); p = pon(T, "pacu", "worried", x=0, y=-4.4, yaw=0)
-camina(p, 0, 40, (0, -5), (0, 3.0), 0, QUIETO); p.k(46, dict(QUIETO, **{"head.turn": 40.0}), "io").k(56, dict(QUIETO, **{"head.turn": -40.0}), "io").k(68, SUSTO, "back").k(76, SUSTO); p.caras = [(0, "neutral"), (30, "sus"), (62, "shock")]
-for i, (n, x, y, w, c) in enumerate((("mia", 2.7, 4.6, -14, "rojo"), ("grandma", -2.9, 4.6, 14, "amarillo"), ("jax", 5.0, 0.6, -20, "verde"), ("remy", -5.2, 0.6, 20, "azul"), ("tess", 2.6, -3.6, -6, "violeta"), ("milo", -2.8, -3.6, 6, "rojo"))):
-    a = pon(T, n, ("joy", "love", "grin")[i % 3], ("spinner_" + c,), x=x, y=y, yaw=w); quieto(a, 0, 77, GIRA, i % 2, 5)
-T.c(0, (0.6, 32, 10.4), (0, 0, 3.8), 40, 0).c(76, (-0.2, 28.5, 9.0), (0, 0, 3.8), 41, 0, "lin")
+camina(p, 0, 40, (-0.3, -2), (-0.2, 5.4), 0, QUIETO); p.k(46, dict(QUIETO, **{"head.turn": 40.0}), "io").k(56, dict(QUIETO, **{"head.turn": -40.0}), "io").k(68, SUSTO, "back").k(76, SUSTO); p.caras = [(0, "neutral"), (30, "sus"), (62, "shock")]
+for i, (n, x, y, w, c) in enumerate((("mia", 3.1, 3.4, -14, "rojo"), ("grandma", -2.9, 3.4, 14, "amarillo"), ("jax", 4.3, 0.2, -14, "verde"), ("remy", -5.0, 0.2, 14, "azul"), ("tess", 1.6, -4.4, -4, "violeta"), ("milo", -2.6, -4.4, 4, "rojo"))):
+    a = pon(T, n, ("joy", "love", "grin")[i % 3], ("spinner_" + c,), x=x, y=y, yaw=w); quieto(a, 0, 77, GIRA if i < 2 else dict(GIRA, **{"rarm.swing": 122.0, "rarm.raise": 6.0}), i % 2, 5)
+T.c(0, (0.6, 27, 9.6), (0, 0, 4.0), 40, 0).c(76, (-0.2, 24.0, 8.4), (0, 0, 4.0), 41, 0, "lin")
 
 # -------- f, g, h: "El panadero. El policía. ¡Hasta el perro!"
 def solo(k, fondo, n, cara, color, extra):
