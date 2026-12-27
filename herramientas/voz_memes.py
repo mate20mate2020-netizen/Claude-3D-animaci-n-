@@ -29,7 +29,7 @@ def fade(x, a=0.02, b=0.05):
     return x
 
 
-cut = lambda x, a, z, g=1.0, **k: fade(x[int(a * SR):int(z * SR)], **k) * g
+cut = lambda x, de, z, g=1.0, **k: fade(x[int(de * SR):int(z * SR)], **k) * g
 norm = lambda s: re.sub(r"[^a-záéíóúñ0-9]", "", s.lower())
 lines = [l.strip() for l in open(clip + "/script.txt", encoding="utf8") if l.strip()]
 words = " ".join(lines).split()
@@ -73,6 +73,21 @@ x = np.concatenate(out + [np.zeros(int(0.35 * SR), np.float32)])
 dur = len(x) / SR
 
 
+def fuerza(y, w=0.05):                                     # volumen de lo que suena (sin contar los silencios), en dB
+    k = int(w * SR)
+    e = np.array([np.sqrt(np.mean(y[j:j + k] ** 2)) for j in range(0, max(1, len(y) - k), k)]) + 1e-9
+    e = e[e > e.max() * 0.15]
+    return 20 * np.log10(np.sqrt(np.mean(e ** 2)))
+
+
+VOZ = fuerza(x)
+
+
+def nivel(y, db):                                          # deja el sonido a "db" de la voz; los picos se doblan sin romper
+    y = y * 10 ** ((VOZ + db - fuerza(y)) / 20)
+    return np.tanh(y / 0.8) * 0.8
+
+
 def put(y, t, g=1.0):
     j = int(t * SR)
     y = y[:len(x) - j]
@@ -80,30 +95,30 @@ def put(y, t, g=1.0):
 
 
 T = {k: v[0] for k, v in ins.items()}
-put(cut(load(A + "esqueleto.wav"), 0, 1.6, 0.8), T["esq"])
+put(nivel(cut(load(A + "esqueleto.wav"), 0, 1.6), 0), T["esq"])
 sx = load(A + "saxofones_musica.wav")
-put(cut(sx, 0.35, 2.15, 0.62), T["sax"])
-put(cut(sx, 2.15, 2.15 + nt[words.index("golpe...")][1] + 0.05 - T["sax"] - 1.8, 0.2, b=0.02), T["sax"] + 1.8)      # sigue bajito y se corta de golpe en "silencio"
-put(cut(load(A + "cortisol.wav"), 6.38, 8.98, 0.55, b=0.04), T["cort"])
-put(cut(load(A + "folk.wav"), 6.42, 8.98, 0.8, b=0.08), T["folk"])
+put(nivel(cut(sx, 0.35, 2.15, b=0.12), -1), T["sax"])
+put(nivel(cut(sx, 2.03, 2.15 + nt[words.index("golpe...")][1] + 0.05 - T["sax"] - 1.8, a=0.12, b=0.02), -13), T["sax"] + 1.68)      # sigue bajito y se corta de golpe en "silencio"
+put(nivel(cut(load(A + "cortisol.wav"), 6.38, 8.98, b=0.04), -1), T["cort"])
+put(nivel(cut(load(A + "folk.wav"), 6.42, 8.98, b=0.12), -1), T["folk"])
 g = load(A + "glorp.wav")
-put(cut(g, 0, 3.17, 1.0), T["glorp"])
-put(cut(g, 11.74, 13.0, 1.1), T["glorp"] + 3.17)
-put(cut(load(A + "gucci_morty.wav"), 3.42, 5.82, 1.15), T["morty"])
-ap = load(A + "aplauso.wav") * 4.5
-put(cut(ap, 0, 2.2), T["gato"])
-put(cut(ap, 0, 1.6), T["gato2"])
+put(nivel(cut(g, 0, 3.17), 0), T["glorp"])
+put(nivel(cut(g, 11.74, 13.0), 0), T["glorp"] + 3.17)
+put(nivel(cut(load(A + "gucci_morty.wav"), 3.42, 5.82, b=0.1), -1), T["morty"])
+ap = load(A + "aplauso.wav")
+put(nivel(cut(ap, 0, 2.2), 6), T["gato"])
+put(nivel(cut(ap, 0, 1.6), 6), T["gato2"])
 h = load(A + "huss.wav")
-put(cut(h, 2.18, 3.8, 0.8), T["huss"])
-put(cut(h, 20.85, 21.35, 0.8), T["huss"] + 1.85)
-put(cut(load(A + "patryk.wav"), 14.72, 16.2, 0.8), T["petrik"])
-put(cut(g, 16.45, 17.75, 1.0), T["tranqui"])               # sin el silencio del medio
-put(cut(g, 18.75, 20.15, 1.0), T["tranqui"] + 1.3)
-put(cut(sx, 7.9, 11.1, 0.75, b=0.3), T["vuelven"])
+put(nivel(cut(h, 2.18, 3.8), 0), T["huss"])
+put(nivel(cut(h, 20.85, 21.35), 0), T["huss"] + 1.85)
+put(nivel(cut(load(A + "patryk.wav"), 14.72, 16.2), 0), T["petrik"])
+put(nivel(cut(g, 16.45, 17.75), 0), T["tranqui"])               # sin el silencio del medio
+put(nivel(cut(g, 18.75, 20.15), 0), T["tranqui"] + 1.3)
+put(nivel(cut(sx, 7.9, 11.1, b=0.3), -1), T["vuelven"])
 rest = np.concatenate([sx[int(10.8 * SR):], sx, sx])
 end = nt[words.index("Oye...")][0] - 0.1
-y = fade(rest[:int((end - T["vuelven"] - 2.9) * SR)], 0.3, 0.05)
-put(y * 0.17, T["vuelven"] + 2.9)                          # queda de fondo hasta el chiste final
+y = fade(rest[:int((end - T["vuelven"] - 2.9) * SR)], 0.3, 0.6)
+put(nivel(y, -15), T["vuelven"] + 2.9)                     # queda de fondo hasta el chiste final
 x = np.tanh(x * 1.05) / 1.05
 w = wave.open(clip + "/audio/vo.wav", "wb")
 w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
