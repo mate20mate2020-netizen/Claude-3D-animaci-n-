@@ -116,7 +116,7 @@ def tiro(T, x0, y0, z0, x1, y1, z1, f0, f1, alto, vueltas, s=1.0, sale=None):
         if f > f1: a = 13 * math.exp(-(f - f1) / 5) * math.sin((f - f1) * 1.0)
         r = math.radians(a); cx, cy, cz = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z0 + (z1 - z0) * u + alto * 4 * u * (1 - u) + h
         P.append([f / 24, cx - h * math.sin(r), cy, 90, cz - h * math.cos(r), a])
-    obj(T, "botella", P[0][1:3] + [P[0][4]], scale=s, path=P)
+    obj(T, "botella", P[0][1:3] + [P[0][4]], scale=s, path=P, vis=[[0, False], [f0 / 24, True]])          # aparece recién cuando la tiran
 LANZA0, LANZA1 = pose(tp=8, la=(6, 12), ra=(40, 8), ll=(5, 7), rl=(-5, 7)), pose(tp=-6, hn=-22, la=(20, 24), ra=(150, 8), ll=(5, 7), rl=(-5, 7))
 T = Tramo("j", AULA); p = pon(T, "pacu", "neutral", x=0, y=2.6, yaw=0)
 camina(p, 0, 18, (0, 0.6), (0, 2.6), 0, QUIETO); p.k(24, dict(QUIETO, **{"head.turn": 44.0}), "io").k(32, dict(QUIETO, **{"head.turn": -44.0}), "io").k(42, ENCOGE, "back"); quieto(p, 45, 70, ENCOGE); p.caras = [(0, "happy"), (20, "sus"), (40, "shock")]
