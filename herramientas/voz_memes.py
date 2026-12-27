@@ -3,6 +3,7 @@ Uso (desde town-story-engine): python3 ../herramientas/voz_memes.py <clip> <voz.
 Escribe timings.json, inserts.json (instante de cada pausa), audio/vo.wav (voz + memes) y audio/memes_cap.json"""
 import difflib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -12,7 +13,7 @@ import numpy as np
 
 clip, mp3, wj = sys.argv[1:4]
 SR, V = 48000, 1.07
-A = "assets/memes/audio/"
+A = os.environ.get("AUDIO_MEMES", "assets/memes/audio") + "/"   # otra carpeta = versión con música propia
 
 
 def load(p, flt="anull"):
