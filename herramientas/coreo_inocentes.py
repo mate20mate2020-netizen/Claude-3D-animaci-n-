@@ -63,7 +63,7 @@ g.k(0, QUIETO).k(30, QUIETO).k(48, dict(QUIETO, **{"head.nod": -34.0, "head.turn
 T.c(0, (.8, 22, 5.0), (0, 5, 4.4), 42, 0).c(68, (-.3, 19.5, 4.8), (0, 5, 4.6), 42, 0, "lin")
 
 # -------- c: "Y apareció. ¡Gigante!" (chiquita en el 10, gigante en el 36)
-T = Tramo("c", CALLE); g, p = pon(T, "gary", "worried", x=-.5, y=4, yaw=0), pon(T, "pacu", "shock", x=3.7, y=1.5, yaw=30)
+T = Tramo("c", CALLE); g, p = pon(T, "gary", "worried", x=-.5, y=4, yaw=0), pon(T, "pacu", "shock", x=3.2, y=6.6, yaw=50)
 g.k(0, dict(QUIETO, **{"head.nod": -20.0})).k(12, dict(QUIETO, **{"head.nod": 0.0}), "io").k(32, dict(QUIETO, **{"head.nod": -8.0}), "io").k(40, pose(tp=14, hn=-4, la=(20, 60), ra=(20, 60), ll=(60, 18), rl=(-50, 18)), "back")
 for i, f in enumerate(range(45, 74, 4)): g.k(f, pose(tp=10, hn=-4 - 8 * (i % 2), la=(30 + 40 * (i % 2), 64), ra=(70 - 40 * (i % 2), 64), ll=(50, 16), rl=(-40, 16)), "io")
 g.caras = [(0, "worried"), (12, "shock"), (38, "scream")]; p.k(0, QUIETO).k(38, QUIETO).k(43, SUSTO, "back"); quieto(p, 46, 74, SUSTO); p.caras = [(0, "smug"), (14, "grin"), (38, "shock")]
@@ -151,10 +151,10 @@ def gente(T, cara, extra=(), quien=None):
 T = Tramo("n", PLAZA)
 for i, a in gente(T, "sob", ("lagrimas@Head",)):
     for j, f in enumerate(range(0, 50, 5)): a.k(f, dict(LLORA, **{"torso.pitch": 8.0 + 6 * (-1) ** (i + j), "head.nod": -14.0 + 6 * (-1) ** (i + j)}), "io")
-for x, y, s_ in ((0, 7.4, 1.6), (3.0, 5.6, 1.3), (-3.2, 5.6, 1.4)): obj(T, "puddle", (x, y, .07), 0, s_)
+for x, y, s_ in ((0, 7.4, 1.6), (3.0, 5.6, 1.3), (-3.2, 5.6, 1.4)): obj(T, "charco", (x, y, .07), 0, s_)
 T.c(0, (.6, 26.5, 7.4), (0, 2, 3.9), 42, 0).c(44, (-.3, 23.0, 6.4), (0, 2, 4.0), 42, 0, "lin")
 # -------- o: "¡Hasta la araña!"
-T = Tramo("o", PLAZA); obj(T, "arana_triste", (0, 4, 0), 0, 1.5, path=[[f / 24, 0, 4, 6 * math.sin(f * .3), .12 * abs(math.sin(f * .6))] for f in range(T.n)]); a = pon(T, "gary", "sob", ("lagrimas@Head",), x=-3.4, y=2.4, yaw=-20); a.k(0, dict(LLORA, **{"rarm.raise": 60.0})); quieto(a, 3, 40, dict(LLORA, **{"rarm.raise": 60.0}), 0, 6); obj(T, "puddle", (0, 7.2, .07), 0, 2.2)
+T = Tramo("o", PLAZA); obj(T, "arana_triste", (0, 4, 0), 0, 1.5, path=[[f / 24, 0, 4, 6 * math.sin(f * .3), .12 * abs(math.sin(f * .6))] for f in range(T.n)]); a = pon(T, "gary", "sob", ("lagrimas@Head",), x=-3.4, y=2.4, yaw=-20); a.k(0, dict(LLORA, **{"rarm.raise": 60.0})); quieto(a, 3, 40, dict(LLORA, **{"rarm.raise": 60.0}), 0, 6); obj(T, "charco", (0, 7.2, .07), 0, 2.2)
 T.c(0, (.4, 26.0, 5.2), (-.2, 4, 4.0), 42, 0).c(33, (.1, 22.0, 4.8), (-.1, 4, 3.9), 42, 0, "lin")
 
 # -------- p: "Así que pensé rápido, y grité la mejor broma de todas"
@@ -168,38 +168,43 @@ T.c(0, (.8, 20.5, 5.0), (0, 5, 4.6), 42, 0).c(28, (.4, 19.0, 4.8), (0, 5, 4.7), 
 # -------- q: "¡Hoy es el cumpleaños de todos!" (gorritos en el cuadro 30)
 T = Tramo("q", PLAZA); p = pon(T, "pacu", "scream", x=0, y=8.4, yaw=0); p.k(0, GRITA).k(5, FESTEJA, "back"); quieto(p, 8, 28, FESTEJA, 0, 5); p.k(32, FESTEJA, "back", z=.9).k(38, FESTEJA, "in", z=0); quieto(p, 41, 54, FESTEJA, 0, 5); p.caras = [(0, "scream"), (30, "joy")]; HELD["q"]["pacu"] = [["gorrito@Head", 30 / 24, 999]]
 for i, a in gente(T, "sob", (), ("mia", "gary", "kai", "dad", "jax", "zoe")):
-    HELD["q"][a.avatar] = [["lagrimas@Head", 0, 28 / 24], ["gorrito@Head", 30 / 24, 999]]; quieto(a, 0, 26, LLORA, i % 2, 4); a.k(30, SUSTO, "back", z=.6).k(35, FESTEJA, "io", z=0); quieto(a, 38, 54, FESTEJA, i % 2, 6); a.caras = [(0, "sob"), (28, "shock"), (36, "joy")]
+    HELD["q"][a.avatar] = [["lagrimas@Head", 0, 28 / 24], [("gorrito", "gorrito_color")[i % 2] + "@Head", 30 / 24, 999]]; quieto(a, 0, 26, LLORA, i % 2, 4); a.k(30, SUSTO, "back", z=.6).k(35, FESTEJA, "io", z=0); quieto(a, 38, 54, FESTEJA, i % 2, 6); a.caras = [(0, "sob"), (28, "shock"), (36, "joy")]
 for x, y in ((0, 8), (3, 3.6), (-3, 3.6)): T.e(29, "chispas", pos=(x, y, 6.6), s=1.6, frames=14, n=9, seed=int(x) + 9)
+obj(T, "confeti", (0, 4, 0), vis=[[0, False], [30 / 24, True]])
 T.c(0, (0, 24.5, 4.8), (0, 5, 5.2), 42, 0).c(6, (0, 22.0, 4.4), (0, 5, 5.4), 42, 3, "out").c(28, (0, 23.5, 4.8), (0, 5, 5.2), 42, 0, "lin").c(49, (0, 27.0, 6.2), (0, 3, 5.0), 42, 0, "io"); T.tiembla = [(3, 14, .16), (30, 6, .2)]
 
 # -------- r: "Y empezaron a llover tortas"
 T = Tramo("r", PLAZA); R = random.Random(12)
-for i, a in gente(T, "joy", ("gorrito@Head",)):
+obj(T, "confeti", (0, 4, 0))
+for i, a in gente(T, "joy"):
+    HELD["r"][a.avatar] = [[("gorrito", "gorrito_color")[i % 2] + "@Head", 0, 999]]
     for j, f in enumerate(range(0, 52, 5)): a.k(f, dict(FESTEJA, **{"larm.raise": 142.0 - 24 * ((i + j) % 2), "rarm.raise": 142.0 - 24 * ((i + j + 1) % 2), "head.nod": -20.0}), "io", z=.6 * ((i + j) % 2))
     a.caras = [(0, ("joy", "love", "grin")[i % 3])]
-obj(T, "arana", (0, -6.5, 0), 0, 1.7, path=[[f / 24, 0, -6.5, 8 * math.sin(f * .4), .8 * abs(math.sin(f * .33))] for f in range(T.n)]); obj(T, "gorrito", (0, -6, 0), 0, 1.7, path=[[f / 24, 0, -5.8, 0, 2.7 + .8 * abs(math.sin(f * .33)), 0, 1.7] for f in range(T.n)])
+obj(T, "arana_gorrito", (0, -6.5, 0), 0, 1.7, path=[[f / 24, 0, -6.5, 8 * math.sin(f * .4), .8 * abs(math.sin(f * .33))] for f in range(T.n)])
 for i in range(26):
     x, y = R.uniform(-6.5, 6.5), R.choice((R.uniform(6.6, 10.5), R.uniform(-4, 2))); f0 = R.uniform(-14, 34); e_ = R.uniform(.55, .85)
     if y > 6 and abs(x) < 1.4: x += 2.4 * (1 if x > 0 else -1)
     P = []
     for f in range(T.n): u = max(0, (f - f0) / 14); z = max(.06, 15 * (1 - u * u)) if u < 1 else .06 + .5 * abs(math.sin((u - 1) * 5)) * math.exp(-(u - 1) * 3); P.append([f / 24, x, y, 20 * i, z, 0, e_])
-    obj(T, "torta", P[0][1:3] + [P[0][4]], scale=e_, path=P)
+    obj(T, ("torta", "torta_fresa")[i % 2], P[0][1:3] + [P[0][4]], scale=e_, path=P)
 T.c(0, (.4, 25.5, 4.2), (0, 2, 6.4), 42, 0).c(45, (-.3, 23.0, 5.0), (0, 2, 4.8), 42, 0, "io")
 
 # -------- s: "Y a vos, que estás mirando esto"
 T = Tramo("s", PLAZA); p = pon(T, "pacu", "smug", ("gorrito@Head",), x=0, y=6, yaw=0); APUNTA = pose(tp=14, hn=-4, la=(8, 14), ra=(64, 22, 14), ll=(14, 7), rl=(-10, 7)); p.k(0, QUIETO).k(6, APUNTA, "back"); habla(p, 10, 50, APUNTA, .8); p.caras = [(0, "smug")]; charla(p, 2, 38, "talk", "smug")
-for x, y in ((3.4, 2), (-3.2, 1.4), (-5.2, 4)): obj(T, "torta", (x, y, .06), 0, .9)
+for x, y in ((3.4, 2), (-3.2, 1.4), (-5.2, 4)): obj(T, "torta_fresa" if x < -4 or x > 0 else "torta", (x, y, .06), 0, .9)
+obj(T, "confeti", (0, 4, 0))
 T.c(0, (.4, 19.6, 4.8), (0, 6, 4.9), 40, 0).c(47, (.1, 15.2, 4.7), (0, 6, 5.1), 40, 0, "lin")
 
 # -------- t: "tenés algo atrás": la que tiene algo atrás es Pacu
 T = Tramo("t", PLAZA); p = pon(T, "pacu", "evil", ("gorrito@Head",), x=0, y=6, yaw=0); SUSURRA = pose(tp=18, hn=-6, la=(108, 6, 60), ra=(20, 14), ll=(12, 7), rl=(-10, 7)); p.k(0, dict(SUSURRA, **{"larm.swing": 40.0})).k(5, SUSURRA, "back"); habla(p, 8, 36, SUSURRA, .6); p.caras = [(0, "smug"), (12, "evil")]
-crece(T, "arana", ((0, 0, .4, -7, 1.7, "io"), (5, 0, .4, -7, 1.7, "io"), (24, 0, .4, 1.9, 1.7, "io"), (31, 0, .6, 2.0, 1.7, "io")))
+crece(T, "arana_gorrito", ((0, 0, .4, -7, 1.7, "io"), (5, 0, .4, -7, 1.7, "io"), (24, 0, .4, 2.9, 1.7, "io"), (31, 0, .6, 3.1, 1.7, "io")))
 T.c(0, (.2, 15.6, 4.4), (0, 6, 5.0), 42, 0).c(31, (.1, 14.6, 4.3), (0, 6, 5.4), 42, 4, "lin"); T.look = None
 
 # -------- u: "¡Que la inocencia te valga!" (se ríe; la araña lo abraza)
 T = Tramo("u", PLAZA); p = pon(T, "pacu", "joy", ("gorrito@Head",), x=0, y=6, yaw=0); rie(p, 0, 26); p.k(28, FESTEJA, "back"); quieto(p, 32, 44, FESTEJA, 0, 5); p.k(48, dict(QUIETO, **{"head.turn": 38.0}), "io").k(55, dict(SUSTO, **{"torso.pitch": -6.0}), "back", z=.6).k(60, SUSTO, "in", z=0).k(66, SUSTO); p.caras = [(0, "joy"), (28, "grin"), (46, "sus"), (54, "scream")]
-obj(T, "arana", (0, .6, 2), 0, 1.7, path=[[f / 24, 0, .6 + .9 * min(1, f / 50), 5 * math.sin(f * .3), 2.0 + .25 * math.sin(f * .5)] for f in range(T.n)]); obj(T, "gorrito", (0, 1, 6), 0, 1.7, path=[[f / 24, 0, 1.4 + .9 * min(1, f / 50), 0, 4.7 + .25 * math.sin(f * .5), 0, 1.6] for f in range(T.n)])
-for i in range(8): x = (-1) ** i * (2.6 + .5 * i); obj(T, "torta", (x, 3 + i % 3, .06), 0, .8)
+obj(T, "arana_gorrito", (0, .6, 3), 0, 1.7, path=[[f / 24, 0, .2 + .9 * min(1, f / 50), 5 * math.sin(f * .3), 4.0 + .25 * math.sin(f * .5)] for f in range(T.n)])
+for i in range(8): x = (-1) ** i * (2.6 + .5 * i); obj(T, ("torta", "torta_fresa")[i // 2 % 2], (x, 3 + i % 3, .06), 0, .8)
+obj(T, "confeti", (0, 4, 0))
 T.e(28, "chispas", pos=(0, 6, 7), s=3, frames=16, n=18, seed=2)
 T.c(0, (.1, 18.5, 4.4), (0, 5, 5.4), 42, 0).c(46, (0, 21.0, 4.8), (0, 5, 5.4), 42, 0, "io").c(65, (0, 17.5, 4.6), (0, 5, 5.4), 42, 4, "in"); T.tiembla = [(54, 8, .25)]
 

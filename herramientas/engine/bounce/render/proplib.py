@@ -1786,6 +1786,9 @@ def plato_vacio(k):
         k.ball(.07, (x, y, .2), "#b5712f")
 
 
+from bromas3d import (arana, arana_triste, arana_gorrito, profe_gallina, huevo, torta, torta_fresa, gorrito, gorrito_color, lagrimas,  # noqa: E402
+                      charco, confeti, tobillo_pantalon)
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -1798,7 +1801,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "ventana_abierta regalos mesa_alcalde basketball gorro_huss reloj_torre reloj_torre_antes campana_torre poste mesa_rota portal_azul portal_dorado pelo_siete pelo_diez "
     "spinner_rojo spinner_azul spinner_verde spinner_amarillo spinner_violeta perro_spinner gorro_panadero delantal gorra_policia uniforme_policia botella "
     "slime_0 slime_1 slime_2 slime_3 slime_4 slime_5 balde_slime cartel_anio ficha_0 ficha_1 ficha_2 nube_idea auto_volador "
-    "arana arana_triste profe_gallina huevo torta gorrito calzon_pierna tobillo_pantalon lagrimas plato_vacio "
+    "arana_gorrito torta_fresa gorrito_color charco confeti arana arana_triste profe_gallina huevo torta gorrito calzon_pierna tobillo_pantalon lagrimas plato_vacio "
     "cabeza_palo bate_palo bate cabeza_giga musculos biceps cabeza_6 cabeza_7 gorra_dictador medallas cabeza_cheems cola_cheems diablito diablito_alado").split()}
 
 
