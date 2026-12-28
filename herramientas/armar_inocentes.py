@@ -8,7 +8,7 @@ from scipy.signal import butter, sosfilt
 sys.path.insert(0, "bounce/tools")
 import post
 base, voz, out, cancion = sys.argv[1:5]
-post.STYLES["word_top"] = dict(post.STYLES["word"], base=0.20)           # en el estante van arriba: no tapan los precios
+post.STYLES["word_top"] = dict(post.STYLES["word"], base=0.20)           # con el alcalde en boxer van arriba: no tapan los patitos
 post.STYLES["word"] = dict(post.STYLES["word"], base=0.735)               # letras más abajo: no tapan las caras
 SR, FPS, W, H = 48000, 24, 1080, 1920
 TR = list("abcdefghijklmnopqrstuv")
@@ -95,7 +95,7 @@ habla, baja, caps = np.zeros(N + SR * 3), np.zeros(N + SR * 3), []
 x = leer(voz, "-ss", "0", "-to", "600", "-af", "highpass=f=70,acompressor=threshold=0.1:ratio=3:attack=5:release=120")[:N]
 x = x / nivel(x) * 0.22; habla[:len(x)] = x; q = [(p.rsplit("@", 1)[0], float(p.rsplit("@", 1)[1])) for p in PAL.split()]
 for i, (p, a) in enumerate(q[:-1]):
-    if p != ".": caps.append([a, q[i + 1][1], p, "word"]); baja[int(a * SR):int(q[i + 1][1] * SR)] = 1
+    if p != ".": caps.append([a, q[i + 1][1], p, "word_top" if 13.6 <= a < 16.3 else "word"]); baja[int(a * SR):int(q[i + 1][1] * SR)] = 1
 for i in range(len(caps) - 1): caps[i][1] = min(caps[i][1], caps[i + 1][0]) if caps[i + 1][0] > caps[i][0] else caps[i][1]
 n = int(0.05 * SR); baja = suaviza(baja, n)[:N]
 # canción de fondo: 17 dB por debajo de la voz mientras hablan, un poco más fuerte en los huecos, con final suave
