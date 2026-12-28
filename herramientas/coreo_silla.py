@@ -206,7 +206,7 @@ T.c(0, (0, 4.5, 6.4), (0, -9, 8.3), 40, 0).c(16, (0, 5.0, 6.2), (0, -9, 8.0), 40
 # -------- y: "Y ahí me di cuenta. Ese señor ahora era mi abuela"
 T = Tramo("y", COCINA); f1, f2 = q(T, 56.55), q(T, 57.3); mece(T, 0, 4, .2, x=-2.5, y=-1.8, yaw=-6); s = senior(T, -2.5, -1.8, -6, "happy", SAB, S_TEJE); PIENSA = sen(6, 6, hl=8, la=(40, 4, 40), ra=(116, -8, 34)); p = sentado(T, "pacu", "silla_roja", .9, 4.2, -4, "worried", vivo=False); quieto(p, 0, f1 - 2, PIENSA); p.k(f1 + 3, sen(-6, -10, la=(40, 10), ra=(160, 6)), "back"); p.k(f2 + 4, sen(2, -2, ht=-58, la=(16, 6), ra=(12, 2)), "io"); quieto(p, f2 + 8, 90, sen(2, -2, ht=-58, la=(16, 6), ra=(12, 2))); p.caras = [(0, "worried"), (f1, "shock"), (f2 + 26, "smug")]
 obj(T, "lamparita", (.9, 4.2, 6.2), 0, .9, vis=[[0, False], [f1 / 24, True], [(f2 + 14) / 24, False]]); T.e(f1, "chispas", pos=(.9, 4.8, 7), s=1.6, frames=12, n=12, seed=2)
-T.c(0, (.9, 14.6, 4.8), (.5, 3, 4.9), 42, 0).c(f2, (.7, 14.2, 4.9), (.3, 3, 5.1), 42, 0, "lin").c(f2 + 22, (-.6, 14.4, 5.2), (-.9, 0, 4.7), 42, 0, "io").c(T.n - 1, (-2.0, 11.6, 5.2), (-2.1, -1, 4.7), 42, 0, "lin")
+T.c(0, (.9, 14.6, 4.8), (.5, 3, 4.9), 42, 0).c(f2, (.7, 14.2, 4.9), (.3, 3, 5.1), 42, 0, "lin").c(f2 + 22, (-1.6, 14.0, 5.2), (-2.0, 0, 4.7), 42, 0, "io").c(T.n - 1, (-2.6, 10.4, 5.2), (-2.6, -1, 4.8), 42, 0, "lin")
 # -------- z: "Y hay algo que ninguna abuela aguanta"
 T = Tramo("z", COCINA); p = sentado(T, "pacu", "silla_roja", 0, 3.0, 0, "smug", vivo=False); DEDO = sen(8, -4, la=(30, 8), ra=(120, 6, 10)); p.k(0, SEN).k(6, DEDO, "back"); habla(p, 10, 60, DEDO, .8); charla(p, 1, 42, "talk", "smug"); p.caras.append((43, "evil"))
 T.c(0, (.5, 13.0, 4.7), (0, 3, 4.8), 42, 0).c(T.n - 1, (0, 9.2, 4.6), (0, 3, 5.0), 42, 4, "lin")
@@ -236,13 +236,13 @@ T = Tramo("F", COCINA); obj(T, "reloj_12", (0, -9.0, 8.9), 0, 1.3); mece(T, 0, 7
 T.c(0, (0, 13.0, 5.0), (0, -1, 6.6), 42, 0).c(T.n - 1, (0, 14.4, 4.8), (0, -1, 6.0), 42, 0, "io"); T.tiembla = [(1, 6, .25), (13, 6, .15)]
 
 # -------- G: "El señor nos hizo milanesas para todos"
-T = Tramo("G", COMEDOR); obj(T, "mesa_mantel", (0, 3.0, 0), 0, .92); s = pon(T, "senior", "happy", ("gorro_panadero@Head", "delantal@Torso"), x=-3.4, y=1.2, yaw=-30); obj(T, "milanesa", (-2.6, 3.0, 2.72), 0, .8, path=[[f / 24, -2.9 + .3 * EASE["io"](min(1, f / 16)), 2.6 + .5 * EASE["io"](min(1, f / 16)), 0, 2.72 + 1.6 * (1 - EASE["io"](min(1, f / 16))), 0, .8] for f in range(T.n)])
+T = Tramo("G", COMEDOR, dict(exposure=-.45)); obj(T, "mesa_mantel", (0, 3.0, 0), 0, .92); s = pon(T, "senior", "happy", ("gorro_panadero@Head", "delantal@Torso"), x=-3.4, y=1.2, yaw=-30); obj(T, "milanesa", (-2.6, 3.0, 2.72), 0, .8, path=[[f / 24, -2.9 + .3 * EASE["io"](min(1, f / 16)), 2.6 + .5 * EASE["io"](min(1, f / 16)), 0, 2.72 + 1.6 * (1 - EASE["io"](min(1, f / 16))), 0, .8] for f in range(T.n)])
 s.k(0, pose(tp=4, la=(96, 6), ra=(96, 6), ll=(3, 6), rl=(-3, 6))).k(16, pose(tp=16, hn=6, la=(66, 6), ra=(66, 6), ll=(3, 6), rl=(-3, 6)), "io").k(26, pose(tp=0, la=(-8, 42, 60), ra=(-8, 42, 60), ll=(4, 9), rl=(-4, 9)), "back"); quieto(s, 32, 66, pose(tp=0, la=(-8, 42, 60), ra=(-8, 42, 60), ll=(4, 9), rl=(-4, 9)))
 for i, (n, x, c) in enumerate((("pacu", 1.0, "silla_roja"), ("abuela", -1.1, "silla_verde"), ("mia", 3.2, "silla_amarilla"))):
     a = sentado(T, n, c, x, .2, 0, "joy", vivo=False, lleva=ABU if n == "abuela" else ()); a.last["y"] = .2
     for h, f in enumerate(range(0, 66, 5)): a.k(f, sen(6 + 8 * ((h + i) % 2), 4 * ((h + i) % 2), la=(86, 10), ra=(80 + 12 * ((h + i) % 2), 8, 10)), "io")
     a.caras = [(0, ("joy", "love", "grin")[i])]; charla(a, 14 + 3 * i, 58, "grin", "joy", 5); obj(T, "milanesa", (x, 3.1, 2.72), 30 * i, .8)
-T.c(0, (-1.8, 15.0, 7.2), (-1.6, 1.8, 3.7), 42, 0).c(T.n - 1, (-.3, 18.4, 7.6), (-.6, 1.8, 3.6), 42, 0, "io")
+T.c(0, (-1.8, 14.6, 6.9), (-1.6, 1.8, 4.5), 42, 0).c(T.n - 1, (-.3, 17.4, 7.2), (-.6, 1.8, 4.5), 42, 0, "io")
 # -------- H: "No era malo. Vivía solo, y quería alguien a quien cuidar" (Pacu llega en 46)
 T = Tramo("H", COCINA, dict(exposure=-.35)); f1 = q(T, 75.75); obj(T, "mesa_mantel", (0, 3.4, 0), 0, .62); obj(T, "milanesa", (-.6, 3.6, 1.84), 0, .62); s = sentado(T, "senior", "silla_azul", -.8, .6, 0, "sad", vivo=False); s.k(0, sen(12, 22, la=(66, 6), ra=(66, 6))); quieto(s, 4, f1 - 2, sen(12, 22, la=(66, 6), ra=(66, 6))); s.k(f1 + 6, sen(0, -2, ht=34, la=(50, 8), ra=(50, 8)), "io"); s.k(f1 + 18, sen(2, 0, hl=10, ht=22, la=(80, 44, -10), ra=(50, 8)), "io"); quieto(s, f1 + 24, 90, sen(2, 0, hl=10, ht=22, la=(80, 44, -10), ra=(50, 8))); s.caras = [(0, "sad"), (f1 + 5, "shock"), (f1 + 16, "happy")]
 p = rueda(T, "pacu", "silla_rueda_roja", lambda f: (7.0 - 5.3 * EASE["out"](min(1, max(0, f - f1 + 10) / 20)), .8, 60 - 44 * EASE["io"](min(1, max(0, f - f1 + 10) / 20))), "happy", rema=False, brazos=(40, 10)); p.k(f1 + 16, sen(4, -2, ht=-16, la=(40, 10), ra=(80, 50, -10)), "io"); p.keys = [k for k in p.keys if k[0] <= f1 + 12 or k[1]["rarm.raise"] == 50]; quieto(p, f1 + 22, 90, sen(4, -2, ht=-16, la=(40, 10), ra=(80, 50, -10)))
@@ -286,9 +286,9 @@ T = Tramo("M", PLAZA); rey(T, True); gallo(T, "gallina_alcaldesa", 0, 0); obj(T,
 for i, a in publico(T, "joy"):
     for h, f in enumerate(range(0, 62, 5)): a.k(f, dict(S_FEST, **{"larm.raise": 140.0 - 34 * ((h + i) % 2), "rarm.raise": 140.0 - 34 * ((h + i + 1) % 2)}), "io", z=H0 + .3 * ((h + i) % 2))
     a.caras = [(0, ("joy", "love", "grin", "joy")[i])]
-p = sentado(T, "pacu", "silla_roja", 2.5, 7.0, 30, "joy", vivo=False); [p.k(f, dict(S_FEST, **{"larm.raise": 140.0 - 40 * (h % 2), "rarm.raise": 100.0 + 40 * (h % 2)}), "io") for h, f in enumerate(range(0, 62, 5))]
-m = pon(T, "mayor", "sob", ("lagrimas@Head",), x=-2.7, y=6.8, yaw=-20); quieto(m, 0, 62, LLORA, 0, 6)
-T.c(0, (.5, 25.5, 5.4), (0, 3, 4.8), 42, 0).c(T.n - 1, (-.2, 23.0, 4.9), (0, 3, 4.8), 42, 0, "lin")
+p = sentado(T, "pacu", "silla_roja", 3.0, 5.4, 30, "joy", vivo=False); [p.k(f, dict(S_FEST, **{"larm.raise": 140.0 - 40 * (h % 2), "rarm.raise": 100.0 + 40 * (h % 2)}), "io") for h, f in enumerate(range(0, 62, 5))]
+m = pon(T, "mayor", "sob", ("lagrimas@Head",), x=-3.4, y=5.4, yaw=-20); quieto(m, 0, 62, LLORA, 0, 6)
+T.c(0, (.5, 25.0, 5.4), (0, 3, 4.8), 42, 0).c(T.n - 1, (-.2, 21.0, 4.9), (0, 3, 4.8), 42, 0, "lin")
 # -------- N: "Porque una gallina sentada no se levanta nunca" (huevos en 24 y 44)
 T = Tramo("N", PLAZA); rey(T, True); f1, f2 = q(T, 89.9), q(T, 90.95); gallo(T, "gallina_alcaldesa", 0, 0, path=[[f / 24, 0, 3.6, 4 * math.sin(f * .3), GZ + sum(.55 * math.sin(math.pi * (f - q_) / 7) for q_ in (f1 - 3, f2 - 3) if 0 <= f - q_ <= 7), 0, GE] for f in range(T.n)])
 for q_, x in ((f1, 1.0), (f2, -1.0)): obj(T, "huevo", (x, 4.9, 1.7), 0, .75, path=[[f / 24, x * (.4 + .6 * min(1, max(0, f - q_) / 6)), 4.9, 0, 1.68 + (.5 * math.sin(math.pi * min(1, (f - q_) / 7)) if f >= q_ else 0), 0, .75 if f >= q_ else .001] for f in range(T.n)]); T.e(q_, "chispas", pos=(x * .6, 5.4, 2.6), s=1.2, frames=10, n=8, seed=q_)
