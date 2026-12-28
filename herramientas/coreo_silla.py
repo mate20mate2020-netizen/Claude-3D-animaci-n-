@@ -124,8 +124,8 @@ T = Tramo("i", PLAZA); obj(T, "trono", (0, 3.4, 0), 0, 1.0); m = pon(T, "mayor",
 sentado(T, "teacher", "silla_azul", 4.0, 1.0, 16, "neutral"); sentado(T, "mia", "silla_amarilla", -4.0, 1.0, -16, "neutral", fase=1)
 T.c(0, (1.4, 23.5, 3.6), (0, 3, 4.6), 42, 0).c(T.n - 1, (-.6, 14.0, 4.2), (0, 3, 5.2), 42, 0, "io")
 # -------- j: "Ni para ir al baño" (baja a mostrar el rollo)
-T = Tramo("j", PLAZA); obj(T, "trono", (0, 3.4, 0), 0, 1.0); obj(T, "rollo", (-2.5, 4.7, 3.65), 38, 1.0); m = pon(T, "mayor", "sus", x=0, y=3.4, z=H0, yaw=0); m.k(0, S_REY).k(6, dict(S_REY, **{"head.turn": 30.0}), "io").k(14, dict(S_REY, **{"head.turn": -34.0, "head.nod": 10.0}), "io").k(24, dict(S_REY, **{"head.turn": 0.0, "head.nod": 8.0}), "back").k(40, dict(S_REY, **{"head.turn": 6.0, "head.nod": 12.0}), "io"); m.caras = [(0, "sus"), (22, "blushing")]
-T.c(0, (-.4, 13.0, 5.0), (-.2, 3.4, 5.0), 42, 0).c(9, (-.6, 13.0, 5.0), (-.4, 3.4, 5.0), 42, 0, "lin").c(19, (-1.6, 15.0, 4.6), (-1.1, 3.8, 4.0), 42, 0, "io").c(T.n - 1, (-1.6, 14.0, 4.5), (-1.1, 3.8, 4.1), 42, 0, "lin")
+T = Tramo("j", PLAZA); obj(T, "trono", (0, 3.4, 0), 0, 1.0); obj(T, "rollo", (-2.35, 5.0, 3.6), 24, 1.15); m = pon(T, "mayor", "sus", x=0, y=3.4, z=H0, yaw=0); m.k(0, S_REY).k(6, dict(S_REY, **{"head.turn": 30.0}), "io").k(14, dict(S_REY, **{"head.turn": -34.0, "head.nod": 10.0}), "io").k(24, dict(S_REY, **{"head.turn": 0.0, "head.nod": 8.0}), "back").k(40, dict(S_REY, **{"head.turn": 6.0, "head.nod": 12.0}), "io"); m.caras = [(0, "sus"), (22, "blushing")]
+T.c(0, (-.4, 13.0, 5.0), (-.2, 3.4, 5.0), 42, 0).c(9, (-.6, 13.0, 5.0), (-.4, 3.4, 5.0), 42, 0, "lin").c(19, (-1.4, 16.4, 5.2), (-1.35, 3.8, 3.9), 42, 0, "io").c(T.n - 1, (-1.4, 15.4, 5.2), (-1.35, 3.8, 4.0), 42, 0, "lin")
 
 # -------- k: "Pero ayer me enfermé"
 def abuela(T, x, y, yaw, cara="happy", lleva=("tejido@Torso",), base=S_TEJE, **k): return sentado(T, "abuela", None, x, y, yaw, cara, base, ABU + tuple(lleva), **k)
@@ -143,7 +143,7 @@ T.c(0, (-.9, 14.6, 4.6), (-.8, 1, 4.7), 42, 0).c(L0 - 4, (-1.3, 10.4, 4.5), (-1.
 T = Tramo("m", COCINA); cocina_reloj(T); mece(T, 0, 8, .3, x=0, y=1.2, yaw=-6); obj(T, "ovillo", (-1.9, 2.9, 0)); s = pon(T, "senior", "smug", x=5.6, y=3.6, yaw=70); camina(s, 5, 36, (5.6, 3.4), (2.3, 2.8), 70, pose(tp=20, hn=-14, la=(70, 10, 20), ra=(70, 10, 20), ll=(3, 6), rl=(-3, 6)), 7)
 T.c(0, (0, 14.0, 4.4), (.1, 1, 3.8), 42, 0).c(T.n - 1, (.9, 17.0, 4.6), (.9, 1, 4.0), 42, 0, "io")
 # -------- n: "Cuando volvió,"
-T = Tramo("n", COCINA); cocina_reloj(T); g = pon(T, "abuela", "happy", ABU, x=-6, y=2.2, yaw=70); HELD["n"]["abuela"] = [["sopa@Torso", 0, 999]]; g.no = []; camina(g, 0, 15, (-3.6, 1.6), (-.7, 1.9), -34, LLEVA, 5); g.k(19, dict(LLEVA, **{"torso.pitch": -8.0, "head.nod": -8.0}), "back"); g.caras = [(0, "happy"), (15, "shock")]
+T = Tramo("n", COCINA); cocina_reloj(T); g = pon(T, "abuela", "happy", ABU, x=-6, y=2.2, yaw=70); HELD["n"]["abuela"].append(["sopa@Torso", 0, 999]); camina(g, 0, 15, (-3.6, 1.6), (-.7, 1.9), -34, LLEVA, 5); g.k(19, dict(LLEVA, **{"torso.pitch": -8.0, "head.nod": -8.0}), "back"); g.caras = [(0, "happy"), (15, "shock")]
 T.c(0, (-1.0, 16.4, 4.8), (-1.2, 2, 4.4), 42, 0).c(T.n - 1, (-.2, 12.6, 4.8), (-.5, 2, 4.7), 42, 0, "io")
 # -------- n2: "en su silla había un señor con bigote" / o: "con su delantal, con sus anteojos" / p: "¡Y tejiendo!"
 def senior(T, x=0, y=1.2, yaw=0, cara="smug", lleva=(), base=S_JARRA, **k): return sentado(T, "senior", None, x, y, yaw, cara, base, lleva, **k)

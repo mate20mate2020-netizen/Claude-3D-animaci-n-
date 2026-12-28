@@ -92,7 +92,7 @@ def trono_limpio(k): _trono(k, False)
 
 def rollo(k):
     """Rollo de papel con su soporte y una tira larga hasta el piso."""
-    k.cyl(.09, 3.9, (.62, -.1, -1.75), ORO, rough=.3, sides=14); k.cyl(.5, .12, (.62, -.1, -3.6), ORO, rough=.3, sides=24); k.ball(.15, (.62, -.1, .25), ORO, rough=.3); k.cyl(.07, 1.4, (0, 0, 0), ORO, rot=(0, 90, 0), sides=12, rough=.3)
+    k.cyl(.09, 3.9, (-.62, -.1, -1.75), ORO, rough=.3, sides=14); k.cyl(.5, .12, (-.62, -.1, -3.6), ORO, rough=.3, sides=24); k.ball(.15, (-.62, -.1, .25), ORO, rough=.3); k.cyl(.07, 1.4, (0, 0, 0), ORO, rot=(0, 90, 0), sides=12, rough=.3)
     k.cyl(.42, .82, (0, 0, 0), "#ffffff", rot=(0, 90, 0), sides=32, rough=.95, bevel=.03); k.cyl(.14, .86, (0, 0, 0), "#b08a5a", rot=(0, 90, 0), sides=20)
     k.box((.78, .03, 2.2), (0, .42, -1.1), "#ffffff", rough=.95, bevel=0); k.box((.78, 1.3, .03), (0, 1.05, -2.2), "#ffffff", rough=.95, bevel=0)
 
