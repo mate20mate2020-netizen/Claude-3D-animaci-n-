@@ -5,7 +5,7 @@ SALIDA = sys.argv[1]
 from coreo_pelea import Tr, Tramo as _Tramo, pose, EASE, mano
 
 PLAZA, AULA, CALLE, COCINA, VACIA = "plaza_pueblo", "classroom", "calle_verde", "cocina", "cocina_vacia"
-CORTES = dict(a=0, b=93, c=162, d=236, e=305, f=393, g=460, h=540, i=582, j=674, k=797, l=854, m=895, n=933, o=978, p=1012, q=1096, r=1146, s=1192, t=1240, u=1272, fin=1338)
+CORTES = dict(a=0, b=93, c=162, d=236, e=305, f=393, g=460, h=540, i=582, j=674, k=797, l=854, m=895, n=933, o=978, p=1012, q=1096, r=1146, s=1192, t=1240, u=1272, v=1338, fin=1392)
 _K = list(CORTES)
 E, HELD = {}, {}
 def Tramo(k, fondo): T = E[k] = _Tramo(CORTES[_K[_K.index(k) + 1]] - CORTES[k], fondo); T.k = k; HELD[k] = {}; return T
@@ -207,6 +207,21 @@ for i in range(8): x = (-1) ** i * (2.6 + .5 * i); obj(T, ("torta", "torta_fresa
 obj(T, "confeti", (0, 4, 0))
 T.e(28, "chispas", pos=(0, 6, 7), s=3, frames=16, n=18, seed=2)
 T.c(0, (.1, 18.5, 4.4), (0, 5, 5.4), 42, 0).c(46, (0, 21.0, 4.8), (0, 5, 5.4), 42, 0, "io").c(65, (0, 17.5, 4.6), (0, 5, 5.4), 42, 4, "in"); T.tiembla = [(54, 8, .25)]
+
+# -------- v: cartel final "¡FELIZ DÍA DE LOS INOCENTES!" (todo el pueblo saluda; las letras las pone armar_inocentes.py)
+T = Tramo("v", PLAZA); SALUDA = pose(tp=-4, hn=-8, la=(8, 14), ra=(20, 128), ll=(6, 8), rl=(-6, 8))
+p = pon(T, "pacu", "joy", ("gorrito@Head",), x=0, y=6.4, yaw=0); p.caras = [(0, "joy"), (24, "grin"), (40, "joy")]
+for j, f in enumerate(range(0, 60, 5)): p.k(f, dict(SALUDA, **{"rarm.raise": 146.0 - 34 * (j % 2), "head.tilt": 5.0 * (-1) ** (j // 2)}), "io", z=.35 * (j % 2))
+for i, a in gente(T, "joy"):
+    HELD["v"][a.avatar] = [[("gorrito", "gorrito_color")[i % 2] + "@Head", 0, 999]]
+    for j, f in enumerate(range(0, 60, 6)): a.k(f, dict(FESTEJA, **{"larm.raise": 142.0 - 28 * ((i + j) % 2), "rarm.raise": 142.0 - 28 * ((i + j + 1) % 2), "head.nod": -12.0}), "io", z=.6 * ((i + j) % 2))
+    a.caras = [(0, ("joy", "love", "grin")[i % 3])]
+obj(T, "arana_gorrito", (0, -5, 3), 0, 1.7, path=[[f / 24, 0, -5, 6 * math.sin(f * .35), 3.4 + .5 * abs(math.sin(f * .33))] for f in range(T.n)])
+salta(T, "profe_gallina", 3.7, 6.2, 12, .8, .8, .42)
+for x, y, q in ((-3.4, 6.6, "torta"), (-4.6, 4.6, "torta_fresa"), (4.9, 4.4, "torta_fresa")): obj(T, q, (x, y, .06), 0, .85)
+obj(T, "confeti", (0, 4, 0))
+T.e(2, "chispas", pos=(-4, 3, 9), s=2.6, frames=14, n=14, seed=4); T.e(20, "chispas", pos=(4, 3, 9.5), s=2.6, frames=14, n=14, seed=7)
+T.c(0, (0, 24.0, 5.0), (0, 3, 6.6), 42, 0).c(8, (0, 27.5, 5.2), (0, 3, 6.9), 42, 0, "out").c(53, (0, 26.0, 5.1), (0, 3, 6.8), 42, 0, "lin")
 
 if __name__ == "__main__":
     for k, T in E.items():

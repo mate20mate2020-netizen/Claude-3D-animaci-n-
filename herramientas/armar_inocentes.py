@@ -2,7 +2,7 @@
 Uso (desde town-story-engine): python3 ../herramientas/armar_inocentes.py <carpeta> <voz.mp3> <salida.mp4> <cancion.wav|sin>"""
 import glob, os, subprocess, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 sys.path.insert(0, "bounce/tools")
@@ -11,7 +11,7 @@ base, voz, out, cancion = sys.argv[1:5]
 post.STYLES["word_top"] = dict(post.STYLES["word"], base=0.20)           # en el estante van arriba: no tapan los precios
 post.STYLES["word"] = dict(post.STYLES["word"], base=0.735)               # letras más abajo: no tapan las caras
 SR, FPS, W, H = 48000, 24, 1080, 1920
-TR = list("abcdefghijklmnopqrstu")
+TR = list("abcdefghijklmnopqrstuv")
 fotos, ini = [], {}
 for t in TR:
     ini[t] = len(fotos) / FPS; fotos += sorted(glob.glob(f"{base}/{t}/f/*.png"))
@@ -85,6 +85,8 @@ pon(chicos(1.6), "r", 2, .3); pon(corneta(), "r", 24, .28)
 pon(fiu(.25, 400, 3000), "s", 4, .35); pon(ding(1320), "s", 30, .2)
 pon(tension(1.3), "t", 2, .8); pon(patitas(.7), "t", 8, .3); pon(golpe(48, 1.0), "t", 24, 1.0)
 pon(corneta(), "u", 28, .4); pon(magia(), "u", 28, .35); pon(golpe(52, .8), "u", 54, 1.2); pon(boing(170), "u", 56, .45)
+for f_, y_ in ((1, 420), (6, 520), (11, 660)): pon(pop(y_), "v", f_, .6)
+pon(magia(), "v", 11, .45); pon(corneta(), "v", 14, .35); pon(chicos(1.7), "v", 4, .35); pon(cacareo(), "v", 30, .25)
 fx = fx[:N]
 
 def suaviza(x, n): c = np.cumsum(np.pad(x, (n // 2 + 1, n - n // 2 - 1))); c = np.append(c, c[-1]); return (c[n:n + len(x)] - c[:len(x)]) / n
@@ -103,9 +105,25 @@ mix = fx * (1 - 0.5 * baja) * 0.75 + mu + habla[:N]
 print("voz/musica dB", round(20 * np.log10(np.sqrt((habla[:N][baja > .9] ** 2).mean()) / np.sqrt((mu[baja > .9] ** 2).mean())), 1))
 print("voz/efectos dB", round(20 * np.log10(np.sqrt((habla[:N][baja > .9] ** 2).mean()) / np.sqrt(((fx * .375)[baja > .9] ** 2).mean())), 1))
 mix = np.tanh(mix * 1.3) * 0.88; wavfile.write(out + ".wav", SR, (mix * 32767).clip(-32767, 32767).astype(np.int16))
+_f = {}
+def letra(tam):
+    if tam not in _f: _f[tam] = ImageFont.truetype("assets/fonts/Fredoka-var.ttf", tam); _f[tam].set_variation_by_axes([700, 100])
+    return _f[tam]
+def cartel(im, f):                                                       # cartel final en el cielo: cada línea entra con un salto y después se mece
+    for txt, f0, y, tam, col in (("¡FELIZ DÍA", 1, .115, 154, (255, 255, 255)), ("DE LOS", 6, .182, 104, (255, 255, 255)), ("INOCENTES!", 11, .250, 154, (255, 214, 40))):
+        if f < f0: continue
+        u = min(1, (f - f0 + 1) / 6); e = 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2; e *= 1 + .015 * np.sin((f + f0) * .45)
+        c = Image.new("RGBA", (W, 340)); d = ImageDraw.Draw(c)
+        d.text((W // 2 + 5, 182), txt, font=letra(tam), fill=(0, 0, 0, 120), anchor="mm", stroke_width=17, stroke_fill=(0, 0, 0, 120))
+        d.text((W // 2, 170), txt, font=letra(tam), fill=col, anchor="mm", stroke_width=15, stroke_fill=(20, 12, 30))
+        c = c.rotate(1.6 * np.sin(f * .22 + f0), Image.BICUBIC).resize((max(1, int(W * e)), max(1, int(340 * e))), Image.LANCZOS)
+        im.alpha_composite(c.crop((max(0, (c.width - W) // 2), 0, max(0, (c.width - W) // 2) + min(W, c.width), c.height)), (max(0, (W - c.width) // 2), max(0, int(H * y - c.height / 2))))
+    return im
 enc = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0", "-i", out + ".wav", "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
 for i, p in enumerate(fotos):
     im = Image.open(p).convert("RGB").resize((W, H), Image.LANCZOS); t = i / FPS; live = [c for c in caps if c[0] <= t + 1e-6 < c[1]]
     if live: im = im.convert("RGBA"); post._draw_caps(im, live[-1:], t, FPS); im = im.convert("RGB")
+    fv = i - round(ini["v"] * FPS)
+    if fv >= 0: im = cartel(im.convert("RGBA"), fv).convert("RGB")
     enc.stdin.write(im.tobytes())
 enc.stdin.close(); enc.wait(); os.remove(out + ".wav"); print("listo", len(fotos), "cuadros", round(len(fotos) / FPS, 2), "s")
