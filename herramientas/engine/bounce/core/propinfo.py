@@ -54,6 +54,10 @@ PROPS = {
     "meme_pollito": dict(size=(1.30, 0.1, 1.0)),
     "meme_punch": dict(size=(1.49, 0.1, 1.0)),
     "meme_saxofon": dict(size=(0.90, 0.1, 1.0)),
+    # Short de las sillas
+    "billetes": dict(size=(1.6, 0.3, 1.5), hand=True),
+    "pluma": dict(size=(0.7, 0.5, 2.4), hand=True, grip=(0.0, 0.0, -1.5), hold_rot=(180.0, 0.0, 0.0)),
+    "bandeja": dict(size=(2.0, 2.0, 0.8), hand=True),
     # hand props
     "controller":   dict(size=(1.4, 0.8, 0.45), hand=True),
     "mug":          dict(size=(0.9, 0.7, 0.9), hand=True),

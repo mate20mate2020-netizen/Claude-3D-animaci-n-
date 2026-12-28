@@ -199,7 +199,7 @@ def charco(k):
 
 # ------------------------------------------------------------------ gallina
 
-def profe_gallina(k):
+def profe_gallina(k, profe=True):
     """El profe convertido en gallina: anteojos, pelo gris despeinado y corbata. 4.7 de alto."""
     G = _glb("gallina"); e = 1.62
     if "gal" not in _C:
@@ -222,6 +222,9 @@ def profe_gallina(k):
         for f in range(1, N, 2): al.rotation_euler = (0, math.radians(-s * (34 + 34 * math.sin(f * .9))), 0); al.keyframe_insert("rotation_euler", frame=f)
     _C["gal_cabeza"] = ca; cx, cy, cz = CAB
     mo = _mat("marco", "#14161c", .25, coat=1); aro = _aro(.27, .05, mo)
+    if not profe:                                                          # gallina común: ojos grandes sin anteojos
+        for s in (-1, 1): _ob(_bola("ojo_g", _mat("blanco_ojo", "#ffffff", .1, coat=1)), ca, (cx + s * .30, cy - .06, cz), sc=(.25, .14, .25)); _ob(_bola("pup", _mat("ojo", "#0b0616", .04, coat=1)), ca, (cx + s * .27, cy + .06, cz), sc=(.10, .06, .11))
+        return ca
     for s in (-1, 1): _ob(aro, ca, (cx + s * .30, cy + .08, cz), (90, 0, 0)); _ob(_lathe("vidrio", [(.27, 0), (.001, .01)], _mat("vidrio", "#dff4ff", .02, alpha=.12, coat=1), 24), ca, (cx + s * .30, cy + .12, cz), (-90, 0, 0)); _ob(_bola("ojo_g", _mat("blanco_ojo", "#ffffff", .1, coat=1)), ca, (cx + s * .30, cy - .06, cz), sc=(.25, .14, .25)); _ob(_bola("pup", _mat("ojo", "#0b0616", .04, coat=1)), ca, (cx + s * .27, cy + .06, cz), sc=(.09, .06, .10))
     _ob(_aro(.09, .035, mo), ca, (cx, cy + .06, cz + .03), (90, 0, 0), (1.0, 1, .5))
     gris = lambda p: np.array(_hex("#9c9ca6"))[None] * np.ones((len(p), 1))

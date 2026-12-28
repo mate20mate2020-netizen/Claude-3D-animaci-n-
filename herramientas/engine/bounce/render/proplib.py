@@ -1803,6 +1803,8 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "slime_0 slime_1 slime_2 slime_3 slime_4 slime_5 balde_slime cartel_anio ficha_0 ficha_1 ficha_2 nube_idea auto_volador "
     "arana_gorrito torta_fresa gorrito_color charco confeti arana arana_triste profe_gallina huevo torta gorrito calzon_pierna tobillo_pantalon lagrimas plato_vacio "
     "cabeza_palo bate_palo bate cabeza_giga musculos biceps cabeza_6 cabeza_7 gorra_dictador medallas cabeza_cheems cola_cheems diablito diablito_alado").split()}
+import sillas3d  # noqa: E402
+BUILDERS.update(sillas3d.BUILDERS)
 
 
 def deshace(root, t0, t1, fps):
