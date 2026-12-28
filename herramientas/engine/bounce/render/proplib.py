@@ -1663,6 +1663,129 @@ def auto_volador(k):
         k.box((4.0, 2.2, 0.25), (0.8, y, 1.9), "#ffffff", rot=(10 if y > 0 else -10, 0, 0))
 
 
+def _anima(k, partes, fn, n=262, paso=2):
+    """Cuelga las partes de un eje y lo anima: fn(cuadro) -> (rotación en grados, posición)."""
+    g = bpy.data.objects.new("eje", None)
+    bpy.context.scene.collection.objects.link(g)
+    g.parent = k.root
+    for f in range(1, n, paso):
+        r, p = fn(f)
+        g.rotation_euler, g.location = tuple(math.radians(a) for a in r), p
+        g.keyframe_insert("rotation_euler", frame=f)
+        g.keyframe_insert("location", frame=f)
+    for o in partes:
+        o.parent = g
+    return g
+
+
+def _arana(k, triste=False, rapido=1.0):
+    """Araña gorda y simpática: 5.4 de ancho con las patas, mira a +y; las patas se mueven solas."""
+    c, d = "#4b3aa8", "#33277a"
+    k.sphere(1.45, (0, -1.3, 2.3), c, scale=(1, 1.05, 0.95), rough=0.8)
+    for x, z, r in ((0, 3.45, .35), (-.75, 3.2, .25), (.75, 3.2, .25)):
+        k.sphere(r, (x, -1.35, z + .1), "#ff7ac0", scale=(1, 1, .5), rough=0.8)
+    k.sphere(1.15, (0, 0.55, 2.2), c, rough=0.8)
+    for x, z, r in ((-.45, 2.55, .42), (.45, 2.55, .42), (-1.0, 2.75, .22), (1.0, 2.75, .22)):
+        k.sphere(r, (x, 1.42 if r > .3 else 1.05, z), "#ffffff", rough=0.15)
+        k.sphere(r * .5, (x * .94, (1.42 if r > .3 else 1.05) + r * .72, z - (.10 if triste else 0)), "#111111", rough=0.1)
+    if triste:
+        for s in (-1, 1):
+            k.box((.62, .14, .15), (s * .5, 1.72, 3.1), d, rot=(0, s * 26, 0))
+            for q, L in enumerate((.9, 1.3)):
+                _anima(k, [k.sphere(.16, (0, 0, 0), "#5ec8ff", scale=(1, 1, 1.5), rough=0.05, emit=0.3)], lambda f, s=s, q=q: ((0, 0, 0), (s * (.5 + .1 * q), 1.85, 2.35 - ((f * .10 + q * 1.1) % 2.2))))
+        k.torus(.32, .07, (0, 1.62, 1.45), "#1a1238", rot=(90, 0, 0)); k.box((.8, .5, .34), (0, 1.7, 1.24), c, bevel=.1)
+    else:
+        k.box((.9, .12, .3), (0, 1.62, 1.72), "#1a1238", bevel=.12)
+        for s in (-1, 1):
+            k.box((.18, .12, .3), (s * .22, 1.68, 1.62), "#ffffff", bevel=.03)
+    for s in (-1, 1):
+        for i in range(4):
+            a = math.radians((-48, -14, 18, 50)[i])
+            ux, uy = s * math.cos(a), math.sin(a)
+            m, p = (ux * 2.0, uy * 2.0), (ux * 3.0, uy * 3.0)
+            pa = [k.cyl(.20, 2.3, (ux * 1.25, uy * 1.25, .85), d, rot=(0, 62, math.degrees(math.atan2(uy, ux))), sides=10),
+                  k.ball(.27, (ux * 2.2, uy * 2.2, 1.40), "#ff7ac0"),
+                  k.cyl(.16, 3.3, (ux * 2.62, uy * 2.62, -.18), d, rot=(0, 166, math.degrees(math.atan2(uy, ux))), sides=10, r2=.10)]
+            _anima(k, pa, lambda f, i=i, s=s: ((9 * math.sin(f * .42 * rapido + i * 2.2 + s), 0, 8 * math.cos(f * .42 * rapido + i * 2.2 + s)), (0, 0, 1.85)))
+
+
+def arana(k): _arana(k)
+def arana_triste(k): _arana(k, True, .4)
+
+
+def profe_gallina(k):
+    """El profe convertido en gallina: anteojos, pelo gris y corbata. 4.6 de alto, mira a +y."""
+    b, w = "#fff8ec", "#efe2cc"
+    k.sphere(1.35, (0, -.2, 1.95), b, scale=(1, 1.15, .95), rough=0.9)
+    k.box((1.0, 1.0, 1.5), (0, .75, 3.0), b, bevel=.3, rough=0.9)
+    k.box((1.25, 1.15, 1.15), (0, .85, 4.0), b, bevel=.3, rough=0.9)
+    k.box((.46, .62, .30), (0, 1.62, 3.88), "#f39a1e", bevel=.08)
+    k.box((.28, .2, .5), (0, 1.5, 3.5), "#e02f35", bevel=.09)
+    for i, (x, z) in enumerate(((-.5, 4.55), (-.2, 4.75), (.15, 4.8), (.48, 4.6), (-.66, 4.25), (.66, 4.25))):
+        k.box((.5, .8, .5), (x, .7, z), "#a6a6ab", rot=(20 * i, 30 * i, 25 * i), bevel=.08, rough=0.9)
+    for s in (-1, 1):
+        k.sphere(.25, (s * .33, 1.42, 4.12), "#ffffff", scale=(1, .5, 1), rough=.2); k.sphere(.11, (s * .30, 1.56, 4.12), "#111111")
+        k.torus(.32, .055, (s * .34, 1.56, 4.12), "#22252d", rot=(90, 0, 0))
+        k.cyl(.11, .95, (s * .45, .1, .45), "#f39a1e"); k.box((.6, .8, .14), (s * .45, .35, .07), "#f39a1e", bevel=.04)
+        _anima(k, [k.box((.28, 1.7, 1.2), (s * .12, -.1, -.45), w, bevel=.12, rough=0.9)], lambda f, s=s: ((0, -s * (26 + 24 * math.sin(f * .9)), 0), (s * 1.25, -.1, 2.5)))
+    k.box((.3, .12, .3), (0, 1.32, 3.05), "#1f2430", bevel=.03); k.box((.42, .12, 1.1), (0, 1.36, 2.4), "#1f2430", rot=(-6, 0, 0), bevel=.05)
+    for i in (-1, 0, 1):
+        k.box((.5, .3, 1.4), (i * .4, -1.65, 2.7), w, rot=(28, i * 16, 0), bevel=.1, rough=0.9)
+
+
+def huevo(k):
+    k.sphere(.52, (0, 0, .62), "#fff1da", scale=(1, 1, 1.28), rough=.35)
+
+
+def torta(k):
+    """Torta de cumpleaños con velitas: 2.6 de ancho."""
+    k.cyl(1.35, .12, (0, 0, .06), "#ffffff")
+    k.cyl(1.15, .85, (0, 0, .52), "#ff8fc4", sides=32); k.cyl(1.17, .22, (0, 0, .5), "#fff6e6", sides=32, bevel=0)
+    k.cyl(.75, .7, (0, 0, 1.28), "#fff6e6", sides=32)
+    for i in range(10):
+        a = i * .628
+        k.ball(.17, (1.02 * math.cos(a), 1.02 * math.sin(a), .97), "#ffffff"); k.ball(.12, (.66 * math.cos(a), .66 * math.sin(a), 1.66), ("#ef2b3d", "#1f7bff", "#ffc61a")[i % 3])
+    for i in range(3):
+        a = i * 2.09
+        k.cyl(.07, .5, (.32 * math.cos(a), .32 * math.sin(a), 1.88), ("#1f7bff", "#22c55e", "#ef2b3d")[i]); k.sphere(.10, (.32 * math.cos(a), .32 * math.sin(a), 2.24), "#ffb52e", scale=(1, 1, 1.7), emit=3.0)
+
+
+def gorrito(k):
+    """Gorrito de cumpleaños, para la cabeza."""
+    k.cyl(.62, 1.5, (0, 0, 1.92), "#ff3d8b", r2=.05, sides=28, rot=(0, 7, 0)); k.ball(.2, (.09, 0, 2.72), "#ffd84d", emit=.3)
+    for i in range(7):
+        a, u = i * 2.4, i / 7
+        k.ball(.09, ((.58 - .5 * u) * math.cos(a) + .1 * u, (.58 - .5 * u) * math.sin(a), 1.3 + 1.2 * u), "#ffd84d")
+
+
+def calzon_pierna(k):
+    """Pierna sin pantalón: calzón a lunares arriba y piel abajo; tapa la pierna del personaje."""
+    k.box((1.06, 1.06, 2.03), (0, 0, 1.0), "#f0c3a0", bevel=.03, rough=.8)
+    k.box((1.12, 1.12, .95), (0, 0, 1.56), "#ffffff", bevel=.03, rough=.9)
+    for x, z in ((-.28, 1.8), (.22, 1.62), (-.2, 1.35), (.3, 1.25)):
+        k.cyl(.11, .04, (x, .57, z), "#ef2b3d", rot=(90, 0, 0), bevel=0)
+
+
+def tobillo_pantalon(k):
+    """Pantalón violeta caído, hecho un bollo en el tobillo."""
+    for i, (r, z) in enumerate(((.78, .16), (.70, .42), (.62, .64))):
+        k.torus(r * .82, .24, (0, .05, z), ("#3b1e78", "#2e1760")[i % 2], rot=(5 * i, -4 * i, 0), rough=.9)
+    k.box((1.3, 1.3, .3), (0, .05, .2), "#2e1760", bevel=.1)
+
+
+def lagrimas(k):
+    """Chorros de lágrimas a los costados, para la cabeza."""
+    for s in (-1, 1):
+        for q in range(6):
+            _anima(k, [k.sphere(.15, (0, 0, 0), "#5ec8ff", scale=(1, 1, 1.35), rough=0.05, emit=0.3)], lambda f, s=s, q=q: ((0, 0, 0), (lambda u: (s * (.28 + 1.5 * u), .72 + .25 * u, .72 + 1.5 * u - 3.4 * u * u))(((f * .055 + q / 6) % 1.0))), paso=1)
+
+
+def plato_vacio(k):
+    k.cyl(1.1, .14, (0, 0, .07), "#ffffff", r2=1.25, sides=32); k.cyl(.8, .04, (0, 0, .15), "#dfe8f5", sides=32, bevel=0)
+    for x, y in ((.2, .1), (-.35, -.2), (.1, -.4)):
+        k.ball(.07, (x, y, .2), "#b5712f")
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -1675,6 +1798,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "ventana_abierta regalos mesa_alcalde basketball gorro_huss reloj_torre reloj_torre_antes campana_torre poste mesa_rota portal_azul portal_dorado pelo_siete pelo_diez "
     "spinner_rojo spinner_azul spinner_verde spinner_amarillo spinner_violeta perro_spinner gorro_panadero delantal gorra_policia uniforme_policia botella "
     "slime_0 slime_1 slime_2 slime_3 slime_4 slime_5 balde_slime cartel_anio ficha_0 ficha_1 ficha_2 nube_idea auto_volador "
+    "arana arana_triste profe_gallina huevo torta gorrito calzon_pierna tobillo_pantalon lagrimas plato_vacio "
     "cabeza_palo bate_palo bate cabeza_giga musculos biceps cabeza_6 cabeza_7 gorra_dictador medallas cabeza_cheems cola_cheems diablito diablito_alado").split()}
 
 
