@@ -1786,7 +1786,7 @@ def plato_vacio(k):
         k.ball(.07, (x, y, .2), "#b5712f")
 
 
-from bromas3d import (arana, arana_triste, arana_gorrito, profe_gallina, huevo, torta, torta_fresa, gorrito, gorrito_color, lagrimas,  # noqa: E402
+from bromas3d import (arana, arana_triste, arana_gorrito, profe_gallina, huevo, torta, torta_fresa, gorrito, gorrito_color, lagrimas, calzon_pierna,  # noqa: E402
                       charco, confeti, tobillo_pantalon)
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (

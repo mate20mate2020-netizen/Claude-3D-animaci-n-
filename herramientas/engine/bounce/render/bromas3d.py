@@ -308,3 +308,28 @@ def tobillo_pantalon(k):
     for j in range(len(per) - 1): fs += [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for i in range(n)]
     _ob(_malla("tela", vs, fs, _mat("tela", "#4a2696", .95, spec=.15)), k.root); k.box((1.02, 1.5, .34), (0, .30, .12), "#15161c", bevel=.12, rough=.25)
     ci = _ob(_aro(.66, .055, _mat("cuero", "#1b1210", .45)), k.root, (0, .05, .84), (-6, 0, 0), (1, 1, 1.7)); k.box((.30, .08, .24), (0, .77, .78), "#ffcf3a", bevel=.04, rough=.2)
+
+
+def calzon_pierna(k):
+    """Pierna sin pantalón: boxer de tela con patitos (estampa propia, boxer.png), elástico y vuelo abajo; piel debajo."""
+    k.box((1.05, 1.05, 2.0), (0, 0, .98), "#f0c3a0", bevel=.05, rough=.8)
+    if "boxer" not in _M:
+        m = _mat("boxer", "#ffffff", .92, spec=.12); nt = m.node_tree; b = next(x for x in nt.nodes if x.type == "BSDF_PRINCIPLED")
+        t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(os.path.join(DIR, "boxer.png")); nt.links.new(t.outputs[0], b.inputs["Base Color"])
+    n, h0, h1 = 96, .98, 2.03; filas = [(v, 0) for v in np.linspace(1, 0, 23)] + [(.02, -.05), (.10, -.07)]; vs, fs = [], []
+    per = []                                                             # contorno cuadrado con puntas redondas, recorrido parejo
+    for i in range(1440): a = 2 * math.pi * i / 1440; c, s = math.cos(a), math.sin(a); r = (abs(c) ** 7 + abs(s) ** 7) ** (-1 / 7); per.append((r * c, r * s))
+    L = np.cumsum([0] + [math.dist(per[i], per[(i + 1) % 1440]) for i in range(1440)]); idx = [int(np.searchsorted(L, L[-1] * i / n)) % 1440 for i in range(n)]
+    for v, dr in filas:
+        cin = max(0, (v - .82) / .18); vuelo = (1 - v) ** 1.6; inf = math.sin(math.pi * min(1, v / .84)) * .035 if v < .84 else 0
+        for i in range(n):
+            u = i / n; pl = .030 * math.sin(2 * math.pi * 7 * u + 1.3) * vuelo + .014 * math.sin(2 * math.pi * 13 * u + 5 * v) * (.3 + vuelo) + (.012 * math.sin(2 * math.pi * 24 * u) * math.exp(-((v - .80) / .07) ** 2))
+            r = .565 + inf + .075 * vuelo + pl * (cin == 0) + dr; x, y = per[idx[i]]
+            vs.append((r * x, r * y, h0 + (h1 - h0) * v + .022 * math.sin(2 * math.pi * 5 * u + .8) * vuelo))
+    for j in range(len(filas) - 1): fs += [(j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n) for i in range(n)]
+    me = _malla("boxer", vs, fs, _M["boxer"]); uv = me.uv_layers.new(name="uv")
+    for p in me.polygons:
+        i0 = p.index % n
+        for li in p.loop_indices:
+            q = me.loops[li].vertex_index; i, j = q % n, q // n; i = n if i0 == n - 1 and i == 0 else i; uv.data[li].uv = (-(i / n) * 1.0 + .25 + .125 * .25, filas[j][0])
+    _ob(me, k.root)
