@@ -1805,6 +1805,8 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "cabeza_palo bate_palo bate cabeza_giga musculos biceps cabeza_6 cabeza_7 gorra_dictador medallas cabeza_cheems cola_cheems diablito diablito_alado").split()}
 import sillas3d  # noqa: E402
 BUILDERS.update(sillas3d.BUILDERS)
+import noquis3d  # noqa: E402
+BUILDERS.update(noquis3d.BUILDERS)
 
 
 def deshace(root, t0, t1, fps):
@@ -1878,7 +1880,9 @@ def meme(k, name):
 
 
 def build(name, parent=None):
+    name, _, dato = name.partition("#")          # "prop#dato": el dato le llega al que lo construye
     k = Kit("prop_" + name)
+    k.arg = dato
     if name.startswith("meme_"):
         meme(k, name[5:])
     else:

@@ -57,6 +57,7 @@ PROPS = {
     # Short de las sillas
     "billetes": dict(size=(1.6, 0.3, 1.5), hand=True),
     "pluma": dict(size=(0.7, 0.5, 2.4), hand=True, grip=(0.0, 0.0, -1.5), hold_rot=(180.0, 0.0, 0.0)),
+    "billetera": dict(size=(1.5, 0.5, 1.2)),
     "bandeja": dict(size=(2.0, 2.0, 0.8), hand=True),
     # hand props
     "controller":   dict(size=(1.4, 0.8, 0.45), hand=True),
