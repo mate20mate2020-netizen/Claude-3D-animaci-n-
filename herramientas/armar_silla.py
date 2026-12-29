@@ -8,6 +8,7 @@ from scipy.signal import butter, sosfilt
 sys.path.insert(0, "bounce/tools")
 import post
 base, voz, out, palabras = sys.argv[1:5]
+cancion, imagen = (sys.argv[5:7] + ["sin", ""])[:2] if len(sys.argv) > 5 else ("sin", "")   # opcional: <cancion.wav> <video ya armado: usa su imagen y solo cambia el sonido>
 post.STYLES["word_top"] = dict(post.STYLES["word"], base=0.20)           # con el alcalde en boxer van arriba: no tapan los patitos
 post.STYLES["word"] = dict(post.STYLES["word"], base=0.735)               # letras más abajo: no tapan las caras
 SR, FPS, W, H = 48000, 24, 1080, 1920
@@ -121,9 +122,19 @@ for l in lin:
         caps.append([a, max(b, a + .08), p.strip(".") if p != "Abu..." else p, "word"]); baja[int(a * SR):int(b * SR)] = 1
 for i in range(len(caps) - 1): caps[i][1] = min(caps[i][1], caps[i + 1][0]) if caps[i + 1][0] > caps[i][0] else caps[i][1]
 n = int(0.05 * SR); baja = suaviza(baja, n)[:N]
-mix = fx * (1 - 0.5 * baja) * 0.75 + habla[:N]
+mu = np.zeros(N)
+if cancion != "sin":                                                      # la cancion se detiene en los momentos de suspenso y sigue desde ahi
+    PAUSAS = [(62.0, 65.72), (82.35, 83.45)]; so = leer(cancion); so = so * .22 / np.sqrt((so[so != 0] ** 2).mean()); q = 0; t0 = 0
+    for a, b in PAUSAS + [(N / SR, 0)]:
+        i, j = int(t0 * SR), min(N, int(a * SR)); z = so[q:q + j - i].copy(); f = int(.12 * SR); z[-f:] *= np.linspace(1, 0, f); g = int(.01 * SR); z[:g] *= np.linspace(0, 1, g)
+        mu[i:i + len(z)] = z; q += j - i; t0 = b
+    print("cancion usada", round(q / SR, 2), "de", round(len(so) / SR, 2)); mu *= 10 ** ((-13 - 4 * suaviza(baja, int(.25 * SR))[:N]) / 20)
+    print("voz/musica dB", round(20 * np.log10(np.sqrt((habla[:N][baja > .9] ** 2).mean()) / np.sqrt((mu[baja > .9] ** 2).mean())), 1))
+mix = fx * (1 - 0.5 * baja) * 0.75 + mu + habla[:N]
 print("voz/efectos dB", round(20 * np.log10(np.sqrt((habla[:N][baja > .9] ** 2).mean()) / np.sqrt(((fx * .375)[baja > .9] ** 2).mean())), 1))
 mix = np.tanh(mix * 1.3) * 0.82; wavfile.write(out + ".wav", SR, (mix * 32767).clip(-32767, 32767).astype(np.int16))
+if imagen:
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", imagen, "-i", out + ".wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True); os.remove(out + ".wav"); print("listo, misma imagen"); sys.exit()
 enc = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0", "-i", out + ".wav", "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
 for i, p in enumerate(fotos):
     im = Image.open(p).convert("RGB").resize((W, H), Image.LANCZOS); t = i / FPS; live = [c for c in caps if c[0] <= t + 1e-6 < c[1]]
