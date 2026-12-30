@@ -1807,6 +1807,8 @@ import sillas3d  # noqa: E402
 BUILDERS.update(sillas3d.BUILDERS)
 import noquis3d  # noqa: E402
 BUILDERS.update(noquis3d.BUILDERS)
+import promesas3d  # noqa: E402
+BUILDERS.update(promesas3d.BUILDERS)
 
 
 def deshace(root, t0, t1, fps):
