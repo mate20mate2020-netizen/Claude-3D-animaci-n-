@@ -152,7 +152,7 @@ for i in range(len(caps) - 1): caps[i][1] = min(caps[i][1], caps[i + 1][0]) if c
 n = int(0.05 * SR); baja = suaviza(baja, n)[:N]
 mu = np.zeros(N)
 if cancion != "sin":                                                      # la cancion se detiene en los momentos de suspenso y sigue desde ahi
-    PAUSAS = [(41.38, 48.0), (52.6, 55.4)]; so = leer(cancion); so = so * .22 / np.sqrt((so[so != 0] ** 2).mean()); q = 0; t0 = 0
+    PAUSAS = [(21.7, 23.42), (38.54, 45.25), (49.21, 55.92)]; so = leer(cancion); so = so * .22 / np.sqrt((so[so != 0] ** 2).mean()); q = 0; t0 = 0
     for a, b in PAUSAS + [(N / SR, 0)]:
         i, j = int(t0 * SR), min(N, int(a * SR)); z = so[q:q + j - i].copy(); f = int(.12 * SR); z[-f:] *= np.linspace(1, 0, f); g = int(.01 * SR); z[:g] *= np.linspace(0, 1, g)
         mu[i:i + len(z)] = z; q += j - i; t0 = b
