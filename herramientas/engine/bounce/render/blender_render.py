@@ -108,6 +108,10 @@ cam.data.clip_end = 5000
 cam.rotation_mode = "QUATERNION"
 
 # ------------------------------------------------------------------ set
+MODO_REAL = os.environ.get("MODO_REAL") == "1"                          # look realista opcional (modo_real.py)
+if MODO_REAL:
+    import modo_real
+    LOOK = dict(LOOK); modo_real.antes(LOOK)
 SET = bsets.build(SET_NAME, scene, LOOK)
 for p in data.get("props", []):
     bsets.prop(p, data["fps"])
@@ -645,6 +649,9 @@ bpy.app.handlers.frame_change_pre.append(_apply_frame)
 if os.environ.get("UNA_SOMBRA"):                                       # solo la luz principal hace sombra (3 veces más rápido)
     for _l in bpy.data.lights:
         if _l.type != "SUN": _l.use_shadow = False
+
+if MODO_REAL:
+    modo_real.despues(scene, LOOK, rigs, frames, data)
 
 # linear interpolation between the per-frame keys (motion blur samples between frames)
 for ob in list(bpy.data.objects) + [cam.data]:
