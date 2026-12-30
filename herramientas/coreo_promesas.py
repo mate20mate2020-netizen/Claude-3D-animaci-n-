@@ -21,11 +21,11 @@ CAM0 = ((.2, 27.0, 5.6), (0, 0, 4.7), 42)
 
 # -------- a/b: "En este pueblo, las promesas que no cumpliste te vienen a buscar": el pueblo corre de tres promesas monstruo
 def estampida(T, f_=0, con=("dex", "mia", "lily"), pesa=True, v=.26):
-    if pesa: obj(T, "pesa_monstruo", (0, 0, 0), path=[[f / 24, 0, -9.0 + v * (f + f_), 3 * math.sin(f * .5), 9.6 + 1.0 * abs(math.sin(f * .26)), 0, 1.15] for f in range(T.n)])
-    obj(T, "brocoli_monstruo", (0, 0, 0), path=[[f / 24, 2.9, -6.0 + v * (f + f_), 6, .9 * abs(math.sin(f * .33)), 6 * math.sin(f * .33), 1.5] for f in range(T.n)]); obj(T, "libro_monstruo", (0, 0, 0), path=[[f / 24, -3.0, -6.0 + v * (f + f_), -6, 4.0 + 1.2 * abs(math.sin(f * .33 + 1.3)), 0, 1.0] for f in range(T.n)])
+    if pesa: obj(T, "pesa_monstruo", (0, 0, 0), path=[[f / 24, -.7, -9.0 + v * (f + f_), 3 * math.sin(f * .5), 10.1 + 1.0 * abs(math.sin(f * .26)), 0, .85] for f in range(T.n)])
+    obj(T, "brocoli_monstruo", (0, 0, 0), path=[[f / 24, 3.9, -6.0 + v * (f + f_), 0, 2.5 + 1.3 * abs(math.sin(f * .33)), 5 * math.sin(f * .33), 1.4] for f in range(T.n)]); obj(T, "libro_monstruo", (0, 0, 0), path=[[f / 24, -3.0, -6.0 + v * (f + f_), -6, 4.0 + 1.2 * abs(math.sin(f * .33 + 1.3)), 0, 1.0] for f in range(T.n)])
     for i, (n, x, dy) in enumerate(zip(con, (0, 2.9, -2.8), (3.2, .6, .9))): a = pon(T, n, "scream", x=x); corre(a, 0, T.n + 2, (x, dy + v * f_), (x, dy + v * (f_ + T.n + 2)), 0); a.caras = [(0, "scream")]; [T.polvo(f, (x, dy + v * (f + f_) - .6, .3)) for f in range(2 + 2 * i, T.n, 8)]
 T = Tramo("a", PLAZA); estampida(T); T.c(0, *CAM0).c(T.n - 1, (.3, 31.0, 5.2), (0, 8, 4.4), 42, 2, "lin"); T.tiembla = [(0, 40, .10)]
-T = Tramo("b", PLAZA); obj(T, "brocoli_monstruo", (0, 0, 0), path=[[f / 24, .6 * math.sin(f * .2), -6.5 + .30 * f, 0, 1.1 * abs(math.sin(f * .33)), 8 * math.sin(f * .33), 1.85] for f in range(T.n)]); a = pon(T, "lily", "scream", x=0); corre(a, 0, 46, (0, 1.4), (0, 14.6), 0); [T.polvo(f, (.4, 1.4 + .29 * f, .3)) for f in range(2, 42, 6)]
+T = Tramo("b", PLAZA); obj(T, "brocoli_monstruo", (0, 0, 0), path=[[f / 24, 1.0 + .3 * math.sin(f * .2), -6.5 + .30 * f, -10, .5 + 1.5 * abs(math.sin(f * .33)), 6 * math.sin(f * .33), 1.7] for f in range(T.n)]); a = pon(T, "lily", "scream", x=-1.5); corre(a, 0, 46, (-1.5, 1.4), (-1.5, 14.6), 0); [T.polvo(f, (-1.2, 1.4 + .29 * f, .3)) for f in range(2, 42, 6)]
 T.c(0, (-3.6, 15.6, 3.2), (.2, 0, 4.0), 42, -4).c(T.n - 1, (-2.4, 27.6, 3.4), (0, 11.5, 4.0), 42, -2, "lin"); T.tiembla = [(q_, 5, .16) for q_ in range(0, 44, 10)]
 # -------- c: "el 30 de diciembre" (el calendario cae y los monstruos se asoman)
 T = Tramo("c", PLAZA); obj(T, "calendario#30", (0, 0, 0), path=[[f / 24, 0, 1.0, 0, 7 * (1 - EASE["in"](lim(f / 5))) + .35 * abs(math.sin(max(0, f - 5) * .55)) * math.exp(-max(0, f - 5) * .2), 0, 1] for f in range(T.n)]); T.polvo(5, (-1.4, 1.6, .4)); T.polvo(5, (1.4, 1.6, .4))
@@ -43,7 +43,7 @@ PANAD = ("gorro_panadero@Head", "delantal@Torso")
 T = Tramo("e", "gym_pueblo"); a = pon(T, "dad", "grin", PANAD, x=0, y=3.6); obj(T, "mesa_mantel", (0, 5.4, 0), 0, MS); obj(T, "torta", (-.6, 5.4, MZ), 0, .5); obj(T, "torta", (1.4, 5.0, MZ), 0, .42);
 for h, f in enumerate(range(0, 52, 5)): a.k(f, pose(tp=6 + 8 * (h % 2), hn=4 + 8 * (h % 2), la=(50, 6, 10), ra=(70 + 50 * (h % 2), 0, 12), ll=(3, 6), rl=(-3, 6)), "io")
 charla(a, 0, 44, "grin", "joy", 5); T.c(0, (.6, 19.6, 6.2), (0, 2, 5.4), 42, 0).c(T.n - 1, (.1, 16.4, 5.6), (0, 2, 4.9), 42, 0, "io")
-T = Tramo("f", "gym_pueblo"); a = pon(T, "dad", "scream", PANAD, x=0, y=0); v = .24; corre(a, 0, 50, (0, -2.4), (0, -2.4 + v * 50), 0); obj(T, "pesa_monstruo#9", (0, 0, 0), path=[[f / 24, .3 * math.sin(f * .3), -8.6 + (v + .02) * f, 4 * math.sin(f * .3), 4.6 + 2.0 * abs(math.sin(f * .3)), 0, 1.1] for f in range(T.n)]); [T.polvo(f, (0, -3 + v * f, .3)) for f in range(2, 44, 6)]
+T = Tramo("f", "gym_pueblo"); a = pon(T, "dad", "scream", PANAD, x=0, y=0); v = .24; corre(a, 0, 50, (0, -2.4), (0, -2.4 + v * 50), 0); obj(T, "pesa_monstruo", (0, 0, 0), path=[[f / 24, .5 * math.sin(f * .3), -9.0 + (v + .02) * f, 4 * math.sin(f * .3), 5.0 + 2.4 * abs(math.sin(f * .3)), 0, 1.25] for f in range(T.n)]); [T.polvo(f, (0, -3 + v * f, .3)) for f in range(2, 44, 6)]
 T.c(0, (1.8, 13.0, 4.6), (0, -4, 4.6), 42, 3).c(T.n - 1, (-1.0, 23.0, 5.0), (0, 6, 4.4), 42, -3, "lin"); T.tiembla = [(q_, 5, .22) for q_ in range(5, 44, 10)]
 
 # -------- g/h: la maestra y los 300 exámenes
