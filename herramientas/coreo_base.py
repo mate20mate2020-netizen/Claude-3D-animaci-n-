@@ -13,8 +13,11 @@ def q(T, seg): return round(seg * 24) - CORTES[T.k]                        # seg
 class Mini(Tr):                                                          # personajes "_mini": miden 0.64, los pies igual quedan en el piso
     def cuadro(self, f, *a, **k):
         st = super().cuadro(f, *a, **k); z = self.en(f)["root.z"]; x, y, q = st["loc"]; st["loc"] = (x, y, z + (q - z) * .64); return st
+class Giga(Tr):                                                          # personajes "_giga": miden 5 veces más
+    def cuadro(self, f, *a, **k):
+        st = super().cuadro(f, *a, **k); z = self.en(f)["root.z"]; x, y, q = st["loc"]; st["loc"] = (x, y, z + (q - z) * 5); return st
 def pon(T, n, cara="neutral", lleva=(), alias=None, **p):
-    al = alias or n; a = T.act[al] = (Mini if n.endswith("_mini") else Tr)(n, **p); a.caras = [(0, cara)]
+    al = alias or n; a = T.act[al] = (Mini if n.endswith("_mini") else Giga if n.endswith("_giga") else Tr)(n, **p); a.caras = [(0, cara)]
     if lleva: HELD[T.k][al] = [[w, 0, 999] for w in lleva]
     return a
 def obj(T, prop, pos, yaw=0, scale=1.0, path=None, vis=None, **k): T.props.append(dict(k, **dict(dict(kind="lib"), **k), prop=prop, pos=list(pos), yaw=yaw, scale=scale, **({"path": path} if path else {}), **({"vis": vis} if vis else {})))

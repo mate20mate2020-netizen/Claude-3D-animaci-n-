@@ -362,6 +362,10 @@ def despues(scene, lk, rigs, frames, data):
     for m in bpy.data.materials:                                          # vidrios que reflejan
         if m.name.startswith("p_vidrio") and not noche and m.node_tree.nodes.get("Principled BSDF"):
             b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = S.hexcol("#2c4a66"); b.inputs["Roughness"].default_value = .06; b.inputs["Emission Strength"].default_value = 0; b.inputs["Specular IOR Level"].default_value = .9
+    if noche and lk.get("costa"):                                         # algunas ventanas prendidas
+        import costa_kit as C
+        for m in [m for m in bpy.data.materials if m.name.startswith("costa_vid")]:
+            nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Emission Color"].default_value = S.hexcol("#ffb45e"); nt.links.new(C.rango(nt, C.ruido(nt, .16, 1), .50, .52, 0, 1.5), b.inputs["Emission Strength"])
     if noche or lk.get("costa"):                                          # de noche (y con sol bajo) las hojas no brillan solas
         for m in bpy.data.materials:
             if m.name.startswith(("pastito", "hoja", "aguja")): m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0

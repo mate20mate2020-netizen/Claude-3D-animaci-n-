@@ -122,13 +122,16 @@ rigs = {}
 for name, avatar in data["actors"].items():
     cdir = os.path.join(ROOT, "assets", "avatars_classic", avatar)      # real catalogue shirts/pants
     mini = avatar.endswith("_mini")                                      # "<avatar>_mini": the same one, small
-    if mini:
+    giga = avatar.endswith("_giga")                                      # "<avatar>_giga": a giant, 5 times bigger
+    if mini or giga:
         cdir = cdir[:-5]
     adir = cdir if os.path.isdir(cdir) and not os.environ.get("PAINTED") else os.path.join(ROOT, "assets", "avatars", avatar)
     rig = rbx_import.import_avatar(adir, name)
     rig["root"].rotation_mode = "XYZ"
     if mini:
         rig["root"].scale = (0.64, 0.64, 0.64)
+    if giga:
+        rig["root"].scale = (5, 5, 5)
     rigs[name] = rig
     for ob in rig["collection"].objects:
         if ob.type == "MESH":
