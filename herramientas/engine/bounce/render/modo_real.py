@@ -73,7 +73,7 @@ def cielo(scene, kind, lk):
     lim = _mezcla(nt, "DARKEN", 1.0, env.outputs[0], (1.6, 1.6, 1.6, 1))                 # sin el disco del sol: el sol lo pone la lámpara
     ver, luz, lp, mx = _n(nt, "ShaderNodeBackground"), _n(nt, "ShaderNodeBackground"), _n(nt, "ShaderNodeLightPath"), _n(nt, "ShaderNodeMixShader")
     L(lim, ver.inputs[0]); ver.inputs[1].default_value = 1.7
-    L(_mezcla(nt, "MIX", 0.35, lim, (0.75, 0.75, 0.75, 1)), luz.inputs[0]); luz.inputs[1].default_value = 0.95 if lk.get("haze") else 0.55      # adentro casi no entra luz de cielo
+    L(_mezcla(nt, "MIX", 0.35, lim, (0.75, 0.75, 0.75, 1)), luz.inputs[0]); luz.inputs[1].default_value = 0.55 if lk.get("costa") else 0.95 if lk.get("haze") else 0.55      # adentro casi no entra luz de cielo
     L(lp.outputs["Is Camera Ray"], mx.inputs[0]); L(luz.outputs[0], mx.inputs[1]); L(ver.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0])
     return w
 
@@ -275,6 +275,7 @@ def antes(lk):
     noche = bool(lk.get("night"))
     if noche:
         lk["sun"] = dict(lk["sun"], energy=1.5, angle=1.2, color="#a9c0ff"); lk["ambient"] = dict(color="#5f74b8", strength=0.26)
+    elif lk.get("costa"): lk["haze"] = dict(color="#c9bfb8", start=70.0, scale=420.0, max=0.45)
     elif lk.get("sky"):
         lk["sun"] = dict(lk["sun"], energy=4.0, angle=0.9, color="#fff0d6"); lk["haze"] = dict(color="#c4d5e4", start=80.0, scale=260.0, max=0.5)
     global _casa
@@ -361,12 +362,12 @@ def despues(scene, lk, rigs, frames, data):
     for m in bpy.data.materials:                                          # vidrios que reflejan
         if m.name.startswith("p_vidrio") and not noche and m.node_tree.nodes.get("Principled BSDF"):
             b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = S.hexcol("#2c4a66"); b.inputs["Roughness"].default_value = .06; b.inputs["Emission Strength"].default_value = 0; b.inputs["Specular IOR Level"].default_value = .9
-    if noche:                                                             # de noche las hojas no brillan solas
+    if noche or lk.get("costa"):                                          # de noche (y con sol bajo) las hojas no brillan solas
         for m in bpy.data.materials:
             if m.name.startswith(("pastito", "hoja", "aguja")): m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0
     e = scene.eevee
     if os.environ.get("REAL_RT", "1") == "1":
-        e.use_raytracing = True; e.ray_tracing_method = "SCREEN"; o = e.ray_tracing_options; o.resolution_scale = "4"; o.trace_max_roughness = 0.0; o.use_denoise = True
+        e.use_raytracing = True; e.ray_tracing_method = "SCREEN"; o = e.ray_tracing_options; o.resolution_scale = "4"; o.trace_max_roughness = 0.25 if lk.get("costa") else 0.0; o.use_denoise = True
         e.fast_gi_method = "GLOBAL_ILLUMINATION"; e.fast_gi_distance = 9.0; e.fast_gi_ray_count = 2; e.fast_gi_step_count = 8; e.fast_gi_resolution = "4"
     v = scene.view_settings; v.view_transform = "Khronos PBR Neutral"; v.look = "None"; v.exposure = float(os.environ.get("REAL_EXPO", 0.12 if lk.get("sky") else 0.45 if not noche else 0.6))
     print("MODO REAL: parches de pasto", n)

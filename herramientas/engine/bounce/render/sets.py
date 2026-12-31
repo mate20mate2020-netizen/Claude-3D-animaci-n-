@@ -126,6 +126,7 @@ LOOKS["pueblo_dia"] = dict(    # pueblito de dia: cielo celeste suave, luz calid
     ambient=dict(color="#b9c4ee", strength=0.72),
     sky=[(0.0, "#dce7f1"), (0.12, "#c3d6ea"), (0.4, "#a3c0e2"), (1.0, "#7da5d6")],
     clouds=[(0.5, "#dfe6f0"), (0.75, "#ffffff")])
+LOOKS["costa"] = dict(LOOKS["pueblo_dia"], costa=True, sun=dict(energy=4.7, elev=27.0, az=-50.0, color="#ffdcb4", angle=.7))   # tarde dorada (modo_real)
 LOOKS["pueblo_noche"] = dict(  # pueblito de noche: azul marino con estrellitas, ventanas y faroles calidos
     exposure=0.12, sat=1.1, contrast=0.03, lift=(0.0, 0.0, 0.0), night=True,
     bloom=0.5, bloom_threshold=0.9, bloom_size=0.55,

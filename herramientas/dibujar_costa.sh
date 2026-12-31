@@ -1,0 +1,4 @@
+export MESA_SHADER_CACHE_DIR=/tmp/claude-0/s/297964072184/scratchpad/mesa_$(grep -m1 -A25 "model name" /proc/cpuinfo | grep -v MHz | md5sum | cut -c1-8); mkdir -p $MESA_SHADER_CACHE_DIR   # una memoria por tipo de procesador
+# costa.sh <salida> "nombre:cuadro ..." [res] [samples]
+S=/tmp/claude-0/s/297964072184/scratchpad; cd /home/user/Claude-3D-animaci-n-/town-story-engine; O=$1; R=${3:-540x960}; Q=${4:-6}
+for q in $2; do echo "${q%%:*} ${q#*:}"; done | xargs -P 3 -L1 sh -c 'mkdir -p '$O'/$0/f; UNA_SOMBRA=1 MODO_REAL=1 FRAME_LIST=$1 NO_HOLES=1 blender -b --python bounce/render/blender_render.py -- '$S'/real/costa/$0/bake.json '$O'/$0/f --res '$R' --samples '$Q' --blur 0 --dof 0 --quality preview > '$O'/$0/log 2>&1; grep -hE "Error|line [0-9]+, in|MODO REAL" '$O'/$0/log | grep -v EGL | tail -6'

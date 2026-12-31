@@ -1,3 +1,4 @@
+export MESA_SHADER_CACHE_DIR=/tmp/claude-0/s/297964072184/scratchpad/mesa_$(grep -m1 -A25 "model name" /proc/cpuinfo | grep -v MHz | md5sum | cut -c1-8); mkdir -p $MESA_SHADER_CACHE_DIR   # una memoria por tipo de procesador
 # real_cola.sh <carpeta> "tramo:n ..." <paso> <tanda> <samples>
 D=$(dirname $0)
 for q in $2; do t=${q%%:*}; n=${q#*:}; F=""; c=0
