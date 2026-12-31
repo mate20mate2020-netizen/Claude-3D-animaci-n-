@@ -48,7 +48,6 @@ def splash(d=.8): return ruido(d, 300, 6500, lambda u: np.exp(-4.5 * u) * np.min
 def pisada(): g = golpe(34, 1.5); return np.tanh(2.2 * g) + .5 * ruido(1.5, 40, 500, lambda u: np.exp(-5 * u))
 def temblor(d): return ruido(d, 28, 170, lambda u: np.sin(np.pi * u) ** .4) * (.7 + .3 * np.sin(2 * np.pi * 11 * T(d)))
 def tramos_mar(desde, hasta): a, b = ini[desde], ini[hasta]; pon(mar(b - a), desde, 0, .10)
-cama("amb_park", "a", "e", .06); cama("amb_park", "g", "h", .06); cama("amb_park", "j", "k", .06); tramos_mar("e", "g"); tramos_mar("h", "j"); [pon(grillo(), t, f, .05) for t in "kmo" for f in (0, 13)]
 def giro(d, f=34): t = T(d); return ruido(d, 900, 6500, lambda u: np.sin(np.pi * u) ** 0.4) * (0.55 + 0.45 * np.sin(2 * np.pi * f * t))       # zumbido de spinner
 def ficha(): return golpe(110, .12)
 def grillo(): return np.concatenate([np.concatenate([tono(lambda u: 4300 + 0 * u, .035, lambda u: np.sin(np.pi * u)), np.zeros(int(.022 * SR))]) for _ in range(4)])
@@ -97,6 +96,7 @@ def toc(g=1.0): y = wav("wood_knock_1") * .8; z = golpe(120, .22); y[:min(len(y)
 def pasos(t, n, cada=3, g=.35, s_="step_tile_%d"): [pon(wav(s_ % (i % 5)), t, 1 + cada * i, g) for i in range(n)]
 def pelotazo(f=150): return golpe(f, .22) + .4 * boing(f * 1.4, .22)
 def salto(f=70): return golpe(f, .5)
+cama("amb_park", "a", "e", .06); cama("amb_park", "g", "h", .06); cama("amb_park", "j", "k", .06); tramos_mar("e", "g"); tramos_mar("h", "j"); [pon(grillo(), t, f, .05) for t in "kmo" for f in (0, 13)]
 # a, b: caen los Reyes y los regalos
 pon(fiu(.35, 300, 3000), "a", 0, .5); [pon(golpe(62, .5), "a", f, .9) for f in (3, 5, 8)]; pon(magia(), "a", 9, .3); [pon(golpe(150, .15), "a", f, .4) for f in (9, 10, 12, 13, 14, 17)]; pon(chicos(1.1), "a", 10, .16)
 g = [C("b", v) for v in (2.62, 3.24, 4.02)]; pon(pop(620), "b", g[0], .5); pon(ding(1568), "b", g[0], .2); pon(golpe(120, .3), "b", g[1], .8); pon(pop(400), "b", g[1], .4); pon(fiu(.35, 200, 2400), "b", g[2] - 7, .5); pon(golpe(44, 1.0), "b", g[2], 1.4); pon(wav("wood_knock_1"), "b", g[2], .5); pon(crujido(.3, 120), "b", g[2] + 6, .2)

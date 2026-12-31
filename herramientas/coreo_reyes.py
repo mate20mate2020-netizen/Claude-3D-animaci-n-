@@ -3,7 +3,7 @@ Uso (desde town-story-engine): python3 ../herramientas/coreo_reyes.py <carpeta>.
 from coreo_base import *
 
 SALIDA = sys.argv[1]
-arranca(dict(a=0, b=2.06, c=5.05, d=6.96, e=8.5, f=9.95, g=11.85, h=14.05, i=15.38, j=16.8, k=18.72, l=19.84, m=21.36, n=22.62, o=23.55, p=24.92, q=26.1, r=27.27, s=28.5, t=29.85, u=30.62, fin=32.75))
+arranca(dict(a=0, b=2.06, c=5.05, d=6.96, e=8.5, f=9.95, g=11.58, h=14.05, i=15.38, j=16.8, k=18.72, l=19.84, m=21.36, n=22.62, o=23.55, p=24.92, q=26.1, r=27.27, s=28.5, t=29.85, u=30.62, fin=32.75))
 PLA, PLY, NOC = "costa_plaza", "costa_playa", "costa_noche"
 def lim(u): return min(1.0, max(0.0, u))
 def bro(T, cara="happy", **p): return pon(T, "hermanito_mini", cara, alias="bro", **p)
@@ -39,7 +39,7 @@ T.c(0, (-.1, 13.0, 2.6), (-.1, 2, 2.0), 40, 0).c(f1, (-.2, 12.4, 2.3), (-.2, 2, 
 T = Tramo("e", PLY); f1 = q(T, 9.52); m = pon(T, "mayor", "smug", x=2.3, y=-5.6, yaw=-14); m.k(0, JARRA); m.k(f1 - 4, dict(MUESTRA, **{"head.turn": -30.0, "torso.twist": -14.0}), "io").k(f1 + 1, dict(MUESTRA, **{"head.turn": -10.0, "larm.raise": 100.0, "rarm.raise": 100.0}), "back", z=.6).k(f1 + 5, dict(MUESTRA, **{"head.turn": -20.0}), "in", z=0); quieto(m, f1 + 8, T.n + 6, dict(MUESTRA, **{"head.turn": -20.0})); m.caras = [(0, "smug")]; charla(m, 2, f1, "talk", "smug", 4); m.caras.append((f1 + 1, "joy"))
 mueve(T, "bote", lambda f: (-1.5, -4.4, -12, .5 + cae(f, f1, 12, 9) + .06 * math.sin(f * .3), 5 * math.sin(max(0, f - f1) * .5) * math.exp(-max(0, f - f1) * .1), .82)); [T.polvo(f1, (x, y, .7)) for x, y in ((-3.6, -3), (0, -3), (-1.8, .6), (-3, -.6), (-.5, -.6))]
 T.c(0, (.6, 18.0, 4.6), (.2, -4, 3.7), 42, 0).c(T.n - 1, (.2, 16.6, 4.8), (.1, -4, 3.3), 42, 0, "io"); T.tiembla = [(f1, 8, .28)]
-T = Tramo("f", PLY); m = pon(T, "mayor", "joy", x=0, y=-6.4); hz = lambda f: .55 * abs(math.sin(f * math.pi / 9)); [m.k(f, dict(JARRA if f < 20 else MUESTRA, **{"torso.roll": 5 * math.sin(f * math.pi / 9), "head.tilt": -6 * math.sin(f * math.pi / 9)}), "lin", z=1.35 + 1.25 * hz(f) - .1, y=-6.4 + .05 * f) for f in range(0, T.n + 3)]; m.caras = [(0, "joy")]; charla(m, 2, q(T, 11.45), "talk", "joy", 4)
+T = Tramo("f", PLY); m = pon(T, "mayor", "joy", x=0, y=-6.4); hz = lambda f: .55 * abs(math.sin(f * math.pi / 9)); [m.k(f, dict(JARRA if f < 20 else MUESTRA, **{"torso.roll": 5 * math.sin(f * math.pi / 9), "head.tilt": -6 * math.sin(f * math.pi / 9)}), "lin", z=1.35 + 1.25 * hz(f) - .1, y=-6.4 + .05 * f) for f in range(0, T.n + 3)]; m.caras = [(0, "joy")]; charla(m, 2, q(T, 11.4), "talk", "joy", 4)
 mueve(T, "bote", lambda f: (0, -5.6 + .05 * f, 5 * math.sin(f * math.pi / 9), .55 + 1.25 * hz(f), 4 * math.sin(f * math.pi / 9), .8)); [T.polvo(f, (x, y + .05 * f, .7)) for f in range(9, T.n, 9) for x, y in ((-1.9, -4), (1.9, -4), (0, -.8))]
 T.c(0, (2.6, 13.6, 4.6), (0, -4, 3.9), 42, 0).c(T.n - 1, (.9, 9.8, 4.4), (0, -4, 3.8), 42, 0, "io"); T.tiembla = [(f, 3, .1) for f in range(9, T.n, 9)]
 # g: "Y yo... yo ni siquiera tengo zapatos"
