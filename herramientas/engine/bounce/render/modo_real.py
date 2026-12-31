@@ -73,7 +73,7 @@ def cielo(scene, kind, lk):
     lim = _mezcla(nt, "DARKEN", 1.0, env.outputs[0], (1.6, 1.6, 1.6, 1))                 # sin el disco del sol: el sol lo pone la lámpara
     ver, luz, lp, mx = _n(nt, "ShaderNodeBackground"), _n(nt, "ShaderNodeBackground"), _n(nt, "ShaderNodeLightPath"), _n(nt, "ShaderNodeMixShader")
     L(lim, ver.inputs[0]); ver.inputs[1].default_value = 1.7
-    L(_mezcla(nt, "MIX", 0.35, lim, (0.75, 0.75, 0.75, 1)), luz.inputs[0]); luz.inputs[1].default_value = 0.95
+    L(_mezcla(nt, "MIX", 0.35, lim, (0.75, 0.75, 0.75, 1)), luz.inputs[0]); luz.inputs[1].default_value = 0.95 if lk.get("haze") else 0.55      # adentro casi no entra luz de cielo
     L(lp.outputs["Is Camera Ray"], mx.inputs[0]); L(luz.outputs[0], mx.inputs[1]); L(ver.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0])
     return w
 
@@ -160,7 +160,7 @@ PISOS = {"plaza_pueblo": [(-34.3, -31, 34.3, 34)], "parque_pueblo": [(-200, -2.7
 def pasto(nombre, camaras):
     """Hojitas de pasto reales cerca de la cámara (parches que se repiten); más lejos queda la foto."""
     r = np.random.default_rng(9); P = 5.0; mallas = []
-    m = _hoja_mat("pastito", ("#1f4d14", "#3f8a24", "#6cb03a", "#a9cf62"), .3)
+    m = _hoja_mat("pastito", ("#26401a", "#4a7030", "#769447", "#b3b873"), .3)
     for k in range(6):                                                  # 0-2: cerca; 3-5: lejos, menos hojitas y más anchas
         n = 4200 if k < 3 else 800; p = r.random((n, 2)) * P - P / 2; h = r.uniform(.13, .34, n) * (1 + .35 * np.sin(p[:, 0] * 2.1 + k) * np.cos(p[:, 1] * 1.7)); a = r.random(n) * 2 * np.pi; w = r.uniform(.020, .038, n) * (1 if k < 3 else 2.8)
         d = np.stack([np.cos(a), np.sin(a)], 1); t = np.stack([-d[:, 1], d[:, 0]], 1); caida = (h * r.uniform(.2, .8, n))[:, None]; b = np.c_[p, np.full(n, -.01)]; dz = lambda q, z: np.c_[q, z]
@@ -192,17 +192,96 @@ def pasto(nombre, camaras):
     return c
 
 
+# ------------------------------------------------------------------ objetos reales (props.blend: Poly Haven, CC0)
+def _props():
+    if "props" not in _A:
+        with bpy.data.libraries.load(DIR + "/props.blend") as (de, a): a.objects = list(de.objects)
+        _A["props"] = {o.name.split(".")[0]: o for o in a.objects}
+    return _A["props"]
+
+
+def real(nombre, x, y, z=0.0, yaw=0.0, s=1.0, sombra=True):
+    o = _props()[nombre].copy(); bpy.context.scene.collection.objects.link(o); o.rotation_mode = "XYZ"
+    o.location, o.rotation_euler, o.scale = (x, y, z), (0, 0, math.radians(yaw)), (s if isinstance(s, tuple) else (s, s, s)); o.visible_shadow = sombra; return o
+
+
+def arbol2(self, x, y, s=1.0, i=0):
+    if math.hypot(x, y) > 42: return arbol(self, x, y, s, i)
+    real("tree_small_02", x, y, 0, i * 97 + x * 13, .86 * s)
+
+
+def farol(self, x, y, h=10.0, luz=True):
+    real("street_lamp_01", x, y, 0, 90, h / 10.2)
+    if self.night and luz: S.point((x, y + 1.2, h), "#ffb765", 1500.0, 0.6)
+
+
+def banco(self, x, y, yaw=0.0): real("painted_wooden_bench", x, y + .4, 0, yaw + 180, (1.5, 1.25, 1.2))
+
+
+def flores(self, rng, x0, x1, y0, y1, n):
+    for _ in range(n): real(f"flower_gazania_{rng.randrange(3)}", rng.uniform(x0, x1), rng.uniform(y0, y1), 0, rng.uniform(0, 360), rng.uniform(1.6, 2.6), False)
+    for _ in range(n // 5): real(f"shrub_03_{rng.randrange(3)}", rng.uniform(x0, x1), y0 + rng.uniform(0, 1.5), 0, rng.uniform(0, 360), rng.uniform(1.5, 2.3))
+
+
+def pared(self, c):
+    """Pared pintada vieja: el mismo color de la casa pero menos chillón, con suciedad abajo y chorreado."""
+    if c in self.m: return self.m[c]
+    import colorsys
+    a = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]; h, l, st = colorsys.rgb_to_hls(*a); a = colorsys.hls_to_rgb(h, l * .93, st * .55); c2 = "#" + "".join("%02x" % round(v * 255) for v in a)
+    m = foto("pared" + c, "distressed_painted_planks", 6.0, c2, .7, 1.0, 1.1, .75); nt = m.node_tree; b = nt.nodes["Principled BSDF"]; L = nt.links.new
+    tc = _n(nt, "ShaderNodeTexCoord"); sp = _n(nt, "ShaderNodeSeparateXYZ"); L(tc.outputs["Object"], sp.inputs[0]); mp = _n(nt, "ShaderNodeMapping"); mp.inputs["Scale"].default_value = (.9, .9, .09); L(tc.outputs["Object"], mp.inputs[0])
+    nz = _n(nt, "ShaderNodeTexNoise"); nz.inputs["Detail"].default_value = 6; L(mp.outputs[0], nz.inputs["Vector"]); ch = _n(nt, "ShaderNodeMapRange"); L(nz.outputs[0], ch.inputs[0]); ch.inputs[1].default_value, ch.inputs[2].default_value, ch.inputs[3].default_value, ch.inputs[4].default_value = .35, .62, .72, 1.0
+    ab = _n(nt, "ShaderNodeMapRange"); L(sp.outputs[2], ab.inputs[0]); ab.inputs[1].default_value, ab.inputs[2].default_value, ab.inputs[3].default_value, ab.inputs[4].default_value = .6, 4.5, .55, 1.0
+    L(_mezcla(nt, "MULTIPLY", 1.0, _mezcla(nt, "MULTIPLY", 1.0, b.inputs["Base Color"].links[0].from_socket, ch.outputs[0]), ab.outputs[0]), b.inputs["Base Color"]); self.m[c] = m; return m
+
+
+def casa(self, x, y, w, d, h, c, techo, yaw=0.0, frente="alero", puerta=0.0):
+    """La casa de siempre más lo que tiene una casa de verdad: cortinas, canteros en las ventanas, plantas contra la pared, chimenea y caños."""
+    _casa(self, x, y, w, d, h, c, techo, yaw, frente, puerta)
+    if math.hypot(x, y) > 62: return
+    B, cs, sn = self.B, math.cos(math.radians(yaw)), math.sin(math.radians(yaw)); T = lambda p: (x + p[0] * cs - p[1] * sn, y + p[0] * sn + p[1] * cs, p[2]); f = d / 2; rg = random.Random(int(x * 7 + y)); n = max(2, int(w // 5))
+    tela_ = self.m.setdefault("cortina", foto("cortina", "cotton_jersey", 3.0, "#efe6d2", 1.0, 1.0, .8, 1)); cano = S.mat("cano", "#8d9194", .4); lad = foto("ladrillo_ch", "red_brick", 4.0, None, .8)if os.path.exists(DIR + "/red_brick_diff.jpg") else self.siding("#a65b45")
+    for j in range(max(1, int(h // 7))):
+        for i in range(n):
+            px = (i + .5) * w / n - w / 2; zc = 4.2 + j * 6.6
+            if j == 0 and puerta is not None and abs(px - puerta * w) < 2.9: continue
+            for l in (-1, 1): B.box(T((px + l * .98, f + .33, zc)), (.62, .06, 3.15), tela_, yaw)
+            if (i + j) % 2 == 0: q = T((px, f + 1.0, zc - 2.55)); real("planter_box_01", *q, yaw, (1.15, .8, .75))
+    k = (w / 2 + .35)
+    for l in (-1, 1): B.box(T((l * k, f + .32, h / 2)), (.28, .28, h), cano, yaw)
+    B.box(T((w * .24, -d * .12, h + 4.6)), (1.9, 1.9, 5.0), lad, yaw); B.box(T((w * .24, -d * .12, h + 7.2)), (2.3, 2.3, .4), self.base, yaw)
+    px = -w / 2 + .8
+    while px < w / 2 - .5:
+        if puerta is None or abs(px - puerta * w) > 3.2: q = T((px, f + 1.2 + rg.uniform(-.2, .5), 0)); real(rg.choice(("shrub_04_0", "shrub_03_0", "shrub_03_1", "shrub_04_0")), *q, rg.uniform(0, 360), rg.uniform(1.7, 2.6))
+        px += rg.uniform(1.1, 2.0)
+
+
+def muebles():
+    """El living con muebles de verdad y luz de tardecita: una lámpara cálida manda y el resto queda en penumbra."""
+    Y = -23.0
+    real("sofa_02", 0, Y + 3.2, 0, 0, 1.6); real("coffee_table_round_01", 0.5, Y + 8.0, .1, 0, 1.35); real("potted_plant_02", 7.3, Y + 2.0, 0, 30, 1.7); real("modern_arm_chair_01", -8.4, Y + 5.0, 0, 55, 1.5); real("painted_wooden_cabinet", -17.4, Y + 1.9, 0, 0, 1.5); real("potted_plant_04", -17.0, Y + 1.8, 5.33, 0, 1.7)
+    for q, x, z, k in (("fancy_picture_frame_01", -4.6, 8.7, 2.35), ("hanging_picture_frame_02", 4.8, 8.9, 1.75), ("fancy_picture_frame_01", 18.5, 8.6, 2.35)):
+        real(q, x, Y + .52, z - k * .72, 180, (k, 1, k))
+    real("painted_wooden_cabinet", 17.2, Y + 1.9, 0, 0, 1.5); real("desk_lamp_arm_01", 16.8, Y + 1.8, 5.33, 200, 1.1); real("vintage_oil_lamp", 1.0, Y + 8.0, 2.08, 0, .8)
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.data.type == "AREA": o.data.energy *= 1.0; o.data.color = (1.0, .84, .66)
+    S.point((16.4, Y + 3.4, 8.0), "#ffa850", 1500.0, .7); S.point((-16.0, Y + 4, 9.0), "#ffa850", 900.0, .7)
+
+
 # ------------------------------------------------------------------ enganche con blender_render.py
 def antes(lk):
     global _sky
     _sky, S.sky = S.sky, cielo
     noche = bool(lk.get("night"))
     if noche:
-        lk["sun"] = dict(lk["sun"], energy=2.5, angle=1.2, color="#c4d4ff"); lk["ambient"] = dict(color="#7f90c8", strength=0.34)
+        lk["sun"] = dict(lk["sun"], energy=1.5, angle=1.2, color="#a9c0ff"); lk["ambient"] = dict(color="#5f74b8", strength=0.26)
     elif lk.get("sky"):
         lk["sun"] = dict(lk["sun"], energy=4.0, angle=0.9, color="#fff0d6"); lk["haze"] = dict(color="#c4d5e4", start=80.0, scale=260.0, max=0.5)
-    K.Kit.arbol, K.Kit.pino = arbol, pino
-    K.Kit.suelo = lambda self: S.plane("p_pasto", -700, -700, 700, 700, 0.0, foto("p_pasto", "leafy_grass", 11.0, "#4c8a2c", .6, contraste=.9, rough=.95))
+    global _casa
+    _casa = K.Kit.casa; K.Kit.casa, K.Kit.siding = casa, pared
+    K.Kit.arbol, K.Kit.pino, K.Kit.farol, K.Kit.banco, K.Kit.flores = arbol2, pino, farol, banco, flores
+    lk["dof"] = ((18.0, 2.0), (10.0, 5.0), (5.5, 8.0))                    # fondo un poco desenfocado, como una cámara de verdad
+    K.Kit.suelo = lambda self: S.plane("p_pasto", -700, -700, 700, 700, 0.0, foto("p_pasto", "leafy_grass", 11.0, "#567a38", .6, contraste=.9, rough=.95))
     pd = K.piedra
 
     def piedra(*a, **k):
@@ -228,8 +307,8 @@ def _cambia(m, nuevo):
 
 def interior():
     M = bpy.data.materials
-    for n, a in (("lg_tablas", ("wood_floor", 14.0, "#a8693c", .4, 1.0, 1.0, .32)), ("lg_a", ("plastered_wall", 9.0, "#7fb8ac", .5, 1.0, .5, .9)), ("lg_b", ("plastered_wall", 9.0, "#97cbbf", .5, 1.0, .5, .9)),
-                 ("lg_alf", ("cotton_jersey", 7.0, "#b8423d", 1.0, 1.0, .9, 1)), ("lg_alf2", ("cotton_jersey", 7.0, "#dcc596", 1.0, 1.0, .9, 1)), ("lg_cort", ("cotton_jersey", 1.6, "#cf443b", 1.0, 1.0, .9, 1))):
+    for n, a in (("lg_tablas", ("wood_floor", 9.0, "#9a6238", .6, 1.0, 1.0, .32)), ("lg_a", ("plastered_wall", 9.0, "#7fb8ac", .5, 1.0, .5, .9)), ("lg_b", ("plastered_wall", 9.0, "#97cbbf", .5, 1.0, .5, .9)),
+                 ("lg_alf", ("cotton_jersey", 7.0, "#b8423d", 1.0, 1.0, .9, 1)), ("lg_alf2", ("curly_teddy_checkered", 11.0, None, .9, 1.0, 1.0, 1)), ("lg_cort", ("cotton_jersey", 1.6, "#cf443b", 1.0, 1.0, .9, 1))):
         for m in [m for m in M if m.name.split(".")[0] == n]: _cambia(m, foto("real_" + n, *a))
 
 
@@ -275,8 +354,10 @@ def polvo():
 def despues(scene, lk, rigs, frames, data):
     noche = bool(lk.get("night")); s = data.get("set", "")
     n = pasto(s, {(tuple(round(v) for v in f["cam"]["pos"]), tuple(round(v) for v in f["cam"]["target"])) for f in frames[::6] + frames[-1:]})
-    interior(); tela(rigs); polvo()
-    if s.startswith("living"): puerta()
+    interior()
+    if os.environ.get("REAL_TELA") == "1": tela(rigs)                    # los personajes quedan como en Roblox, salvo que se pida
+    polvo()
+    if s.startswith("living"): puerta(); muebles()
     for m in bpy.data.materials:                                          # vidrios que reflejan
         if m.name.startswith("p_vidrio") and not noche and m.node_tree.nodes.get("Principled BSDF"):
             b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = S.hexcol("#2c4a66"); b.inputs["Roughness"].default_value = .06; b.inputs["Emission Strength"].default_value = 0; b.inputs["Specular IOR Level"].default_value = .9
