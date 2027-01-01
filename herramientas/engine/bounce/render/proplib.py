@@ -1813,6 +1813,8 @@ import monstruos3d  # noqa: E402
 BUILDERS.update(monstruos3d.BUILDERS)
 import reyes3d  # noqa: E402
 BUILDERS.update(reyes3d.BUILDERS)
+import silbon3d  # noqa: E402
+BUILDERS.update(silbon3d.BUILDERS)
 
 
 def deshace(root, t0, t1, fps):

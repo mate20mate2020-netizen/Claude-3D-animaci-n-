@@ -7,3 +7,4 @@ Descargados del conjunto público Objaverse. Se cambiaron la forma, el tamaño y
 - libro.glb: "Book" de barism09 — https://sketchfab.com/3d-models/adde1e2669d14286843bc9f1cff9ae45
 - ojo_rojo.glb: "Red dragon eyeball" de ewapodermanska — https://sketchfab.com/3d-models/d6350354337c4e02984a3d9e7024aeae
 - ojo_verde.glb: "Green dragon eyeball" de ewapodermanska — https://sketchfab.com/3d-models/d624750c62a443ac8d6c325a32873666
+- `silbon.glb`: "El Silbón Model" por JoshVW, CC BY 4.0, https://sketchfab.com/3d-models/el-silbon-model-044ff7a4fd924a89895691c5b7a69e63 (se le agregaron esqueleto, pintura, costillas, pelo, parches y bolsa con huesos).
