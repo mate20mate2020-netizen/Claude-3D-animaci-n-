@@ -249,7 +249,7 @@ def luces_baile(k):
     for f in range(0, 130, 2):
         n = sum(1 for g in G if g <= f); u = f - max([g for g in G if g <= f] or [-9])
         for i, o in enumerate(L_): l = o.data; l.energy = W * (420 if (i + n) % 2 == 0 else 110) * (.55 + .9 * math.exp(-u / 4)); l.keyframe_insert("energy", frame=f + 1); l.color = _hex(COL[(i + n) % 5]); l.keyframe_insert("color", frame=f + 1)
-        for i, o in enumerate(H): _key(o, f + 1, None, (10 + 8 * math.sin(f * .09 + i), 0, 0)); o.rotation_euler[1] = rad(26 * math.sin(f * .12 + i * 1.9 + n * .5)); o.keyframe_insert("rotation_euler", frame=f + 1)
+        for i, o in enumerate(H): _key(o, f + 1, None, (-10 - 6 * math.sin(f * .09 + i), 0, 0)); o.rotation_euler[1] = rad(26 * math.sin(f * .12 + i * 1.9 + n * .5)); o.keyframe_insert("rotation_euler", frame=f + 1)
 
 
 def arbol_silbon(k):
